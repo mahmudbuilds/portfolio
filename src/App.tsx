@@ -1,4 +1,5 @@
 import { useState, useRef } from "react";
+import { MotionConfig } from "motion/react";
 import { SiteNav, HeroSection } from "./components/Header";
 import { ProjectsSection } from "./components/ProjectsSection";
 import { ExperienceSection } from "./components/ExperienceSection";
@@ -26,44 +27,45 @@ export function App() {
   };
 
   return (
-    <div
-      id="top"
-      className="min-h-screen bg-paper text-ink antialiased font-sans transition-colors duration-200"
-    >
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-ink focus:text-paper focus:text-sm focus:font-medium"
+    <MotionConfig reducedMotion="user">
+      <div
+        id="top"
+        className="min-h-screen bg-paper text-ink antialiased font-sans transition-colors duration-200"
       >
-        Skip to content
-      </a>
-
-      <div className={isResumeOpen ? "no-print" : ""}>
-        <SiteNav
-          onOpenResume={handleOpenResume}
-          theme={theme}
-          onToggleTheme={toggleTheme}
-        />
-
-        <main
-          id="main-content"
-          className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 md:pt-20 pb-20 sm:pb-28 space-y-24 sm:space-y-32"
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-ink focus:text-paper focus:text-sm focus:font-medium"
         >
-          <HeroSection onOpenResume={handleOpenResume} />
+          Skip to content
+        </a>
 
-          <ProjectsSection />
+        <div className={isResumeOpen ? "no-print" : ""}>
+          <SiteNav
+            onOpenResume={handleOpenResume}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+          />
 
-          <ExperienceSection />
+          <main id="main-content">
+            <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 md:pt-20 pb-24 sm:pb-32 space-y-24 sm:space-y-32">
+              <HeroSection onOpenResume={handleOpenResume} />
 
-          <SkillsSection />
+              <ProjectsSection />
 
-          <PhilosophySection />
-        </main>
+              <ExperienceSection />
 
-        <ContactFooter onOpenResume={handleOpenResume} />
+              <SkillsSection />
+            </div>
+
+            <PhilosophySection />
+          </main>
+
+          <ContactFooter onOpenResume={handleOpenResume} />
+        </div>
+
+        <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />
       </div>
-
-      <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />
-    </div>
+    </MotionConfig>
   );
 }
 

@@ -9,37 +9,75 @@
 
   --color-paper: var(--bg-paper);
   --color-surface: var(--bg-surface);
+  --color-surface-hover: var(--bg-surface-hover);
   --color-ink: var(--text-ink);
   --color-ink-secondary: var(--text-secondary);
   --color-ink-muted: var(--text-muted);
   --color-line: var(--border-line);
   --color-line-strong: var(--border-strong);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-stage: var(--bg-stage);
+  --color-stage-surface: var(--bg-stage-surface);
+  --color-stage-ink: var(--text-stage);
+  --color-stage-secondary: var(--text-stage-secondary);
+  --color-stage-muted: var(--text-stage-muted);
+  --color-stage-line: var(--border-stage);
+  --color-stage-accent: var(--accent-stage);
 }
 
 @layer base {
   :root {
     --bg-paper: #faf9f6;
     --bg-surface: #f2f0eb;
+    --bg-surface-hover: #eae6dd;
     --text-ink: #161614;
     --text-secondary: #36342f;
     --text-muted: #4f4c46;
     --border-line: #e2dfd7;
     --border-strong: #c2bdb1;
     --accent: #b84a27;
-    --selection-bg: rgba(184, 74, 39, 0.14);
+    --accent-hover: #9e3d1e;
+    --accent-ink: #faf9f6;
+    --accent-soft: rgba(184, 74, 39, 0.1);
+    --selection-bg: rgba(184, 74, 39, 0.16);
+
+    /* Inverted editorial dark-ink contrast band */
+    --bg-stage: #161614;
+    --bg-stage-surface: #21201d;
+    --text-stage: #faf9f6;
+    --text-stage-secondary: #d4d0c7;
+    --text-stage-muted: #a6a197;
+    --border-stage: #2f2d29;
+    --accent-stage: #e88468;
   }
 
   html.dark {
     --bg-paper: #111110;
     --bg-surface: #181816;
+    --bg-surface-hover: #21201d;
     --text-ink: #f3f1ec;
     --text-secondary: #ccc8bf;
     --text-muted: #a39f95;
     --border-line: #272623;
     --border-strong: #3f3d38;
     --accent: #e07a5f;
-    --selection-bg: rgba(224, 122, 95, 0.22);
+    --accent-hover: #ea8e75;
+    --accent-ink: #111110;
+    --accent-soft: rgba(224, 122, 95, 0.14);
+    --selection-bg: rgba(224, 122, 95, 0.24);
+
+    /* Deep elevated obsidian contrast band in dark mode */
+    --bg-stage: #1d1b18;
+    --bg-stage-surface: #262420;
+    --text-stage: #f3f1ec;
+    --text-stage-secondary: #d4d0c7;
+    --text-stage-muted: #a8a399;
+    --border-stage: #3a3731;
+    --accent-stage: #e88468;
   }
 
   html {
@@ -88,33 +126,76 @@
   }
 }
 
-/* Interactive Hero Waveform Motion */
-@keyframes wavePulse {
+/* Sweeping editorial link underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Subtle pulsing availability beacon */
+@keyframes beaconPulse {
   0%,
   100% {
-    transform: scaleY(0.35);
+    transform: scale(1);
+    opacity: 0.9;
   }
   50% {
-    transform: scaleY(1);
+    transform: scale(2.1);
+    opacity: 0;
   }
 }
 
-.waveform-bar {
-  transform-origin: center;
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+.beacon-ring {
+  animation: beaconPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
-.waveform-playing .waveform-bar {
-  animation: wavePulse var(--bar-duration, 1.2s) ease-in-out infinite;
-  animation-delay: var(--bar-delay, 0ms);
+/* SVG flowing dash for live concurrency simulation */
+@keyframes signalFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.signal-flow {
+  animation: signalFlow 0.75s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .waveform-playing .waveform-bar {
+  .beacon-ring,
+  .signal-flow {
     animation: none;
+  }
+  .editorial-link::after {
+    transition: opacity 150ms ease;
+    transform: scaleX(1);
+    opacity: 0;
+  }
+  .editorial-link:hover::after,
+  .editorial-link:focus-visible::after {
+    opacity: 1;
   }
 }
 

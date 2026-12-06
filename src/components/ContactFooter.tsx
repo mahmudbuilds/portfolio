@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Copy, Check, Download, FileText, ArrowUpRight } from "lucide-react";
 import { developerBio } from "../data/portfolioData";
 import { copyToClipboard } from "../utils/clipboard";
+import { EditorialRule } from "./MotionPrimitives";
+import { SNAPPY_SPRING } from "../utils/motion";
 
 const currentYear = new Date().getFullYear();
 
@@ -23,13 +26,14 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
   return (
     <footer
       id="contact"
-      className="border-t border-line bg-surface/60 scroll-mt-24"
+      className="bg-paper scroll-mt-24"
     >
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-16 sm:py-24 space-y-14">
-        <div className="space-y-6">
-          <div className="space-y-3 max-w-[60ch]">
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[2.75rem] leading-[1.1] tracking-[-0.025em] font-normal text-ink text-balance">
-              Let&apos;s build something reliable.
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 py-20 sm:py-28 space-y-14">
+        <div className="space-y-8">
+          <div className="space-y-4 max-w-[62ch]">
+            <h2 className="font-serif text-[clamp(2.35rem,5.8vw,4.35rem)] leading-[1.02] tracking-[-0.03em] font-normal text-ink text-balance">
+              Let&apos;s build something{" "}
+              <em className="italic text-accent font-normal">reliable</em>.
             </h2>
             <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
               I&apos;m open to full-time full-stack engineering roles on
@@ -39,12 +43,18 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
           </div>
 
           {/* Focal Email Address */}
-          <div className="space-y-2 pt-1">
+          <div className="space-y-2.5 pt-1">
             <a
               href={`mailto:${developerBio.email}`}
-              className="inline-block font-serif text-2xl sm:text-3xl md:text-4xl tracking-[-0.02em] text-ink hover:text-accent underline decoration-line-strong hover:decoration-accent underline-offset-8 transition-colors break-all"
+              className="group inline-flex items-baseline gap-3 font-serif text-2xl sm:text-4xl md:text-[2.75rem] leading-tight tracking-[-0.025em] text-ink hover:text-accent transition-colors break-all"
             >
-              {developerBio.email}
+              <span className="border-b border-line-strong group-hover:border-accent transition-colors pb-1">
+                {developerBio.email}
+              </span>
+              <ArrowUpRight
+                className="w-6 h-6 sm:w-8 sm:h-8 text-accent shrink-0 transition-transform duration-250 group-hover:translate-x-1 group-hover:-translate-y-1"
+                aria-hidden="true"
+              />
             </a>
             <p className="font-mono text-xs sm:text-[13px] text-ink-muted">
               {developerBio.location} · {developerBio.timezone} ·{" "}
@@ -54,55 +64,81 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
 
           {/* Closing Action Row */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
+            <motion.button
               type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={SNAPPY_SPRING}
               onClick={handleCopyEmail}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-ink text-paper hover:opacity-90 text-sm font-medium transition-opacity cursor-pointer active:scale-[0.99] min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-accent hover:bg-accent-hover text-accent-ink text-sm font-medium transition-colors cursor-pointer min-h-[46px]"
             >
-              {copied ? (
-                <>
-                  <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Copied email</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>Copy email</span>
-                </>
-              )}
-            </button>
+              <AnimatePresence mode="wait" initial={false}>
+                {copied ? (
+                  <motion.span
+                    key="copied"
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.8, opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <Check className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Copied email</span>
+                  </motion.span>
+                ) : (
+                  <motion.span
+                    key="copy"
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.8, opacity: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Copy email</span>
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </motion.button>
 
-            <a
+            <motion.a
               href={developerBio.resumePdfUrl}
               download
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-line-strong hover:border-ink text-ink text-sm font-medium transition-colors active:scale-[0.99] min-h-[44px]"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.97 }}
+              transition={SNAPPY_SPRING}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-line-strong hover:border-ink hover:bg-surface text-ink text-sm font-medium transition-colors min-h-[46px]"
             >
               <Download className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
               <span>Download PDF resume</span>
-            </a>
+            </motion.a>
 
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.97 }}
+              transition={SNAPPY_SPRING}
               onClick={(e) => onOpenResume(e.currentTarget)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-ink-secondary hover:text-ink text-sm font-medium transition-colors cursor-pointer min-h-[44px]"
+              className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-ink-secondary hover:text-ink hover:bg-surface text-sm font-medium transition-colors cursor-pointer min-h-[46px]"
             >
               <FileText className="w-4 h-4 text-ink-muted shrink-0" aria-hidden="true" />
               <span>Preview resume</span>
-            </button>
+            </motion.button>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-ink-muted">
+        <EditorialRule className="bg-line" />
+
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-ink-muted">
           <p className="tabular-nums">
             © {currentYear} {developerBio.name}
           </p>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-6">
             <a
               href={developerBio.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-ink hover:underline transition-colors py-1"
+              className="editorial-link gap-1 hover:text-ink transition-colors py-1"
             >
               <span>GitHub</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -111,7 +147,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
               href={developerBio.twitter}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 hover:text-ink hover:underline transition-colors py-1"
+              className="editorial-link gap-1 hover:text-ink transition-colors py-1"
             >
               <span>X / Twitter</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
