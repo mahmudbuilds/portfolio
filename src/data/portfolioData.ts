@@ -19,6 +19,50 @@ export const developerBio = {
 
 export const projectsData: Project[] = [
   {
+    id: "vesper",
+    title: "Vesper",
+    tagline: "A keyboard-first React workspace exploring 60 FPS spring choreography and offline state",
+    description:
+      "A frontend interaction and motion study built with React 19, TypeScript, and Motion. Focused on mouse-free command navigation, GPU-composited transitions without layout thrashing, and local-first note persistence.",
+    fullDescription:
+      "Built with React 19, TypeScript, Tailwind CSS, and Motion to explore crisp interaction design for developer tools: global keyboard shortcuts, GPU-composited spring animations, and distraction-free dark-mode ergonomics.",
+    category: "Frontend Concepts",
+    stack: ["React 19", "TypeScript", "Tailwind CSS", "Motion"],
+    features: [
+      "Keyboard-first command and navigation model designed for mouse-free workflow speed",
+      "GPU-composited spring transitions tuned for consistent 60 FPS frame pacing without layout thrashing",
+      "Local-first state persistence keeping workspace notes and preferences instant and offline-capable",
+      "High-contrast dark interface with restrained visual hierarchy",
+    ],
+    metrics: [
+      { label: "Motion", value: "60 FPS springs" },
+      { label: "Input", value: "Keyboard-first" },
+      { label: "Storage", value: "Local-first" },
+    ],
+    architecture: {
+      clientArchitecture:
+        "Modular React 19 component architecture using strict TypeScript, keyboard event orchestration, and Motion spring primitives.",
+      backendArchitecture:
+        "Zero-latency client-side runtime with instant keyboard dispatch and local persistence.",
+      databaseAndStorage:
+        "Browser-local storage preserving user preferences and workspace notes offline without external dependencies.",
+      securityAndAuth:
+        "Fully local execution: workspace notes and settings stay on the user's machine.",
+      deploymentPipeline: "Deployed on Vercel with optimized static asset bundling.",
+      keyTechnicalChallenge:
+        "Maintaining locked 60 FPS panel transitions while keeping bundle size and React re-render overhead minimal.",
+      solutionEngineered:
+        "Restricted animations to GPU-composited transform and opacity properties and isolated high-frequency UI state to prevent cascading re-renders.",
+    },
+    liveUrl: "https://vesper--ai.vercel.app",
+    githubUrl: "https://github.com/mahmudbuilds/vesper",
+    featured: true,
+    accentHex: "#6366f1",
+    screenshot: "/projects/vesper.png",
+    screenshotAlt:
+      "Vesper keyboard-first developer workspace UI showing the hero, 60 FPS spring physics badge, and interactive command palette preview",
+  },
+  {
     id: "resonance",
     title: "Resonance",
     tagline: "Generates studio-grade narration and cloned voices in 9+ languages without dropping requests under API limits",
@@ -189,50 +233,6 @@ export const projectsData: Project[] = [
     githubUrl: "https://github.com/mahmudbuilds/flow-batch-automator",
     featured: false,
     accentHex: "#b45309",
-  },
-  {
-    id: "vesper",
-    title: "Vesper",
-    tagline: "A keyboard-first React workspace exploring 60 FPS spring choreography and offline state",
-    description:
-      "A frontend interaction and motion study built with React 19, TypeScript, and Motion. Focused on mouse-free command navigation, GPU-composited transitions without layout thrashing, and local-first note persistence.",
-    fullDescription:
-      "Built with React 19, TypeScript, Tailwind CSS, and Motion to explore crisp interaction design for developer tools: global keyboard shortcuts, GPU-composited spring animations, and distraction-free dark-mode ergonomics.",
-    category: "Frontend Concepts",
-    stack: ["React 19", "TypeScript", "Tailwind CSS", "Motion"],
-    features: [
-      "Keyboard-first command and navigation model designed for mouse-free workflow speed",
-      "GPU-composited spring transitions tuned for consistent 60 FPS frame pacing without layout thrashing",
-      "Local-first state persistence keeping workspace notes and preferences instant and offline-capable",
-      "High-contrast dark interface with restrained visual hierarchy",
-    ],
-    metrics: [
-      { label: "Motion", value: "60 FPS springs" },
-      { label: "Input", value: "Keyboard-first" },
-      { label: "Storage", value: "Local-first" },
-    ],
-    architecture: {
-      clientArchitecture:
-        "Modular React 19 component architecture using strict TypeScript, keyboard event orchestration, and Motion spring primitives.",
-      backendArchitecture:
-        "Zero-latency client-side runtime with instant keyboard dispatch and local persistence.",
-      databaseAndStorage:
-        "Browser-local storage preserving user preferences and workspace notes offline without external dependencies.",
-      securityAndAuth:
-        "Fully local execution: workspace notes and settings stay on the user's machine.",
-      deploymentPipeline: "Deployed on Vercel with optimized static asset bundling.",
-      keyTechnicalChallenge:
-        "Maintaining locked 60 FPS panel transitions while keeping bundle size and React re-render overhead minimal.",
-      solutionEngineered:
-        "Restricted animations to GPU-composited transform and opacity properties and isolated high-frequency UI state to prevent cascading re-renders.",
-    },
-    liveUrl: "https://vesper--ai.vercel.app",
-    githubUrl: "https://github.com/mahmudbuilds/vesper",
-    featured: false,
-    accentHex: "#6366f1",
-    screenshot: "/projects/vesper.png",
-    screenshotAlt:
-      "Vesper keyboard-first developer workspace UI showing the hero, 60 FPS spring physics badge, and interactive command palette preview",
   },
 ];
 
