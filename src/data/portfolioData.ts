@@ -62,7 +62,7 @@ export const projectsData: Project[] = [
     accentHex: "#2563eb",
     screenshot: "/projects/resonance.png",
     screenshotAlt:
-      "Resonance AI voice synthesis studio showing the landing hero, studio microphone setup, and interactive audio waveform player",
+      "Resonance AI voice synthesis studio showing the 'Voice Anything with studio clarity' hero, acoustic soundwave illustration, and interactive voice preview widget",
   },
   {
     id: "inventry",
