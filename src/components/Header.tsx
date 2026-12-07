@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { developerBio } from "../data/portfolioData";
 import type { Theme } from "../hooks/useTheme";
-import { HeroWaveform } from "./HeroWaveform";
 import { copyToClipboard } from "../utils/clipboard";
 import { EditorialRule, MaskReveal } from "./MotionPrimitives";
 import { SNAPPY_SPRING, EDITORIAL_EASE } from "../utils/motion";
@@ -232,40 +231,41 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
 
       <EditorialRule className="bg-line-strong/80" delay={0.18} />
 
-      {/* Asymmetric 12-Column Editorial Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 items-start gap-8 lg:gap-12">
-        <div className="lg:col-span-7 space-y-7">
-          {/* Structured Architectural Facts Strip */}
-          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8">
-            <div className="space-y-1.5">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.07em] text-ink-muted">
-                Availability
-              </dt>
-              <dd className="flex items-center gap-2.5 text-sm sm:text-[15px] font-medium text-ink">
-                <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
-                  <span className="beacon-ring absolute inline-flex h-full w-full rounded-full bg-accent/60" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent" />
-                </span>
-                <span>{developerBio.availability}</span>
-              </dd>
-              <dd className="text-xs sm:text-[13px] font-mono text-ink-muted">
-                {developerBio.location} · {developerBio.timezone}
-              </dd>
-            </div>
+      {/* Structured Facts & Actions Band */}
+      <div className="space-y-8">
+        {/* Structured Architectural Facts Strip */}
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 sm:gap-8">
+          <div className="lg:col-span-5 space-y-1.5">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.07em] text-ink-muted">
+              Availability
+            </dt>
+            <dd className="flex items-center gap-2.5 text-sm sm:text-[15px] font-medium text-ink">
+              <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                <span className="beacon-ring absolute inline-flex h-full w-full rounded-full bg-accent/60" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent" />
+              </span>
+              <span>{developerBio.availability}</span>
+            </dd>
+            <dd className="text-xs sm:text-[13px] font-mono text-ink-muted">
+              {developerBio.location} · {developerBio.timezone}
+            </dd>
+          </div>
 
-            <div className="space-y-1.5 sm:border-l sm:border-line sm:pl-8">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.07em] text-ink-muted">
-                Daily Stack
-              </dt>
-              <dd className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed">
-                Shipping end-to-end with TypeScript, React, Next.js, Python,
-                PostgreSQL, and Convex.
-              </dd>
-            </div>
-          </dl>
+          <div className="lg:col-span-7 space-y-1.5 sm:border-l sm:border-line sm:pl-8">
+            <dt className="font-mono text-[11px] uppercase tracking-[0.07em] text-ink-muted">
+              Daily Stack
+            </dt>
+            <dd className="text-sm sm:text-[15px] text-ink-secondary leading-relaxed max-w-[52ch]">
+              Shipping end-to-end with TypeScript, React, Next.js, Python,
+              PostgreSQL, and Convex.
+            </dd>
+          </div>
+        </dl>
 
+        {/* Actions & Secondary Utility Bar */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pt-1">
           {/* Primary Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3">
             <motion.a
               href={`mailto:${developerBio.email}`}
               whileHover={{ y: -2 }}
@@ -360,11 +360,6 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               <ArrowUpRight className="w-3.5 h-3.5 text-ink-muted" aria-hidden="true" />
             </a>
           </div>
-        </div>
-
-        {/* Inverted High-Contrast Interactive Instrument */}
-        <div className="lg:col-span-5">
-          <HeroWaveform />
         </div>
       </div>
     </section>

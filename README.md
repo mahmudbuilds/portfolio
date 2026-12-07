@@ -14,7 +14,7 @@ Personal engineering portfolio for **Mahmud Tella** ([@mahmudbuilds](https://git
 ## Architecture & Features
 
 - **Editorial Light & Dark System:** Warm paper (`#faf9f6`) and deep obsidian (`#111110`) palettes paired with Newsreader, DM Sans, and JetBrains Mono.
-- **Visual Proof & Diagrams:** Media-led flagship showcase featuring live screenshots, an interactive Resonance-inspired hero waveform, and a custom SVG PostgreSQL row-locking concurrency diagram.
+- **Visual Proof & Diagrams:** Media-led flagship showcase featuring live project screenshots and an interactive SVG PostgreSQL row-locking concurrency diagram.
 - **Downloadable ATS Resume:** Direct static PDF download (`public/Mahmud-Tella-Resume.pdf`) alongside an accessible in-browser resume modal with Markdown copy and print formatting.
 - **Sticky Navigation & Accessibility:** Active-section tracking, skip-to-content link, proper semantic landmarks, focus-trapped modal, and WCAG AA contrast.
 
