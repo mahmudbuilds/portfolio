@@ -1,0 +1,30 @@
+# Mahmud Tella (@mahmudbuilds)
+
+> Full-Stack Software Engineer building resilient web applications, transactional backends, and fast interfaces with TypeScript, React, Next.js, Python (Django REST), PostgreSQL, and Convex.
+
+## Identity & Canonical Links
+
+- **Name:** Mahmud Tella
+- **Handle:** @mahmudbuilds
+- **Role:** Full-Stack Software Engineer
+- **Location:** Nigeria · Remote worldwide (WAT / UTC+1)
+- **Availability:** Open to full-time full-stack engineering roles
+- **Portfolio:** https://mahmudtella.vercel.app/
+- **Resume (PDF):** https://mahmudtella.vercel.app/Mahmud-Tella-Resume.pdf
+- **GitHub:** https://github.com/mahmudbuilds
+- **X / Twitter:** https://x.com/mahmudbuilds
+- **Email:** mahxgithub@gmail.com
+
+## Selected Shipped Projects
+
+- [Vesper](https://vesper--ai.vercel.app): Keyboard-first React 19 workspace exploring 60 FPS GPU-composited spring choreography and local-first state persistence. Source: https://github.com/mahmudbuilds/vesper
+- [Resonance](https://tryresonance.vercel.app): Real-time AI speech synthesis studio with live microphone voice cloning, interactive Wavesurfer.js waveforms, server-enforced credit metering, and automated multi-key API failover (Next.js 16, Convex, Clerk, Inworld TTS). Source: https://github.com/mahmudbuilds/resonance
+- [Inventry](https://inventry-roan.vercel.app): Multi-warehouse inventory platform with 3-role RBAC and PostgreSQL `SELECT FOR UPDATE` row-level locking inside atomic transactions to prevent overselling under concurrent orders (Next.js 16, Python, Django REST Framework, PostgreSQL). Source: https://github.com/mahmudbuilds/inventry
+- [ResuMind](https://github.com/mahmudbuilds/ResuMind): 100% client-side ATS resume analyzer that reconstructs reading order from multi-column PDF layouts in memory with zero server PII storage (React Router 7, TypeScript, Vite).
+- [Flow Batch Automator](https://github.com/mahmudbuilds/flow-batch-automator): Chrome Manifest V3 extension with closed Shadow DOM UI encapsulation, MAIN-world binary buffer interception, IndexedDB persistence, and direct-to-disk File System Access API streaming.
+
+## Core Technical Stack
+
+- **Languages & UI:** TypeScript, React 19, Next.js, Tailwind CSS
+- **Backend & Data:** Python, Django REST Framework, PostgreSQL, Convex
+- **Platform & Web:** Node.js, Auth & RBAC, Chrome Manifest V3, Vercel
