@@ -2,11 +2,12 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23161614'/><text x='50' y='68' font-family='Georgia, serif' font-size='54' font-weight='500' fill='%23FAF9F6' text-anchor='middle'>M</text></svg>"
-    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/favicon-192x192.png" sizes="192x192" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
@@ -15,21 +16,37 @@
     <title>Mahmud Tella — Full-Stack Software Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Mahmud Tella (@mahmudbuilds), a Full-Stack Software Engineer building resilient web applications, transactional backends, and fast interfaces with TypeScript, React, Next.js, Python, and PostgreSQL."
+      content="Mahmud Tella (@mahmudbuilds) is a Full-Stack Software Engineer building resilient web applications, transactional backends, and fast interfaces with TypeScript, React, Next.js, Python, and PostgreSQL."
+    />
+    <meta name="author" content="Mahmud Tella" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <link rel="canonical" href="https://mahmudtella.vercel.app/" />
+    <link rel="me" href="https://github.com/mahmudbuilds" />
+    <link rel="me" href="https://x.com/mahmudbuilds" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Mahmud Tella" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://mahmudtella.vercel.app/" />
     <meta property="og:title" content="Mahmud Tella — Full-Stack Software Engineer" />
     <meta
       property="og:description"
-      content="Resilient web applications, transactional backends, and fast interfaces. TypeScript, React, Next.js, Python, PostgreSQL, and Convex."
+      content="Portfolio of Mahmud Tella (@mahmudbuilds): resilient web applications, transactional backends, and fast interfaces built with TypeScript, React, Next.js, Python, PostgreSQL, and Convex."
     />
     <meta property="og:image" content="https://mahmudtella.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Mahmud Tella (@mahmudbuilds) — Full-Stack Software Engineer portfolio preview"
+    />
+    <meta property="profile:first_name" content="Mahmud" />
+    <meta property="profile:last_name" content="Tella" />
+    <meta property="profile:username" content="mahmudbuilds" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -38,32 +55,166 @@
     <meta name="twitter:title" content="Mahmud Tella — Full-Stack Software Engineer" />
     <meta
       name="twitter:description"
-      content="Resilient web applications, transactional backends, and fast interfaces. TypeScript, React, Next.js, Python, PostgreSQL, and Convex."
+      content="Portfolio of Mahmud Tella (@mahmudbuilds): resilient web applications, transactional backends, and fast interfaces built with TypeScript, React, Next.js, Python, PostgreSQL, and Convex."
     />
     <meta name="twitter:image" content="https://mahmudtella.vercel.app/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Mahmud Tella (@mahmudbuilds) — Full-Stack Software Engineer portfolio preview"
+    />
 
-    <!-- Structured Data -->
+    <!-- Structured Data (@graph: WebSite, ProfilePage, Person, Shipped Projects) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Mahmud Tella",
-        "alternateName": "@mahmudbuilds",
-        "jobTitle": "Full-Stack Software Engineer",
-        "url": "https://mahmudtella.vercel.app",
-        "email": "mailto:mahxgithub@gmail.com",
-        "sameAs": [
-          "https://github.com/mahmudbuilds",
-          "https://x.com/mahmudbuilds"
-        ],
-        "knowsAbout": [
-          "TypeScript",
-          "React",
-          "Next.js",
-          "Python",
-          "Django REST Framework",
-          "PostgreSQL",
-          "Convex"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://mahmudtella.vercel.app/#website",
+            "url": "https://mahmudtella.vercel.app/",
+            "name": "Mahmud Tella",
+            "alternateName": "mahmudbuilds",
+            "description": "Personal engineering portfolio of Mahmud Tella (@mahmudbuilds), Full-Stack Software Engineer.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://mahmudtella.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://mahmudtella.vercel.app/#profilepage",
+            "url": "https://mahmudtella.vercel.app/",
+            "name": "Mahmud Tella — Full-Stack Software Engineer",
+            "description": "Portfolio, shipped software systems, engineering experience, and resume of Mahmud Tella (@mahmudbuilds).",
+            "inLanguage": "en",
+            "dateCreated": "2025-01-01",
+            "dateModified": "2026-12-12",
+            "isPartOf": {
+              "@id": "https://mahmudtella.vercel.app/#website"
+            },
+            "mainEntity": {
+              "@id": "https://mahmudtella.vercel.app/#person"
+            },
+            "about": {
+              "@id": "https://mahmudtella.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://mahmudtella.vercel.app/#person",
+            "name": "Mahmud Tella",
+            "givenName": "Mahmud",
+            "familyName": "Tella",
+            "alternateName": ["@mahmudbuilds", "mahmudbuilds"],
+            "jobTitle": "Full-Stack Software Engineer",
+            "description": "Full-stack software engineer building end-to-end web products with TypeScript, React, Next.js, Python (Django REST), PostgreSQL, and Convex.",
+            "url": "https://mahmudtella.vercel.app/",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://mahmudtella.vercel.app/og-image.png",
+              "width": 1200,
+              "height": 630
+            },
+            "email": "mailto:mahxgithub@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "NG"
+            },
+            "mainEntityOfPage": {
+              "@id": "https://mahmudtella.vercel.app/#profilepage"
+            },
+            "sameAs": [
+              "https://github.com/mahmudbuilds",
+              "https://x.com/mahmudbuilds"
+            ],
+            "knowsAbout": [
+              "Full-Stack Software Engineering",
+              "TypeScript",
+              "React",
+              "Next.js",
+              "Python",
+              "Django REST Framework",
+              "PostgreSQL",
+              "Convex",
+              "Tailwind CSS",
+              "Node.js",
+              "Chrome Manifest V3",
+              "Role-Based Access Control"
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://mahmudtella.vercel.app/#projects",
+            "name": "Selected Software Engineering Projects by Mahmud Tella",
+            "numberOfItems": 5,
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Vesper",
+                  "applicationCategory": "DeveloperApplication",
+                  "operatingSystem": "Web",
+                  "description": "Keyboard-first React 19 workspace exploring 60 FPS GPU-composited spring choreography and local-first state persistence.",
+                  "url": "https://vesper--ai.vercel.app",
+                  "image": "https://mahmudtella.vercel.app/projects/vesper.png",
+                  "author": { "@id": "https://mahmudtella.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Resonance",
+                  "applicationCategory": "MultimediaApplication",
+                  "operatingSystem": "Web",
+                  "description": "Real-time AI speech synthesis studio with live voice cloning, interactive Wavesurfer.js waveforms, server-enforced credit metering, and automated multi-key API failover.",
+                  "url": "https://tryresonance.vercel.app",
+                  "image": "https://mahmudtella.vercel.app/projects/resonance.png",
+                  "author": { "@id": "https://mahmudtella.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                  "@type": "SoftwareApplication",
+                  "name": "Inventry",
+                  "applicationCategory": "BusinessApplication",
+                  "operatingSystem": "Web",
+                  "description": "Decoupled multi-warehouse inventory platform with 3-role RBAC and PostgreSQL row-level locking inside atomic transactions to prevent overselling under concurrent orders.",
+                  "url": "https://inventry-roan.vercel.app",
+                  "author": { "@id": "https://mahmudtella.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "ResuMind",
+                  "codeRepository": "https://github.com/mahmudbuilds/ResuMind",
+                  "programmingLanguage": "TypeScript",
+                  "description": "100% client-side ATS resume analyzer that reconstructs reading order from multi-column PDF layouts in memory with zero server PII storage.",
+                  "author": { "@id": "https://mahmudtella.vercel.app/#person" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Flow Batch Automator",
+                  "codeRepository": "https://github.com/mahmudbuilds/flow-batch-automator",
+                  "programmingLanguage": "JavaScript",
+                  "description": "Chrome Manifest V3 extension with closed Shadow DOM isolation, MAIN-world buffer interception, and direct-to-disk File System Access API streaming.",
+                  "author": { "@id": "https://mahmudtella.vercel.app/#person" }
+                }
+              }
+            ]
+          }
         ]
       }
     </script>
@@ -94,7 +245,7 @@
     </script>
   </head>
   <body class="antialiased transition-colors duration-200">
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

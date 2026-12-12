@@ -29,18 +29,24 @@ interface MaskRevealProps {
   delay?: number;
   duration?: number;
   className?: string;
+  immediate?: boolean;
 }
 
 /**
  * Editorial masked-line entrance for hero display typography.
- * Animates via clip-path and vertical slide without hiding content behind zero opacity.
+ * When `immediate` is true, renders visibly on initial SSR paint for optimal LCP.
  */
 export function MaskReveal({
   children,
   delay = 0,
   duration = 0.68,
   className = "",
+  immediate = false,
 }: MaskRevealProps) {
+  if (immediate) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       className={className}

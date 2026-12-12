@@ -184,9 +184,9 @@ ${skillCategoriesData
         <div className="overflow-y-auto bg-white text-[#161614] p-6 sm:p-10 space-y-6 text-sm leading-relaxed">
           {/* Document Header */}
           <div className="border-b border-[#e4e1d9] pb-5 space-y-2">
-            <h1 className="font-serif text-3xl tracking-[-0.02em] text-[#161614] font-normal">
+            <h2 className="font-serif text-3xl tracking-[-0.02em] text-[#161614] font-normal">
               {developerBio.name}
-            </h1>
+            </h2>
             <p className="text-sm font-medium text-[#43413c]">
               {developerBio.title} · {developerBio.location}
             </p>
@@ -201,7 +201,7 @@ ${skillCategoriesData
               <a
                 href={developerBio.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="inline-flex items-center gap-1 hover:text-[#161614]"
               >
                 <GithubIcon className="w-3.5 h-3.5" />
@@ -210,7 +210,7 @@ ${skillCategoriesData
               <a
                 href={developerBio.twitter}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="inline-flex items-center gap-1 hover:text-[#161614]"
               >
                 <TwitterIcon className="w-3.5 h-3.5" />
@@ -221,9 +221,9 @@ ${skillCategoriesData
 
           {/* Summary */}
           <section className="space-y-1.5">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
               Summary
-            </h2>
+            </h3>
             <p className="text-xs sm:text-[13px] text-[#2e2d2a] leading-relaxed">
               {developerBio.bio}
             </p>
@@ -231,9 +231,9 @@ ${skillCategoriesData
 
           {/* Selected Projects */}
           <section className="space-y-4">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
               Selected Projects
-            </h2>
+            </h3>
             <div className="space-y-4">
               {projectsData.map((project) => (
                 <div key={project.id} className="space-y-1">
@@ -261,9 +261,9 @@ ${skillCategoriesData
 
           {/* Experience */}
           <section className="space-y-3">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
               Experience
-            </h2>
+            </h3>
             <div className="space-y-4">
               {experienceMilestonesData.map((milestone) => (
                 <div key={milestone.year} className="space-y-1.5">
@@ -297,9 +297,9 @@ ${skillCategoriesData
 
           {/* Core Stack */}
           <section className="space-y-3">
-            <h2 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
               Core Stack
-            </h2>
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               {skillCategoriesData.map((category) => (
                 <div key={category.name} className="space-y-0.5">

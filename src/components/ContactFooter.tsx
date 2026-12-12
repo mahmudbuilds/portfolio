@@ -130,14 +130,14 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-ink-muted">
           <p className="tabular-nums">
-            © {currentYear} {developerBio.name}
+            © {currentYear} {developerBio.name} · {developerBio.title}
           </p>
 
           <div className="flex items-center gap-6">
             <a
               href={developerBio.github}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="editorial-link gap-1 hover:text-ink transition-colors py-1"
             >
               <span>GitHub</span>
@@ -146,7 +146,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
             <a
               href={developerBio.twitter}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="editorial-link gap-1 hover:text-ink transition-colors py-1"
             >
               <span>X / Twitter</span>

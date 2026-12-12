@@ -65,6 +65,7 @@ export function SiteNav({ onOpenResume, theme, onToggleTheme }: SiteNavProps) {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 h-14 sm:h-16 flex items-center justify-between gap-3">
         <a
           href="#top"
+          aria-label={`${developerBio.name} — Home`}
           className="group inline-flex items-center gap-2 font-mono text-xs sm:text-sm tracking-[-0.01em] text-ink hover:text-accent transition-colors shrink-0 py-2"
         >
           <span
@@ -211,7 +212,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
     <section aria-label="Introduction" className="space-y-8 sm:space-y-10">
       {/* Poster-Scale Editorial Display Header */}
       <div className="space-y-5 sm:space-y-6">
-        <MaskReveal duration={0.72}>
+        <MaskReveal immediate duration={0.72}>
           <h1 className="font-serif text-[clamp(3.15rem,7.8vw,5.75rem)] leading-[0.95] tracking-[-0.032em] font-normal text-ink text-balance">
             {developerBio.name}
             <span className="text-accent" aria-hidden="true">
@@ -343,7 +344,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             <a
               href={developerBio.github}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="editorial-link gap-1 hover:text-ink transition-colors min-h-[44px]"
             >
               <span>GitHub</span>
@@ -353,7 +354,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
             <a
               href={developerBio.twitter}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="me noopener noreferrer"
               className="editorial-link gap-1 hover:text-ink transition-colors min-h-[44px]"
             >
               <span>X / Twitter</span>

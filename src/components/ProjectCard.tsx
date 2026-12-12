@@ -1,7 +1,6 @@
 import { useState, useRef } from "react";
 import {
   motion,
-  AnimatePresence,
   useScroll,
   useTransform,
   useReducedMotion,
@@ -25,6 +24,8 @@ export function ProjectCard({
   const [expanded, setExpanded] = useState(false);
   const mediaRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const archPanelId = `arch-notes-${project.id}`;
+  const webpScreenshot = project.screenshot?.replace(/\.png$/i, ".webp");
 
   const { scrollYProgress } = useScroll({
     target: mediaRef,
@@ -58,15 +59,24 @@ export function ProjectCard({
             {project.screenshot ? (
               <div className="w-full h-full p-4 sm:p-6 lg:p-8 bg-surface/60 dark:bg-stage flex items-center justify-center">
                 <div className="w-full aspect-[16/10] rounded-xl overflow-hidden border border-line dark:border-stage-line bg-paper">
-                  <motion.img
-                    src={project.screenshot}
-                    alt={
-                      project.screenshotAlt ??
-                      `${project.title} application interface`
-                    }
-                    style={prefersReducedMotion ? undefined : { scale: imageScale }}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
+                  <picture>
+                    {webpScreenshot && webpScreenshot !== project.screenshot && (
+                      <source srcSet={webpScreenshot} type="image/webp" />
+                    )}
+                    <motion.img
+                      src={project.screenshot}
+                      alt={
+                        project.screenshotAlt ??
+                        `${project.title} application interface`
+                      }
+                      width={1280}
+                      height={800}
+                      loading={spreadIndex === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      style={prefersReducedMotion ? undefined : { scale: imageScale }}
+                      className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </picture>
                 </div>
               </div>
             ) : project.diagram === "inventry-locking" ? (
@@ -163,6 +173,7 @@ export function ProjectCard({
                   transition={SNAPPY_SPRING}
                   onClick={() => setExpanded((prev) => !prev)}
                   aria-expanded={expanded}
+                  aria-controls={archPanelId}
                   className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-accent transition-colors cursor-pointer min-h-[44px]"
                 >
                   <span>
@@ -180,48 +191,47 @@ export function ProjectCard({
                   </motion.span>
                 </motion.button>
 
-                <AnimatePresence initial={false}>
-                  {expanded && (
-                    <motion.div
-                      key="arch-notes"
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
-                      className="overflow-hidden"
-                    >
-                      <div className="mt-2 pt-3 pl-4 border-l border-line-strong space-y-3 text-[13px] leading-relaxed text-ink-secondary">
-                        <div>
-                          <span className="font-medium text-ink block mb-0.5">
-                            System design
-                          </span>
-                          <p className="text-ink-muted">
-                            {project.architecture.clientArchitecture}{" "}
-                            {project.architecture.backendArchitecture}
-                          </p>
-                        </div>
+                <motion.div
+                  id={archPanelId}
+                  initial={false}
+                  animate={{
+                    height: expanded ? "auto" : 0,
+                    opacity: expanded ? 1 : 0,
+                  }}
+                  transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
+                  aria-hidden={!expanded}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-2 pt-3 pl-4 border-l border-line-strong space-y-3 text-[13px] leading-relaxed text-ink-secondary">
+                    <div>
+                      <span className="font-medium text-ink block mb-0.5">
+                        System design
+                      </span>
+                      <p className="text-ink-muted">
+                        {project.architecture.clientArchitecture}{" "}
+                        {project.architecture.backendArchitecture}
+                      </p>
+                    </div>
 
-                        <div>
-                          <span className="font-medium text-ink block mb-0.5">
-                            Key challenge
-                          </span>
-                          <p className="text-ink-muted">
-                            {project.architecture.keyTechnicalChallenge}
-                          </p>
-                        </div>
+                    <div>
+                      <span className="font-medium text-ink block mb-0.5">
+                        Key challenge
+                      </span>
+                      <p className="text-ink-muted">
+                        {project.architecture.keyTechnicalChallenge}
+                      </p>
+                    </div>
 
-                        <div>
-                          <span className="font-medium text-ink block mb-0.5">
-                            Solution
-                          </span>
-                          <p className="text-ink-secondary">
-                            {project.architecture.solutionEngineered}
-                          </p>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    <div>
+                      <span className="font-medium text-ink block mb-0.5">
+                        Solution
+                      </span>
+                      <p className="text-ink-secondary">
+                        {project.architecture.solutionEngineered}
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
             </div>
           </div>
@@ -307,6 +317,7 @@ export function ProjectCard({
               transition={SNAPPY_SPRING}
               onClick={() => setExpanded((prev) => !prev)}
               aria-expanded={expanded}
+              aria-controls={archPanelId}
               className="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink-secondary hover:text-ink transition-colors cursor-pointer min-h-[44px]"
             >
               <span>
@@ -324,59 +335,67 @@ export function ProjectCard({
               </motion.span>
             </motion.button>
 
-            <AnimatePresence initial={false}>
-              {expanded && (
-                <motion.div
-                  key="arch-index-notes"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-2 pt-2 pl-4 border-l border-line-strong space-y-3 text-[13px] leading-relaxed text-ink-secondary">
-                    <div>
-                      <span className="font-medium text-ink block mb-0.5">
-                        System design
-                      </span>
-                      <p className="text-ink-muted">
-                        {project.architecture.clientArchitecture}{" "}
-                        {project.architecture.backendArchitecture}
-                      </p>
-                    </div>
+            <motion.div
+              id={archPanelId}
+              initial={false}
+              animate={{
+                height: expanded ? "auto" : 0,
+                opacity: expanded ? 1 : 0,
+              }}
+              transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+              aria-hidden={!expanded}
+              className="overflow-hidden"
+            >
+              <div className="mt-2 pt-2 pl-4 border-l border-line-strong space-y-3 text-[13px] leading-relaxed text-ink-secondary">
+                <div>
+                  <span className="font-medium text-ink block mb-0.5">
+                    System design
+                  </span>
+                  <p className="text-ink-muted">
+                    {project.architecture.clientArchitecture}{" "}
+                    {project.architecture.backendArchitecture}
+                  </p>
+                </div>
 
-                    <div>
-                      <span className="font-medium text-ink block mb-0.5">
-                        Key challenge
-                      </span>
-                      <p className="text-ink-muted">
-                        {project.architecture.keyTechnicalChallenge}
-                      </p>
-                    </div>
+                <div>
+                  <span className="font-medium text-ink block mb-0.5">
+                    Key challenge
+                  </span>
+                  <p className="text-ink-muted">
+                    {project.architecture.keyTechnicalChallenge}
+                  </p>
+                </div>
 
-                    <div>
-                      <span className="font-medium text-ink block mb-0.5">
-                        Solution
-                      </span>
-                      <p className="text-ink-secondary">
-                        {project.architecture.solutionEngineered}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                <div>
+                  <span className="font-medium text-ink block mb-0.5">
+                    Solution
+                  </span>
+                  <p className="text-ink-secondary">
+                    {project.architecture.solutionEngineered}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
 
         {/* Right Proof Column: Screenshot when available, or Structured System Specs */}
         {project.screenshot ? (
           <div className="aspect-[16/10] w-full max-w-md lg:max-w-none rounded-xl border border-line bg-surface overflow-hidden">
-            <img
-              src={project.screenshot}
-              alt={project.screenshotAlt ?? `${project.title} application interface`}
-              className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-            />
+            <picture>
+              {webpScreenshot && webpScreenshot !== project.screenshot && (
+                <source srcSet={webpScreenshot} type="image/webp" />
+              )}
+              <img
+                src={project.screenshot}
+                alt={project.screenshotAlt ?? `${project.title} application interface`}
+                width={1280}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              />
+            </picture>
           </div>
         ) : (
           <dl className="rounded-xl border border-line bg-paper/75 p-4 space-y-3">
