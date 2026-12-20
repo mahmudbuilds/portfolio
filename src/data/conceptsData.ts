@@ -27,7 +27,7 @@ export interface PlainDataField {
 }
 
 export interface PlainProject {
-  id: "vesper" | "resonance" | "inventry" | "resumind" | "flow-batch-automator";
+  id: "rumi" | "vesper" | "resonance" | "inventry" | "resumind" | "flow-batch-automator";
   title: string;
   dateLabel: string;
   releaseTag: string;
@@ -137,6 +137,114 @@ export const conceptsMeta: ConceptMeta[] = [
 ];
 
 export const plainProjects: PlainProject[] = [
+  {
+    id: "rumi",
+    title: "Rumi",
+    dateLabel: "2026",
+    releaseTag: "v1.0",
+    status: "Live demo",
+    category: "Full-Stack",
+    summary:
+      "Helps flatmates split electricity, shared Wi-Fi data, and rent without chasing transfer screenshots. The instant the pot reaches 100%, the bill pays itself.",
+    problem:
+      "Splitting flat bills usually means one person fronts the money, begs roommates on WhatsApp, and scrolls through screenshots to see who paid.",
+    whatIBuilt:
+      "A shared bill pot that checks meter numbers and landlord accounts upfront, updates live as each share clears, and settles the bill automatically.",
+    speedNote: "Updates live for every roommate, settles automatically at 100%",
+    tradeoff:
+      "Re-checks every payment directly with the payment provider before marking a share paid, adding a brief check so nobody can fake a receipt.",
+    highlights: ["Auto-settles bills", "Live shared pot", "Verified accounts"],
+    outcomes: [
+      "Checks electricity meters, data plans, and landlord bank accounts before anyone sends a naira.",
+      "Updates every flatmate's screen in real time and sends polite cooldown-limited reminders on WhatsApp.",
+      "Generates downloadable QR links and printable receipts so the whole flat keeps a clean record.",
+    ],
+    tools: ["Next.js", "TypeScript", "Convex", "Clerk", "Payments"],
+    liveUrl: "https://rumi-umber.vercel.app",
+    githubUrl: "https://github.com/mahmudbuilds/rumi",
+    screenshot: "/projects/rumi.png",
+    screenshotAlt:
+      "Rumi landing page showing Split Bills & Beyond headline, roommate hero portrait, and Shared Electricity pot card",
+    featured: true,
+    dataMap: [
+      {
+        group: "Shared pot",
+        fields: ["Bill type & target", "Verified meter or bank", "Live payment status"],
+        note: "Every flatmate watches the same pot update in real time without refreshing.",
+      },
+      {
+        group: "Households & receipts",
+        fields: ["Flatmate invites", "Share reminders", "Verified audit trail"],
+        note: "Saved securely so past bills and receipts are always easy to look up.",
+      },
+    ],
+    nodes: [
+      {
+        id: "rumi-verify",
+        step: "Step 1",
+        title: "Check bill upfront",
+        shortNote: "Verifies the meter number, data bundle, or landlord bank first.",
+        why: "Paying into a wrong meter or account number is stressful and slow to fix.",
+        edgeCase:
+          "Blocks pot creation until the real account or customer name comes back verified.",
+        detailTag: "Verified first",
+      },
+      {
+        id: "rumi-pay",
+        step: "Step 2",
+        title: "Share & collect",
+        shortNote: "Gives every flatmate one link and a live pot balance.",
+        why: "Replaces messy group-chat transfer screenshots with one trustworthy tracker.",
+        edgeCase:
+          "Re-checks every webhook directly with the provider so spoofed messages cannot mark a share paid.",
+        detailTag: "Live updates",
+      },
+      {
+        id: "rumi-settle",
+        step: "Step 3",
+        title: "Auto-settle at 100%",
+        shortNote: "Buys the token, activates data, or pays the vendor automatically.",
+        why: "Nobody should have to remember to pay manually once everyone chipped in.",
+        edgeCase:
+          "Includes retry handling if the bill provider hiccups and refunds if a pot is canceled.",
+        detailTag: "Hands-free",
+      },
+      {
+        id: "rumi-receipt",
+        step: "Step 4",
+        title: "Receipts & history",
+        shortNote: "Saves printable receipts and tracks recurring household bills.",
+        why: "Keeps flatmates aligned next month without scrolling old chats.",
+        edgeCase:
+          "Every action is stamped in an audit log with cooldown limits on payment nudges.",
+        detailTag: "Clean record",
+      },
+    ],
+    ruleSnippet: {
+      label: "How a bill clears without screenshots",
+      lines: [
+        "1. Verify the meter number or landlord account before collecting a single naira.",
+        "2. Confirm every payment directly with the payment server, then update everyone's screen live.",
+        "3. Once the pot hits 100%, settle the bill automatically and share the token or receipt.",
+      ],
+    },
+    artifactCard: {
+      title: "Electricity pot check",
+      lines: [
+        { label: "Meter lookup", value: "Verified before paying" },
+        { label: "Webhook check", value: "Re-verified on server" },
+        { label: "At 100% funded", value: "20-digit token issued" },
+      ],
+    },
+    mobilePreview: {
+      title: "Electricity pot",
+      items: [
+        { name: "Tobi · ₦4,000", status: "Paid" },
+        { name: "Amina · ₦4,000", status: "Paid" },
+        { name: "Dayo · ₦4,000", status: "Pending" },
+      ],
+    },
+  },
   {
     id: "vesper",
     title: "Vesper",
@@ -722,9 +830,9 @@ export const plainStory = {
     },
     {
       period: "2025 to now",
-      title: "Calm interfaces and resilient apps",
+      title: "Real-time apps and calm interfaces",
       detail:
-        "Shipped Resonance and Vesper. Currently open to full-time software roles.",
+        "Shipped Rumi, Resonance, and Vesper. Currently open to full-time software roles.",
     },
   ],
 };
@@ -794,19 +902,19 @@ export const plainStackGroups: StackGroup[] = [
       {
         name: "React 19",
         plainRole: "Builds clean, responsive screens that update only what changed.",
-        usedIn: "Vesper, Resonance, Inventry",
+        usedIn: "Rumi, Vesper, Resonance, Inventry",
         systemsNote: "Isolates fast UI state so typing and panel slides stay smooth.",
       },
       {
         name: "Next.js",
         plainRole: "Powers fast multi-page apps with smooth navigation.",
-        usedIn: "Resonance, Inventry",
+        usedIn: "Rumi, Resonance, Inventry",
         systemsNote: "Separates public pages, protected account routes, and server actions.",
       },
       {
         name: "Tailwind CSS & Motion",
         plainRole: "Keeps spacing crisp, light/dark themes consistent, and movement natural.",
-        usedIn: "Vesper, this portfolio",
+        usedIn: "Rumi, Vesper, this portfolio",
         systemsNote: "Uses GPU-friendly transforms and springs for steady 60 FPS pacing.",
       },
     ],
@@ -830,7 +938,7 @@ export const plainStackGroups: StackGroup[] = [
       {
         name: "Convex",
         plainRole: "Updates live screens immediately whenever data or balances change.",
-        usedIn: "Resonance",
+        usedIn: "Rumi, Resonance",
         systemsNote: "Reactive queries, server-side credit checks, and multi-key retry actions.",
       },
       {
@@ -848,7 +956,7 @@ export const plainStackGroups: StackGroup[] = [
       {
         name: "Sign-in & Permissions",
         plainRole: "Makes sure people only see and change what belongs to them.",
-        usedIn: "Resonance (Clerk), Inventry",
+        usedIn: "Rumi, Resonance (Clerk), Inventry",
         systemsNote: "Route protection and server-checked roles on every sensitive action.",
       },
       {

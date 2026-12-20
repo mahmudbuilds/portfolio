@@ -6,6 +6,8 @@ import { SNAPPY_SPRING, TIGHT_SPRING } from "../../utils/motion";
 
 export function ProjectMiniDemo({ projectId }: { projectId: PlainProject["id"] }) {
   switch (projectId) {
+    case "rumi":
+      return <RumiMiniDemo />;
     case "inventry":
       return <InventryMiniDemo />;
     case "resonance":
@@ -17,6 +19,67 @@ export function ProjectMiniDemo({ projectId }: { projectId: PlainProject["id"] }
     case "flow-batch-automator":
       return <FlowBatchMiniDemo />;
   }
+}
+
+function RumiMiniDemo() {
+  const [paidCount, setPaidCount] = useState(2);
+  const roommates = [
+    { name: "Tobi", amount: "₦4,000" },
+    { name: "Amina", amount: "₦4,000" },
+    { name: "Dayo", amount: "₦4,000" },
+  ];
+  const isSettled = paidCount === roommates.length;
+
+  return (
+    <div className="rounded-xl border border-line bg-surface p-4 space-y-3">
+      <div className="flex items-center justify-between gap-3 flex-wrap">
+        <div>
+          <p className="text-xs font-medium text-ink">Shared Electricity Pot · ₦12,000</p>
+          <p className="text-xs text-ink-muted">
+            {isSettled
+              ? "Pot hit 100%. Prepaid meter token issued automatically."
+              : "Tap to mark the final roommate share as verified."}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setPaidCount(isSettled ? 2 : 3)}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent text-accent-ink text-xs font-medium cursor-pointer"
+        >
+          {isSettled ? (
+            <>
+              <RotateCcw className="w-3 h-3" aria-hidden="true" />
+              <span>Reset pot</span>
+            </>
+          ) : (
+            <>
+              <Check className="w-3 h-3" aria-hidden="true" />
+              <span>Pay final share</span>
+            </>
+          )}
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        {roommates.map((mate, idx) => {
+          const paid = idx < paidCount;
+          return (
+            <div
+              key={mate.name}
+              className="rounded-lg bg-surface-elevated border border-line px-3 py-2 flex items-center justify-between gap-2 text-xs"
+            >
+              <span className="font-medium text-ink">
+                {mate.name} · {mate.amount}
+              </span>
+              <span className={`font-mono text-[10px] ${paid ? "signal-green" : "text-ink-muted"}`}>
+                {paid ? "Paid" : "Pending"}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 function InventryMiniDemo() {

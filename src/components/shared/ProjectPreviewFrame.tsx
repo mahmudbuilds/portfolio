@@ -13,16 +13,25 @@ export function ProjectPreviewFrame({
   className = "",
 }: ProjectPreviewFrameProps) {
   if (project.screenshot) {
+    const webpScreenshot = project.screenshot.replace(/\.png$/i, ".webp");
     return (
       <div
         className={`relative overflow-hidden rounded-xl border border-line bg-surface ${className}`}
       >
-        <img
-          src={project.screenshot}
-          alt={project.screenshotAlt ?? `${project.title} preview`}
-          loading="lazy"
-          className="w-full h-full object-cover object-top block transition-transform duration-500 ease-out"
-        />
+        <picture>
+          {webpScreenshot !== project.screenshot && (
+            <source srcSet={webpScreenshot} type="image/webp" />
+          )}
+          <img
+            src={project.screenshot}
+            alt={project.screenshotAlt ?? `${project.title} preview`}
+            width={1280}
+            height={800}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top block transition-transform duration-500 ease-out"
+          />
+        </picture>
       </div>
     );
   }

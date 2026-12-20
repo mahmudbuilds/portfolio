@@ -9,18 +9,18 @@ import { SNAPPY_SPRING, EDITORIAL_EASE } from "../utils/motion";
  * Maps each core stack label to the exact shipped projects in portfolioData that use it.
  */
 const SKILL_PROJECT_MATCHERS: Record<string, string[]> = {
-  TypeScript: ["resonance", "inventry", "resumind", "vesper"],
-  "React 19": ["vesper", "resonance", "inventry", "resumind"],
-  "Next.js": ["resonance", "inventry"],
-  "Tailwind CSS": ["resumind", "vesper"],
+  TypeScript: ["rumi", "resonance", "inventry", "resumind", "vesper"],
+  "React 19": ["rumi", "vesper", "resonance", "inventry", "resumind"],
+  "Next.js": ["rumi", "resonance", "inventry"],
+  "Tailwind CSS": ["rumi", "resumind", "vesper"],
   Python: ["inventry"],
   "Django REST": ["inventry"],
   PostgreSQL: ["inventry"],
-  Convex: ["resonance"],
-  "Node.js": ["resonance", "inventry", "resumind", "vesper"],
-  "Auth & RBAC": ["resonance", "inventry"],
+  Convex: ["rumi", "resonance"],
+  "Node.js": ["rumi", "resonance", "inventry", "resumind", "vesper"],
+  "Auth & RBAC": ["rumi", "resonance", "inventry"],
   "Manifest V3": ["flow-batch-automator"],
-  Vercel: ["resonance", "resumind", "vesper"],
+  Vercel: ["rumi", "resonance", "resumind", "vesper"],
 };
 
 export function SkillsSection() {

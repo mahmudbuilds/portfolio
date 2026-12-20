@@ -19,6 +19,52 @@ export const developerBio = {
 
 export const projectsData: Project[] = [
   {
+    id: "rumi",
+    title: "Rumi",
+    tagline: "Splits shared flat bills and settles electricity, data, or rent the instant every flatmate pays",
+    description:
+      "A real-time bill-splitting app for flatmates across Nigeria covering prepaid electricity, shared router data, and vendor payouts. Dedicated virtual accounts, verified payment webhooks, and automated fulfillment eliminate chasing transfer screenshots.",
+    fullDescription:
+      "Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, Convex reactive queries, Clerk v7 authentication, and Novac payment APIs (test mode). Verifies meter numbers, data bundles, and landlord NUBAN bank accounts upfront, updates every flatmate's screen in real time, and triggers bill settlement automatically when a pot hits 100%.",
+    category: "Full-Stack",
+    stack: ["Next.js 16", "React 19", "TypeScript", "Convex", "Clerk", "Tailwind CSS"],
+    features: [
+      "Three bill modes: prepaid electricity (returns the 20-digit token), shared MiFi/router data, and verified rent or vendor payouts",
+      "Real-time Convex ledger with dedicated pot virtual accounts so flatmates see shares clear without refreshing or sending screenshots",
+      "HMAC-signed Convex access, Novac webhook IP allowlisting, and mandatory server-side transaction re-verification before crediting any share",
+      "Persistent households with invite codes, cooldown-protected payment reminders, downloadable QR codes, and printable PNG digital receipts",
+      "Safe cancellation with refunds, fulfillment retry handling, and multi-rail test checkout (bank transfer, card, USSD, OPay, PalmPay)",
+    ],
+    metrics: [
+      { label: "Bill modes", value: "Power, data, rent" },
+      { label: "Updates", value: "Real-time ledger" },
+      { label: "Security", value: "Verified webhooks" },
+    ],
+    architecture: {
+      clientArchitecture:
+        "Next.js 16 App Router and React 19 interface with custom Clerk auth screens, scroll-driven landing hero, floating mobile dock, QR generator, and canvas receipt exporter.",
+      backendArchitecture:
+        "Next.js route handlers orchestrate Novac checkout, meter/bank validation, webhooks, reminders, and automatic fulfillment when pots reach 100%.",
+      databaseAndStorage:
+        "Seven-table Convex reactive schema tracking households, members, pots, contributions, payment attempts, reminders, and a server-verified audit log.",
+      securityAndAuth:
+        "Clerk route protection, HMAC-signed server and viewer tokens for Convex, sliding-window rate limiting, webhook IP checks, and strict test-key enforcement.",
+      deploymentPipeline:
+        "Deployed on Vercel with managed Convex backend functions and Novac webhook callbacks.",
+      keyTechnicalChallenge:
+        "Ensuring payments are never double-credited or prematurely settled from unverified webhooks or spoofed client requests.",
+      solutionEngineered:
+        "Validated webhook source IPs, re-verified every transaction directly against Novac's API on the server, guarded late payments on settled pots, and logged all lifecycle events.",
+    },
+    liveUrl: "https://rumi-umber.vercel.app",
+    githubUrl: "https://github.com/mahmudbuilds/rumi",
+    featured: true,
+    accentHex: "#0075eb",
+    screenshot: "/projects/rumi.png",
+    screenshotAlt:
+      "Rumi bill-splitting app landing page showing the 'Split Bills & Beyond' headline, roommate portrait hero, and Shared Electricity pot card preview",
+  },
+  {
     id: "vesper",
     title: "Vesper",
     tagline: "A keyboard-first React workspace exploring 60 FPS spring choreography and offline state",
