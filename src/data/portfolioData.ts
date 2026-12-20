@@ -150,7 +150,7 @@ export const projectsData: Project[] = [
     githubUrl: "https://github.com/mahmudbuilds/resonance",
     featured: true,
     accentHex: "#2563eb",
-    screenshot: "/projects/resonance.png",
+    screenshot: "/projects/resonance.png?v=2",
     screenshotAlt:
       "Resonance AI voice synthesis studio showing the 'Voice Anything with studio clarity' hero, acoustic soundwave illustration, and interactive voice preview widget",
   },

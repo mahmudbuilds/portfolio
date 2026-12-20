@@ -13,7 +13,7 @@ export function ProjectPreviewFrame({
   className = "",
 }: ProjectPreviewFrameProps) {
   if (project.screenshot) {
-    const webpScreenshot = project.screenshot.replace(/\.png$/i, ".webp");
+    const webpScreenshot = project.screenshot.replace(/\.png(\?.*)?$/i, ".webp$1");
     return (
       <div
         className={`relative overflow-hidden rounded-xl border border-line bg-surface ${className}`}

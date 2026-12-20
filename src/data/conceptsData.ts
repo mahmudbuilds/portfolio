@@ -313,7 +313,7 @@ export const plainProjects: PlainProject[] = [
     tools: ["Next.js", "TypeScript", "Convex", "Clerk", "Audio"],
     liveUrl: "https://tryresonance.vercel.app",
     githubUrl: "https://github.com/mahmudbuilds/resonance",
-    screenshot: "/projects/resonance.png",
+    screenshot: "/projects/resonance.png?v=2",
     screenshotAlt:
       "Resonance voice studio showing the script box, speaker picker, and sound wave player",
     featured: true,
