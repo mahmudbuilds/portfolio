@@ -3,12 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-paper: var(--bg-paper);
   --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-elevated);
   --color-surface-hover: var(--bg-surface-hover);
   --color-ink: var(--text-ink);
   --color-ink-secondary: var(--text-secondary);
@@ -19,65 +20,57 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
-
-  --color-stage: var(--bg-stage);
-  --color-stage-surface: var(--bg-stage-surface);
-  --color-stage-ink: var(--text-stage);
-  --color-stage-secondary: var(--text-stage-secondary);
-  --color-stage-muted: var(--text-stage-muted);
-  --color-stage-line: var(--border-stage);
-  --color-stage-accent: var(--accent-stage);
 }
 
 @layer base {
   :root {
-    --bg-paper: #faf9f6;
-    --bg-surface: #f2f0eb;
-    --bg-surface-hover: #eae6dd;
-    --text-ink: #161614;
-    --text-secondary: #36342f;
-    --text-muted: #4f4c46;
-    --border-line: #e2dfd7;
-    --border-strong: #c2bdb1;
-    --accent: #b84a27;
-    --accent-hover: #9e3d1e;
-    --accent-ink: #faf9f6;
-    --accent-soft: rgba(184, 74, 39, 0.1);
-    --selection-bg: rgba(184, 74, 39, 0.16);
-
-    /* Inverted editorial dark-ink contrast band */
-    --bg-stage: #161614;
-    --bg-stage-surface: #21201d;
-    --text-stage: #faf9f6;
-    --text-stage-secondary: #d4d0c7;
-    --text-stage-muted: #a6a197;
-    --border-stage: #2f2d29;
-    --accent-stage: #e88468;
+    --bg-paper: #f8f8f6;
+    --bg-surface: #f1f0ec;
+    --bg-elevated: #ffffff;
+    --bg-surface-hover: #e9e8e2;
+    --text-ink: #121211;
+    --text-secondary: #3c3c38;
+    --text-muted: #5c5c55;
+    --border-line: #e4e3dc;
+    --border-strong: #c9c8be;
+    --accent: #121211;
+    --accent-hover: #2c2c29;
+    --accent-ink: #f8f8f6;
+    --accent-soft: rgba(18, 18, 17, 0.06);
+    --selection-bg: rgba(18, 18, 17, 0.12);
+    --signal-green: #166534;
+    --signal-green-soft: rgba(22, 101, 52, 0.1);
+    --signal-amber: #92400e;
+    --signal-amber-soft: rgba(146, 64, 14, 0.1);
+    --signal-blue: #1e40af;
+    --signal-blue-soft: rgba(30, 64, 175, 0.08);
+    --card-shadow: 0 1px 2px rgba(18, 18, 17, 0.04), 0 8px 24px -12px rgba(18, 18, 17, 0.08);
+    --card-shadow-lg: 0 4px 12px rgba(18, 18, 17, 0.06), 0 24px 48px -18px rgba(18, 18, 17, 0.14);
   }
 
   html.dark {
-    --bg-paper: #111110;
-    --bg-surface: #181816;
-    --bg-surface-hover: #21201d;
-    --text-ink: #f3f1ec;
-    --text-secondary: #ccc8bf;
-    --text-muted: #a39f95;
-    --border-line: #272623;
-    --border-strong: #3f3d38;
-    --accent: #e07a5f;
-    --accent-hover: #ea8e75;
-    --accent-ink: #111110;
-    --accent-soft: rgba(224, 122, 95, 0.14);
-    --selection-bg: rgba(224, 122, 95, 0.24);
-
-    /* Deep elevated obsidian contrast band in dark mode */
-    --bg-stage: #1d1b18;
-    --bg-stage-surface: #262420;
-    --text-stage: #f3f1ec;
-    --text-stage-secondary: #d4d0c7;
-    --text-stage-muted: #a8a399;
-    --border-stage: #3a3731;
-    --accent-stage: #e88468;
+    --bg-paper: #0f0f0e;
+    --bg-surface: #161615;
+    --bg-elevated: #1b1b19;
+    --bg-surface-hover: #22221f;
+    --text-ink: #f3f3ef;
+    --text-secondary: #c9c8c2;
+    --text-muted: #8f8e87;
+    --border-line: #252522;
+    --border-strong: #3a3a35;
+    --accent: #f3f3ef;
+    --accent-hover: #dad9d2;
+    --accent-ink: #0f0f0e;
+    --accent-soft: rgba(243, 243, 239, 0.08);
+    --selection-bg: rgba(243, 243, 239, 0.18);
+    --signal-green: #4ade80;
+    --signal-green-soft: rgba(74, 222, 128, 0.12);
+    --signal-amber: #fbbf24;
+    --signal-amber-soft: rgba(251, 191, 36, 0.12);
+    --signal-blue: #60a5fa;
+    --signal-blue-soft: rgba(96, 165, 250, 0.12);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 32px -14px rgba(0, 0, 0, 0.48);
+    --card-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4), 0 32px 64px -20px rgba(0, 0, 0, 0.65);
   }
 
   html {
@@ -95,7 +88,7 @@
     color: var(--text-ink);
     overflow-x: hidden;
     min-height: 100vh;
-    caret-color: var(--accent);
+    caret-color: var(--text-ink);
   }
 
   ::selection {
@@ -112,10 +105,16 @@
     text-wrap: pretty;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 3px;
-    border-radius: 4px;
+    outline: 2px solid var(--text-ink);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 
   pre,
@@ -126,80 +125,79 @@
   }
 }
 
-/* Sweeping editorial link underline */
-.editorial-link {
+/* Smooth hairline link underline */
+.clean-link {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
 
-.editorial-link::after {
+.clean-link::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: -1px;
   height: 1px;
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.editorial-link:hover::after,
-.editorial-link:focus-visible::after {
+.clean-link:hover::after,
+.clean-link:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left center;
 }
 
-/* Subtle pulsing availability beacon */
-@keyframes beaconPulse {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  50% {
-    transform: scale(2.1);
-    opacity: 0;
-  }
-}
-
-.beacon-ring {
-  animation: beaconPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-/* SVG flowing dash for live concurrency simulation */
-@keyframes signalFlow {
+/* Animated dashed flow for diagrams */
+@keyframes signalDash {
   to {
-    stroke-dashoffset: -24;
+    stroke-dashoffset: -20;
   }
 }
 
-.signal-flow {
-  animation: signalFlow 0.75s linear infinite;
+.signal-dash {
+  animation: signalDash 0.9s linear infinite;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .beacon-ring,
-  .signal-flow {
-    animation: none;
-  }
-  .editorial-link::after {
-    transition: opacity 150ms ease;
-    transform: scaleX(1);
-    opacity: 0;
-  }
-  .editorial-link:hover::after,
-  .editorial-link:focus-visible::after {
-    opacity: 1;
-  }
+/* Subtle elevation utilities without heavy shadows */
+.elevated-surface {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-line);
+  box-shadow: var(--card-shadow);
 }
 
-/* Hide scrollbar for horizontal strips */
+.elevated-surface-lg {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-line);
+  box-shadow: var(--card-shadow-lg);
+}
+
+.signal-green {
+  color: var(--signal-green);
+}
+.signal-green-bg {
+  background-color: var(--signal-green-soft);
+  color: var(--signal-green);
+}
+.signal-amber {
+  color: var(--signal-amber);
+}
+.signal-amber-bg {
+  background-color: var(--signal-amber-soft);
+  color: var(--signal-amber);
+}
+.signal-blue {
+  color: var(--signal-blue);
+}
+.signal-blue-bg {
+  background-color: var(--signal-blue-soft);
+  color: var(--signal-blue);
+}
+
+/* Hide scrollbar for clean horizontal strips */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -208,13 +206,13 @@
   scrollbar-width: none;
 }
 
-/* Minimal palette-matched scrollbar */
+/* Refined minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-paper);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
@@ -224,11 +222,29 @@
   background: var(--text-muted);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .signal-dash {
+    animation: none;
+  }
+  .clean-link::after {
+    transition: opacity 150ms ease;
+    transform: scaleX(1);
+    opacity: 0;
+  }
+  .clean-link:hover::after,
+  .clean-link:focus-visible::after {
+    opacity: 1;
+  }
+}
+
 /* Print styles for resume */
 @media print {
   body {
     background: #ffffff !important;
-    color: #161614 !important;
+    color: #121211 !important;
   }
   .no-print {
     display: none !important;
