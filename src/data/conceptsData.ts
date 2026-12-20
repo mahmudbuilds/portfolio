@@ -699,3 +699,177 @@ export const plainTimeline = [
     ],
   },
 ];
+
+export const plainStory = {
+  heading: "A bit about me",
+  lead: "I started building software in 2023 because I liked turning everyday annoyances into calm, reliable tools.",
+  paragraphs: [
+    "My name is Mahmud Tella — online you’ll find me as @mahmudbuilds. I live in Nigeria and work remotely with people anywhere in the world. Over the last couple of years, I’ve published 27 public repositories on GitHub and shipped full web apps from blank screen to live users.",
+    "I don’t think of design and backend work as two separate jobs. A pretty button feels broken if it forgets your data or freezes when two people click at once — and a rock-solid server doesn’t help if the screen confuses everyone using it. I enjoy owning the whole experience end to end.",
+    "Most of my favorite projects started from real friction: keeping warehouse counts honest during simultaneous orders, stopping voice exports from dying under traffic limits, checking resumes without uploading private info, and cutting out endless browser download pop-ups.",
+  ],
+  chapters: [
+    {
+      period: "2023",
+      title: "Started building in public",
+      detail:
+        "Joined GitHub, learned full-stack fundamentals by shipping real projects, and focused on solving everyday problems with code.",
+    },
+    {
+      period: "2024",
+      title: "Reliable apps & privacy tools",
+      detail:
+        "Shipped Inventry (accurate stock tracking), ResuMind (private in-browser resume checks), and Flow Batch Automator (hands-free saving).",
+    },
+    {
+      period: "2025 – Now",
+      title: "Calm interfaces & resilient systems",
+      detail:
+        "Launched Resonance (9+ language voice studio with backup switching) and Vesper (keyboard-first workspace). Currently open to full-time roles.",
+    },
+  ],
+};
+
+export const plainNow = [
+  { label: "Status", value: "Open to full-time roles" },
+  { label: "Based in", value: "Nigeria · WAT (UTC+1)" },
+  { label: "Works with", value: "Remote teams worldwide" },
+  { label: "GitHub", value: "27 public repositories" },
+  { label: "Reply time", value: "Usually within 24 hours" },
+];
+
+export const plainPrinciples = [
+  {
+    title: "Put important rules where nothing can skip them",
+    productView:
+      "Apps should feel predictable even when dozens of people click at the exact same second.",
+    systemsView:
+      "Checking stock on the screen isn't enough. The database itself enforces the rule so counts never go negative.",
+    proof: "Inventry",
+    proofUrl: "https://github.com/mahmudbuilds/inventry",
+  },
+  {
+    title: "Plan for bad days, not just smooth ones",
+    productView:
+      "When a background service gets busy, people shouldn’t lose their work or stare at an error.",
+    systemsView:
+      "I build automatic retries and backup keys from day one so voice exports finish cleanly during spikes.",
+    proof: "Resonance",
+    proofUrl: "https://github.com/mahmudbuilds/resonance",
+  },
+  {
+    title: "Only send data to a server when it helps",
+    productView:
+      "Tools feel faster and safer when your private files stay on your own computer.",
+    systemsView:
+      "Running PDF parsing and note storage in the browser cuts wait times, hosting cost, and privacy risk.",
+    proof: "ResuMind & Vesper",
+    proofUrl: "https://github.com/mahmudbuilds/ResuMind",
+  },
+];
+
+export interface StackTool {
+  name: string;
+  plainRole: string;
+  usedIn: string;
+  systemsNote: string;
+}
+
+export interface StackGroup {
+  title: string;
+  subtitle: string;
+  tools: StackTool[];
+}
+
+export const plainStackGroups: StackGroup[] = [
+  {
+    title: "Screens & interactions",
+    subtitle: "What visitors actually see, tap, and feel.",
+    tools: [
+      {
+        name: "TypeScript",
+        plainRole: "Catches mistakes early so features stay dependable as apps grow.",
+        usedIn: "All projects",
+        systemsNote: "Shared types between screens and servers prevent mismatched data.",
+      },
+      {
+        name: "React 19",
+        plainRole: "Builds clean, responsive screens that update only what changed.",
+        usedIn: "Vesper, Resonance, Inventry",
+        systemsNote: "Isolates fast UI state so typing and panel slides stay smooth.",
+      },
+      {
+        name: "Next.js",
+        plainRole: "Powers fast multi-page apps with smooth navigation.",
+        usedIn: "Resonance, Inventry",
+        systemsNote: "Separates public pages, protected account routes, and server actions.",
+      },
+      {
+        name: "Tailwind CSS & Motion",
+        plainRole: "Keeps spacing crisp, light/dark themes consistent, and movement natural.",
+        usedIn: "Vesper, this portfolio",
+        systemsNote: "Uses GPU-friendly transforms and springs for steady 60 FPS pacing.",
+      },
+    ],
+  },
+  {
+    title: "Behind the scenes & data",
+    subtitle: "Quiet rules that store information safely and keep apps up.",
+    tools: [
+      {
+        name: "Python & Django REST",
+        plainRole: "Handles logins, staff permissions, and clear business rules.",
+        usedIn: "Inventry",
+        systemsNote: "Validates every request and separates Admin, Manager, and Staff access.",
+      },
+      {
+        name: "PostgreSQL",
+        plainRole: "Stores structured data like products, orders, and full history.",
+        usedIn: "Inventry",
+        systemsNote: "Atomic row-level locking serializes competing orders to prevent overselling.",
+      },
+      {
+        name: "Convex",
+        plainRole: "Updates live screens immediately whenever data or balances change.",
+        usedIn: "Resonance",
+        systemsNote: "Reactive queries, server-side credit checks, and multi-key retry actions.",
+      },
+      {
+        name: "Node.js",
+        plainRole: "Runs build scripts, helper tooling, and server-side tasks.",
+        usedIn: "Web apps & tooling",
+        systemsNote: "Powers fast static prerendering and API integrations.",
+      },
+    ],
+  },
+  {
+    title: "Safety, browser tools & shipping",
+    subtitle: "Everything that protects users and gets products online.",
+    tools: [
+      {
+        name: "Sign-in & Permissions",
+        plainRole: "Makes sure people only see and change what belongs to them.",
+        usedIn: "Resonance (Clerk), Inventry",
+        systemsNote: "Route protection and server-checked roles on every sensitive action.",
+      },
+      {
+        name: "Chrome Extensions",
+        plainRole: "Builds handy tools that run right beside the sites you use.",
+        usedIn: "Flow Batch Automator",
+        systemsNote: "Isolated side panel, queue state, and user-approved direct folder saving.",
+      },
+      {
+        name: "Local Storage & PDF Tools",
+        plainRole: "Lets apps work offline and read files without uploading them.",
+        usedIn: "Vesper, ResuMind",
+        systemsNote: "Coordinate-aware PDF reading in memory and persistent local preferences.",
+      },
+      {
+        name: "Git, GitHub & Vercel",
+        plainRole: "Tracks every change safely and deploys updates quickly worldwide.",
+        usedIn: "All projects",
+        systemsNote: "Static prerendering, edge caching, and clean continuous deploys.",
+      },
+    ],
+  },
+];

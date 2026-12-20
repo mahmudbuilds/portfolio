@@ -85,10 +85,17 @@ export function ConceptHub({
               className="group block px-5 sm:px-7 py-6 sm:py-7 hover:bg-surface/70 transition-colors"
             >
               <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-start">
-                <div className="md:col-span-2 flex items-center gap-3 md:flex-col md:items-start md:gap-1">
-                  <span className="font-mono text-xs font-medium px-2 py-0.5 rounded-md bg-surface border border-line text-ink">
-                    {concept.id}
-                  </span>
+                <div className="md:col-span-2 flex items-center gap-2 md:flex-col md:items-start md:gap-1.5">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <span className="font-mono text-xs font-medium px-2 py-0.5 rounded-md bg-surface border border-line text-ink">
+                      {concept.id}
+                    </span>
+                    {concept.id === "/1" && (
+                      <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-accent text-accent-ink">
+                        Picked
+                      </span>
+                    )}
+                  </div>
                   <span className="text-xs text-ink-muted">{concept.feel}</span>
                 </div>
 
