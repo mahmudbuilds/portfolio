@@ -15,7 +15,6 @@ import { SimpleFooter } from "../shared/SimpleFooter";
 import { ProfileAvatar } from "../shared/ProfileAvatar";
 import { LiquidMetalButton } from "../shared/LiquidMetalButton";
 import { copyToClipboard } from "../../utils/clipboard";
-import type { AppRoute } from "../../utils/router";
 import type { Theme } from "../../hooks/useTheme";
 import { SNAPPY_SPRING, TIGHT_SPRING, SMOOTH_EASE } from "../../utils/motion";
 
@@ -24,14 +23,12 @@ type ViewMode = "simple" | "details";
 interface DualModePortfolioProps {
   theme: Theme;
   onToggleTheme: () => void;
-  onNavigate: (next: AppRoute) => void;
   onOpenResume: (trigger?: HTMLElement | null) => void;
 }
 
 export function DualModePortfolio({
   theme,
   onToggleTheme,
-  onNavigate,
   onOpenResume,
 }: DualModePortfolioProps) {
   const [mode, setMode] = useState<ViewMode>("simple");
@@ -53,14 +50,13 @@ export function DualModePortfolio({
     <div className="min-h-screen bg-paper text-ink">
       {/* Calm sticky top bar with one clear toggle */}
       <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
           <div className="flex items-center gap-6 min-w-0">
             <a
               href="#top"
-              className="inline-flex items-center gap-2.5 text-sm font-medium tracking-[-0.01em] text-ink whitespace-nowrap"
+              className="text-xs sm:text-sm font-medium tracking-[-0.01em] text-ink whitespace-nowrap"
             >
-              <ProfileAvatar size="xs" />
-              <span className="hidden xs:inline sm:inline">{plainBio.name}</span>
+              {plainBio.handle}
             </a>
             <nav
               aria-label="Page sections"
@@ -97,7 +93,7 @@ export function DualModePortfolio({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setMode(tab.id)}
-                  className={`relative px-3.5 sm:px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`relative px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     active ? "text-accent-ink" : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -143,16 +139,16 @@ export function DualModePortfolio({
 
       <main
         id="top"
-        className="max-w-5xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-8 space-y-24 sm:space-y-28"
+        className="max-w-5xl mx-auto px-4 sm:px-8 pt-8 sm:pt-14 pb-6 space-y-12 sm:space-y-16"
       >
         {/* Hero */}
-        <section className="max-w-2xl space-y-7">
+        <section className="max-w-2xl space-y-5 sm:space-y-6">
           <div className="flex items-center gap-3.5">
             <ProfileAvatar size="md" />
             <div className="space-y-0.5">
-              <p className="text-sm font-medium text-ink">{plainBio.name}</p>
+              <p className="text-sm sm:text-base font-medium text-ink">{plainBio.name}</p>
               <p className="text-xs font-mono text-ink-muted">
-                {plainBio.handle} · {plainBio.location}
+                {plainBio.location}
               </p>
             </div>
           </div>
@@ -164,17 +160,17 @@ export function DualModePortfolio({
               animate={{ clipPath: "inset(0 0 0% 0)", opacity: 1, y: 0 }}
               exit={{ clipPath: "inset(100% 0 0 0)", opacity: 0, y: -6 }}
               transition={{ duration: 0.28, ease: SMOOTH_EASE }}
-              className="space-y-4"
+              className="space-y-3 sm:space-y-4"
             >
               <MaskedHeading
                 as="h1"
-                className="text-[clamp(2.45rem,6vw,4.25rem)] leading-[1.04] tracking-[-0.035em] font-medium text-ink"
+                className="text-[clamp(2.15rem,6vw,4.25rem)] leading-[1.05] tracking-[-0.035em] font-medium text-ink"
               >
                 {mode === "simple"
                   ? "I build clean, fast web apps."
                   : "How my apps work inside."}
               </MaskedHeading>
-              <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[54ch]">
+              <p className="text-sm sm:text-lg text-ink-secondary leading-relaxed max-w-[54ch]">
                 {mode === "simple"
                   ? "I work with remote teams from Nigeria. Use the switch at the top to see the problem behind each project and how I fixed it."
                   : "Same projects, shown with simple 3-step flows so you can see the problem, the fix, and the result at a glance."}
@@ -216,8 +212,8 @@ export function DualModePortfolio({
         </section>
 
         {/* Projects */}
-        <section id="work" className="space-y-16 sm:space-y-20 scroll-mt-24" aria-label="Selected work">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-6 border-b border-line">
+        <section id="work" className="scroll-mt-20" aria-label="Selected work">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 sm:gap-2 pb-4 sm:pb-6 border-b border-line">
             <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">
               Projects
             </h2>
@@ -228,37 +224,38 @@ export function DualModePortfolio({
             </p>
           </div>
 
-          {plainProjects.map((project, index) => (
-            <ProjectMorphRow
-              key={project.id}
-              project={project}
-              mode={mode}
-              reversed={index % 2 === 1}
-              isFirst={index === 0}
-            />
-          ))}
+          <div className="divide-y divide-line">
+            {plainProjects.map((project, index) => (
+              <ProjectMorphRow
+                key={project.id}
+                project={project}
+                mode={mode}
+                reversed={index % 2 === 1}
+              />
+            ))}
+          </div>
         </section>
 
         {/* About me */}
-        <section id="about" className="border-t border-line pt-16 sm:pt-20 scroll-mt-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-3">
+        <section id="about" className="border-t border-line pt-10 sm:pt-14 scroll-mt-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-7 space-y-5">
+              <div className="space-y-2.5">
                 <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">
                   About me
                 </h2>
-                <p className="text-lg text-ink leading-snug max-w-[46ch]">
+                <p className="text-base sm:text-lg text-ink leading-snug max-w-[46ch]">
                   {plainStory.lead}
                 </p>
               </div>
 
-              <div className="space-y-4 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-[60ch]">
+              <div className="space-y-3.5 text-sm sm:text-base text-ink-secondary leading-relaxed max-w-[60ch]">
                 {plainStory.paragraphs.map((para) => (
                   <p key={para}>{para}</p>
                 ))}
               </div>
 
-              <ol className="pt-4 space-y-4 border-l border-line pl-5">
+              <ol className="pt-2 space-y-3.5 border-l border-line pl-5">
                 {plainStory.chapters.map((chapter) => (
                   <li key={chapter.period} className="relative space-y-0.5">
                     <span
@@ -282,16 +279,10 @@ export function DualModePortfolio({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-line bg-surface-elevated p-6 space-y-5">
-                <div className="flex items-center gap-3.5 pb-4 border-b border-line">
-                  <ProfileAvatar size="md" />
-                  <div className="space-y-0.5 min-w-0">
-                    <h3 className="text-sm font-medium text-ink">At a glance</h3>
-                    <p className="text-xs font-mono text-ink-muted truncate">
-                      {plainBio.name} · {plainBio.handle}
-                    </p>
-                  </div>
-                </div>
+              <div className="rounded-2xl border border-line bg-surface-elevated p-5 sm:p-6 space-y-4">
+                <h3 className="text-sm font-medium text-ink pb-3 border-b border-line">
+                  At a glance
+                </h3>
                 <dl className="divide-y divide-line text-sm">
                   {plainNow.map((item) => (
                     <div
@@ -311,8 +302,8 @@ export function DualModePortfolio({
         </section>
 
         {/* Tools */}
-        <section id="tools" className="border-t border-line pt-16 sm:pt-20 space-y-10 scroll-mt-24">
-          <div className="space-y-2 max-w-xl">
+        <section id="tools" className="border-t border-line pt-10 sm:pt-14 space-y-6 sm:space-y-8 scroll-mt-20">
+          <div className="space-y-1.5 max-w-xl">
             <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">
               Tools I use
             </h2>
@@ -321,20 +312,20 @@ export function DualModePortfolio({
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             {plainStackGroups.map((group) => (
               <div
                 key={group.title}
-                className="rounded-2xl border border-line bg-surface-elevated p-5 sm:p-6 space-y-5"
+                className="rounded-2xl border border-line bg-surface-elevated p-4 sm:p-6 space-y-4"
               >
-                <div className="space-y-1 pb-4 border-b border-line">
+                <div className="space-y-1 pb-3 border-b border-line">
                   <h3 className="text-base font-medium text-ink">{group.title}</h3>
                   <p className="text-xs text-ink-muted leading-relaxed">
                     {group.subtitle}
                   </p>
                 </div>
 
-                <ul className="space-y-4">
+                <ul className="space-y-3 sm:space-y-4">
                   {group.tools.map((tool) => (
                     <li key={tool.name} className="space-y-1">
                       <div className="flex items-baseline justify-between gap-2">
@@ -356,10 +347,7 @@ export function DualModePortfolio({
           </div>
         </section>
 
-        <SimpleFooter
-          onOpenResume={onOpenResume}
-          onOpenConcepts={() => onNavigate("/concepts")}
-        />
+        <SimpleFooter onOpenResume={onOpenResume} />
       </main>
     </div>
   );
@@ -369,24 +357,20 @@ function ProjectMorphRow({
   project,
   mode,
   reversed,
-  isFirst,
 }: {
   project: PlainProject;
   mode: ViewMode;
   reversed: boolean;
-  isFirst: boolean;
 }) {
   return (
     <motion.article
       layout
       transition={SNAPPY_SPRING}
-      className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
-        isFirst ? "pt-0" : "border-t border-line pt-12"
-      }`}
+      className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center py-8 sm:py-12 first:pt-6 sm:first:pt-10 last:pb-0"
     >
       {/* Text Column */}
       <div
-        className={`lg:col-span-5 space-y-5 ${reversed ? "lg:order-2" : "lg:order-1"}`}
+        className={`lg:col-span-5 space-y-4 sm:space-y-5 ${reversed ? "lg:order-2" : "lg:order-1"}`}
       >
         <div className="space-y-1.5">
           <div className="flex items-center gap-2.5 text-xs font-mono text-ink-muted">
@@ -498,7 +482,7 @@ function ProjectMorphRow({
                 animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
                 exit={{ opacity: 0.2, clipPath: "inset(100% 0 0 0)" }}
                 transition={{ duration: 0.3, ease: SMOOTH_EASE }}
-                className="rounded-2xl border border-line bg-surface-elevated p-5 sm:p-7 space-y-5"
+                className="rounded-2xl border border-line bg-surface-elevated p-4 sm:p-7 space-y-4 sm:space-y-5"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-medium text-ink">How it works in 3 steps</span>
@@ -507,11 +491,11 @@ function ProjectMorphRow({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
                   {project.nodes.slice(0, 3).map((node, i) => (
                     <div
                       key={node.id}
-                      className="rounded-xl bg-surface border border-line p-4 space-y-1.5"
+                      className="rounded-xl bg-surface border border-line p-3.5 sm:p-4 space-y-1.5"
                     >
                       <span className="font-mono text-[10px] text-ink-muted block">
                         Step {i + 1}

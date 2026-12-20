@@ -1,15 +1,3 @@
-import type { AppRoute } from "../utils/router";
-
-export interface ConceptMeta {
-  id: Exclude<AppRoute, "/">;
-  number: string;
-  title: string;
-  shortTitle: string;
-  summary: string;
-  bestFor: string;
-  feel: string;
-}
-
 export interface PlainNode {
   id: string;
   step: string;
@@ -82,59 +70,6 @@ export const plainBio = {
   twitter: "https://x.com/mahmudbuilds",
   resumePdfUrl: "/Mahmud-Tella-Resume.pdf",
 };
-
-export const conceptsMeta: ConceptMeta[] = [
-  {
-    id: "/1",
-    number: "1",
-    title: "Product vs. Behind the Scenes",
-    shortTitle: "Dual Mode",
-    summary:
-      "A calm showcase with one toggle in the top bar that smoothly flips the whole page from the finished app to how it works underneath.",
-    bestFor: "People who want to see both clean design and smart problem-solving.",
-    feel: "Calm, crisp, smooth morph",
-  },
-  {
-    id: "/2",
-    number: "2",
-    title: "Interactive Project Map",
-    shortTitle: "Project Map",
-    summary:
-      "Every project is drawn as a simple step-by-step path. Click any step to see why it exists and what went wrong that it solves.",
-    bestFor: "People who love clear thinking without walls of text.",
-    feel: "Visual, quiet, informative",
-  },
-  {
-    id: "/3",
-    number: "3",
-    title: "Command-First Workspace",
-    shortTitle: "Workspace",
-    summary:
-      "Feels like a fast desktop app with a floating dock and a press-⌘K search bar to filter work, jump to previews, or copy my email instantly.",
-    bestFor: "Making a sharp, modern first impression right away.",
-    feel: "Fast, tactile, focused",
-  },
-  {
-    id: "/4",
-    number: "4",
-    title: "Living Ship Log",
-    shortTitle: "Ship Log",
-    summary:
-      "A clean timeline of everything I’ve built and improved. Click any entry to open a tiny working demo right inside the page.",
-    bestFor: "Showing steady momentum and letting visitors try ideas live.",
-    feel: "Structured, honest, hands-on",
-  },
-  {
-    id: "/5",
-    number: "5",
-    title: "Artifact Stack",
-    shortTitle: "Card Stack",
-    summary:
-      "Minimal project cards on a quiet canvas. Hover to fan out extra peeks behind each card, then click to open the full story.",
-    bestFor: "Standing out while staying tasteful and easy to browse.",
-    feel: "Playful, refined, tactile",
-  },
-];
 
 export const plainProjects: PlainProject[] = [
   {
@@ -791,20 +726,6 @@ export const plainSkills = [
     group: "Everyday tools",
     summary: "Browser extensions, safe sign-in, and fast worldwide hosting.",
     items: ["Node.js", "Sign-in & Roles", "Chrome Extensions", "Vercel"],
-  },
-];
-
-export const plainTimeline = [
-  {
-    date: "2023 – Present",
-    title: "Independent Software Engineer",
-    summary:
-      "Designing and shipping complete web apps and browser tools, from first screen sketch to the rules protecting people's data.",
-    notes: [
-      "Built reliable store and warehouse backends that keep counts exact even when orders arrive together.",
-      "Created smooth voice and workspace apps with automatic backup switching and zero clutter.",
-      "Shipped privacy-first browser tools that run right on your own computer without uploading personal files.",
-    ],
   },
 ];
 

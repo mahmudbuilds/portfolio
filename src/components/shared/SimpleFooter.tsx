@@ -6,15 +6,9 @@ import { LiquidMetalButton } from "./LiquidMetalButton";
 
 interface SimpleFooterProps {
   onOpenResume: (trigger?: HTMLElement | null) => void;
-  onOpenConcepts?: () => void;
-  compact?: boolean;
 }
 
-export function SimpleFooter({
-  onOpenResume,
-  onOpenConcepts,
-  compact = false,
-}: SimpleFooterProps) {
+export function SimpleFooter({ onOpenResume }: SimpleFooterProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -26,9 +20,9 @@ export function SimpleFooter({
   };
 
   return (
-    <footer className={`border-t border-line ${compact ? "pt-10 pb-24" : "pt-16 pb-20"}`}>
-      <div className="space-y-8">
-        <div className="space-y-3 max-w-xl">
+    <footer className="border-t border-line pt-10 sm:pt-14 pb-10 sm:pb-14">
+      <div className="space-y-6 sm:space-y-8">
+        <div className="space-y-2.5 sm:space-y-3 max-w-xl">
           <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">
             Say hello
           </h2>
@@ -38,7 +32,7 @@ export function SimpleFooter({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3.5">
+        <div className="flex flex-wrap items-center gap-3">
           <LiquidMetalButton onClick={handleCopy}>
             {copied ? (
               <>
@@ -63,23 +57,11 @@ export function SimpleFooter({
           </button>
         </div>
 
-        <div className="pt-6 border-t border-line/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-ink-muted">
+        <div className="pt-5 border-t border-line/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-ink-muted">
           <span>
             {plainBio.name} · {plainBio.location} · {plainBio.replyTime}
           </span>
           <div className="flex flex-wrap items-center gap-5">
-            {onOpenConcepts && (
-              <a
-                href="/concepts"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenConcepts();
-                }}
-                className="clean-link hover:text-ink transition-colors"
-              >
-                Other layouts
-              </a>
-            )}
             <a
               href={plainBio.github}
               target="_blank"
