@@ -7,6 +7,8 @@ const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 const ssrDir = path.join(rootDir, "dist-ssr");
 
+const ROUTES = ["/", "/1", "/2", "/3", "/4", "/5"];
+
 async function prerender() {
   const ssrEntryPath = path.join(ssrDir, "entry-server.js");
   if (!fs.existsSync(ssrEntryPath)) {
@@ -14,20 +16,36 @@ async function prerender() {
   }
 
   const { render } = await import(pathToFileURL(ssrEntryPath).href);
-  const appHtml = render();
 
   const indexPath = path.join(distDir, "index.html");
-  let html = fs.readFileSync(indexPath, "utf8");
+  const templateHtml = fs.readFileSync(indexPath, "utf8");
 
   const slot = "<!--app-html-->";
-  if (!html.includes(slot)) {
+  if (!templateHtml.includes(slot)) {
     throw new Error(`Prerender slot ${slot} not found in ${indexPath}`);
   }
 
   const today = new Date().toISOString().slice(0, 10);
-  html = html.replace(slot, appHtml);
-  html = html.replace(/"dateModified":\s*"\d{4}-\d{2}-\d{2}"/, `"dateModified": "${today}"`);
-  fs.writeFileSync(indexPath, html, "utf8");
+
+  for (const route of ROUTES) {
+    const appHtml = render(route);
+    let html = templateHtml.replace(slot, appHtml);
+    html = html.replace(
+      /"dateModified":\s*"\d{4}-\d{2}-\d{2}"/,
+      `"dateModified": "${today}"`
+    );
+
+    const outPath =
+      route === "/"
+        ? indexPath
+        : path.join(distDir, route.slice(1), "index.html");
+
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, html, "utf8");
+    console.log(
+      `[prerender] ${route} -> ${path.relative(rootDir, outPath)} (${appHtml.length.toLocaleString()} bytes)`
+    );
+  }
 
   const sitemapPath = path.join(distDir, "sitemap.xml");
   if (fs.existsSync(sitemapPath)) {
@@ -38,9 +56,6 @@ async function prerender() {
   }
 
   fs.rmSync(ssrDir, { recursive: true, force: true });
-  console.log(
-    `[prerender] Injected ${appHtml.length.toLocaleString()} bytes of static HTML into dist/index.html (lastmod=${today})`
-  );
 }
 
 prerender().catch((err) => {
