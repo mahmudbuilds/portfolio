@@ -1,18 +1,25 @@
 import { useState, useRef } from "react";
 import { MotionConfig } from "motion/react";
-import { SiteNav, HeroSection } from "./components/Header";
-import { ProjectsSection } from "./components/ProjectsSection";
-import { ExperienceSection } from "./components/ExperienceSection";
-import { SkillsSection } from "./components/SkillsSection";
-import { PhilosophySection } from "./components/PhilosophySection";
-import { ContactFooter } from "./components/ContactFooter";
 import { ResumeModal } from "./components/ResumeModal";
+import { ConceptHub } from "./components/concepts/ConceptHub";
+import { DualModePortfolio } from "./components/concepts/DualModePortfolio";
+import { InteractiveMapPortfolio } from "./components/concepts/InteractiveMapPortfolio";
+import { CommandWorkspacePortfolio } from "./components/concepts/CommandWorkspacePortfolio";
+import { ChangelogPortfolio } from "./components/concepts/ChangelogPortfolio";
+import { ArtifactStackPortfolio } from "./components/concepts/ArtifactStackPortfolio";
+import { ConceptSwitcher } from "./components/shared/ConceptSwitcher";
 import { useTheme } from "./hooks/useTheme";
+import { useAppRoute } from "./utils/router";
 
-export function App() {
+interface AppProps {
+  initialPath?: string;
+}
+
+export function App({ initialPath }: AppProps = {}) {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const { theme, toggleTheme } = useTheme();
+  const { route, navigate } = useAppRoute(initialPath);
 
   const handleOpenResume = (trigger?: HTMLElement | null) => {
     lastTriggerRef.current = trigger ?? (document.activeElement as HTMLElement | null);
@@ -26,41 +33,55 @@ export function App() {
     });
   };
 
-  return (
-    <MotionConfig reducedMotion="user">
-      <div
-        id="top"
-        className="min-h-screen bg-paper text-ink antialiased font-sans transition-colors duration-200"
-      >
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-ink focus:text-paper focus:text-sm focus:font-medium"
-        >
-          Skip to content
-        </a>
-
-        <div className={isResumeOpen ? "no-print" : ""}>
-          <SiteNav
-            onOpenResume={handleOpenResume}
+  const renderRoute = () => {
+    switch (route) {
+      case "/1":
+        return <DualModePortfolio onOpenResume={handleOpenResume} />;
+      case "/2":
+        return <InteractiveMapPortfolio onOpenResume={handleOpenResume} />;
+      case "/3":
+        return (
+          <CommandWorkspacePortfolio
+            route={route}
+            onNavigate={navigate}
             theme={theme}
             onToggleTheme={toggleTheme}
+            onOpenResume={handleOpenResume}
           />
+        );
+      case "/4":
+        return <ChangelogPortfolio onOpenResume={handleOpenResume} />;
+      case "/5":
+        return <ArtifactStackPortfolio onOpenResume={handleOpenResume} />;
+      case "/":
+      default:
+        return (
+          <ConceptHub
+            onNavigate={navigate}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onOpenResume={handleOpenResume}
+          />
+        );
+    }
+  };
 
-          <main id="main-content">
-            <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 md:pt-20 pb-24 sm:pb-32 space-y-24 sm:space-y-32">
-              <HeroSection onOpenResume={handleOpenResume} />
+  const showFloatingSwitcher = route !== "/" && route !== "/3";
 
-              <ProjectsSection />
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-paper text-ink antialiased font-sans transition-colors duration-200">
+        <div className={isResumeOpen ? "no-print" : ""}>
+          {renderRoute()}
 
-              <ExperienceSection />
-
-              <SkillsSection />
-            </div>
-
-            <PhilosophySection />
-          </main>
-
-          <ContactFooter onOpenResume={handleOpenResume} />
+          {showFloatingSwitcher && (
+            <ConceptSwitcher
+              route={route}
+              onNavigate={navigate}
+              theme={theme}
+              onToggleTheme={toggleTheme}
+            />
+          )}
         </div>
 
         <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />
