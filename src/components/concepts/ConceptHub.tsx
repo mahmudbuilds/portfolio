@@ -3,6 +3,8 @@ import { ArrowUpRight, Sun, Moon, FileText } from "lucide-react";
 import { conceptsMeta, plainBio } from "../../data/conceptsData";
 import { MaskedHeading } from "../shared/MaskedHeading";
 import { SimpleFooter } from "../shared/SimpleFooter";
+import { ProfileAvatar } from "../shared/ProfileAvatar";
+import { LiquidMetalButton } from "../shared/LiquidMetalButton";
 import type { AppRoute } from "../../utils/router";
 import type { Theme } from "../../hooks/useTheme";
 import { SNAPPY_SPRING } from "../../utils/motion";
@@ -24,9 +26,12 @@ export function ConceptHub({
     <div className="min-h-screen bg-paper text-ink">
       <header className="sticky top-0 z-30 border-b border-line/80 bg-paper/85 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-          <span className="text-sm font-medium tracking-[-0.01em] text-ink">
-            {plainBio.name}
-          </span>
+          <div className="flex items-center gap-2.5">
+            <ProfileAvatar size="xs" />
+            <span className="text-sm font-medium tracking-[-0.01em] text-ink">
+              {plainBio.name}
+            </span>
+          </div>
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -53,7 +58,7 @@ export function ConceptHub({
       </header>
 
       <main className="max-w-5xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-8 space-y-16 sm:space-y-20">
-        <section className="max-w-3xl space-y-5">
+        <section className="max-w-3xl space-y-6">
           <MaskedHeading
             as="h1"
             className="text-[clamp(2.4rem,5.8vw,4.3rem)] leading-[1.03] tracking-[-0.035em] font-medium text-ink"
@@ -64,6 +69,23 @@ export function ConceptHub({
             {plainBio.intro} Pick any layout below to try a different direction —
             all written in plain, easy-to-read language.
           </p>
+          <div className="flex items-center gap-3 pt-1">
+            <LiquidMetalButton
+              href="/1"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("/1");
+              }}
+            >
+              <span>Open main portfolio</span>
+            </LiquidMetalButton>
+            <LiquidMetalButton
+              viewMode="icon"
+              ariaLabel="Open Dual Mode portfolio (/1)"
+              title="Open Concept 1"
+              onClick={() => onNavigate("/1")}
+            />
+          </div>
         </section>
 
         <section

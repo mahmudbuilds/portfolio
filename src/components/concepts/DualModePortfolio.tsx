@@ -13,6 +13,8 @@ import {
 import { MaskedHeading } from "../shared/MaskedHeading";
 import { ProjectPreviewFrame } from "../shared/ProjectPreviewFrame";
 import { SimpleFooter } from "../shared/SimpleFooter";
+import { ProfileAvatar } from "../shared/ProfileAvatar";
+import { LiquidMetalButton } from "../shared/LiquidMetalButton";
 import { copyToClipboard } from "../../utils/clipboard";
 import { SNAPPY_SPRING, TIGHT_SPRING, SMOOTH_EASE } from "../../utils/motion";
 
@@ -42,9 +44,10 @@ export function DualModePortfolio({ onOpenResume }: DualModePortfolioProps) {
           <div className="flex items-center gap-6 min-w-0">
             <a
               href="#top"
-              className="text-sm font-medium tracking-[-0.01em] text-ink whitespace-nowrap"
+              className="inline-flex items-center gap-2.5 text-sm font-medium tracking-[-0.01em] text-ink whitespace-nowrap"
             >
-              {plainBio.name}
+              <ProfileAvatar size="xs" />
+              <span>{plainBio.name}</span>
             </a>
             <nav
               aria-label="Page sections"
@@ -115,7 +118,17 @@ export function DualModePortfolio({ onOpenResume }: DualModePortfolioProps) {
         className="max-w-5xl mx-auto px-5 sm:px-8 pt-14 sm:pt-20 pb-8 space-y-24 sm:space-y-28"
       >
         {/* Hero */}
-        <section className="max-w-3xl space-y-6">
+        <section className="max-w-3xl space-y-7">
+          <div className="flex items-center gap-3.5">
+            <ProfileAvatar size="md" />
+            <div className="space-y-0.5">
+              <p className="text-sm font-medium text-ink">{plainBio.name}</p>
+              <p className="text-xs font-mono text-ink-muted">
+                {plainBio.handle} · {plainBio.location}
+              </p>
+            </div>
+          </div>
+
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={mode}
@@ -135,30 +148,43 @@ export function DualModePortfolio({ onOpenResume }: DualModePortfolioProps) {
               </MaskedHeading>
               <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[60ch]">
                 {mode === "product"
-                  ? "I’m Mahmud Tella — a software engineer in Nigeria building complete web products for remote teams. Flip the toggle above anytime to peek at how each app works underneath."
+                  ? "I build complete web products for remote teams — from calm screens people enjoy using to the quiet rules protecting their data. Flip the toggle above anytime to peek underneath."
                   : "Here’s the plain-English side of my work: how each app protects data, survives traffic spikes, and balances real trade-offs — without the usual jargon."}
               </p>
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1 text-sm">
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-accent-ink font-medium transition-colors cursor-pointer"
-            >
-              {copiedHeroEmail ? (
-                <>
-                  <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Copied email</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Copy email</span>
-                </>
-              )}
-            </button>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1 text-sm">
+            <div className="flex items-center gap-2.5">
+              <LiquidMetalButton onClick={handleCopyEmail}>
+                {copiedHeroEmail ? (
+                  <>
+                    <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                    <span>Email copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
+                    <span>Copy email</span>
+                  </>
+                )}
+              </LiquidMetalButton>
+
+              <LiquidMetalButton
+                viewMode="icon"
+                onClick={() => setMode(mode === "product" ? "systems" : "product")}
+                ariaLabel={
+                  mode === "product"
+                    ? "Switch to Behind the scenes view"
+                    : "Switch to Product view"
+                }
+                title={
+                  mode === "product"
+                    ? "Peek behind the scenes"
+                    : "Back to finished apps"
+                }
+              />
+            </div>
 
             <a
               href="#story"
@@ -248,8 +274,16 @@ export function DualModePortfolio({ onOpenResume }: DualModePortfolioProps) {
 
             {/* Right column: Right now + compact 3-chapter timeline */}
             <div className="lg:col-span-5 space-y-8">
-              <div className="rounded-2xl border border-line bg-surface-elevated p-6 space-y-4">
-                <h3 className="text-sm font-medium text-ink">Right now</h3>
+              <div className="rounded-2xl border border-line bg-surface-elevated p-6 space-y-5">
+                <div className="flex items-center gap-3.5 pb-4 border-b border-line">
+                  <ProfileAvatar size="md" />
+                  <div className="space-y-0.5 min-w-0">
+                    <h3 className="text-sm font-medium text-ink">Right now</h3>
+                    <p className="text-xs font-mono text-ink-muted truncate">
+                      {plainBio.name} · {plainBio.handle}
+                    </p>
+                  </div>
+                </div>
                 <dl className="divide-y divide-line text-sm">
                   {plainNow.map((item) => (
                     <div

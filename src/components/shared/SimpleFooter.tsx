@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight, Check, Copy, FileText } from "lucide-react";
 import { plainBio } from "../../data/conceptsData";
 import { copyToClipboard } from "../../utils/clipboard";
+import { LiquidMetalButton } from "./LiquidMetalButton";
 
 interface SimpleFooterProps {
   onOpenResume: (trigger?: HTMLElement | null) => void;
@@ -32,29 +33,25 @@ export function SimpleFooter({ onOpenResume, compact = false }: SimpleFooterProp
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={handleCopy}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-accent-ink text-sm font-medium transition-colors cursor-pointer"
-          >
+        <div className="flex flex-wrap items-center gap-3.5">
+          <LiquidMetalButton onClick={handleCopy}>
             {copied ? (
               <>
-                <Check className="w-4 h-4" aria-hidden="true" />
+                <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
                 <span>Email copied</span>
               </>
             ) : (
               <>
-                <Copy className="w-4 h-4" aria-hidden="true" />
+                <Copy className="w-4 h-4 opacity-80" aria-hidden="true" />
                 <span>Copy {plainBio.email}</span>
               </>
             )}
-          </button>
+          </LiquidMetalButton>
 
           <button
             type="button"
             onClick={(e) => onOpenResume(e.currentTarget)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-line-strong hover:border-ink text-ink text-sm font-medium transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 h-[48px] rounded-full border border-line-strong hover:border-ink text-ink text-sm font-medium transition-colors cursor-pointer"
           >
             <FileText className="w-4 h-4 text-ink-muted" aria-hidden="true" />
             <span>View resume</span>
