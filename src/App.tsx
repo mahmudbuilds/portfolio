@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { MotionConfig } from "motion/react";
 import { ResumeModal } from "./components/ResumeModal";
-import { AfterimagePortfolio } from "./components/afterimage/AfterimagePortfolio";
+import { DualModePortfolio } from "./components/concepts/DualModePortfolio";
 import { useTheme } from "./hooks/useTheme";
 
 export function App() {
@@ -25,7 +25,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-paper text-ink antialiased font-sans transition-colors duration-200">
         <div className={isResumeOpen ? "no-print" : ""}>
-          <AfterimagePortfolio
+          <DualModePortfolio
             theme={theme}
             onToggleTheme={toggleTheme}
             onOpenResume={handleOpenResume}

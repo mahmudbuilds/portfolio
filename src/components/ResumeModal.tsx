@@ -184,7 +184,7 @@ ${skillCategoriesData
         <div className="overflow-y-auto bg-white text-[#161614] p-6 sm:p-10 space-y-6 text-sm leading-relaxed">
           {/* Document Header */}
           <div className="border-b border-[#e4e1d9] pb-5 space-y-2">
-            <h2 className="text-3xl tracking-normal text-[#141619] font-semibold">
+            <h2 className="font-serif text-3xl tracking-[-0.02em] text-[#161614] font-normal">
               {developerBio.name}
             </h2>
             <p className="text-sm font-medium text-[#43413c]">
@@ -221,7 +221,7 @@ ${skillCategoriesData
 
           {/* Summary */}
           <section className="space-y-1.5">
-            <h3 className="text-sm text-[#141619] font-semibold border-b border-[#e4e1d9] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
               Summary
             </h3>
             <p className="text-xs sm:text-[13px] text-[#2e2d2a] leading-relaxed">
@@ -231,7 +231,7 @@ ${skillCategoriesData
 
           {/* Selected Projects */}
           <section className="space-y-4">
-            <h3 className="text-sm text-[#141619] font-semibold border-b border-[#e4e1d9] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
               Selected Projects
             </h3>
             <div className="space-y-4">
@@ -261,7 +261,7 @@ ${skillCategoriesData
 
           {/* Experience */}
           <section className="space-y-3">
-            <h3 className="text-sm text-[#141619] font-semibold border-b border-[#e4e1d9] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
               Experience
             </h3>
             <div className="space-y-4">
@@ -297,7 +297,7 @@ ${skillCategoriesData
 
           {/* Core Stack */}
           <section className="space-y-3">
-            <h3 className="text-sm text-[#141619] font-semibold border-b border-[#e4e1d9] pb-1">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
               Core Stack
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
