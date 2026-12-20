@@ -91,7 +91,7 @@ ${p.features.map((f) => `  * ${f}`).join("\n")}
 ${experienceMilestonesData
   .map(
     (m) => `
-### ${m.role} — ${m.company} (${m.year})
+### ${m.role}, ${m.company} (${m.year})
 ${m.description}
 ${m.highlights.map((h) => `- ${h}`).join("\n")}
 `
@@ -249,7 +249,7 @@ ${skillCategoriesData
                   <ul className="space-y-0.5 text-xs text-[#2e2d2a] pt-0.5">
                     {project.features.slice(0, 2).map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
-                        <span className="text-[#4f4c46] select-none">—</span>
+                        <span className="text-[#4f4c46] select-none">•</span>
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -285,7 +285,7 @@ ${skillCategoriesData
                   <ul className="space-y-1 text-xs text-[#2e2d2a]">
                     {milestone.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2">
-                        <span className="text-[#4f4c46] select-none">—</span>
+                        <span className="text-[#4f4c46] select-none">•</span>
                         <span>{h}</span>
                       </li>
                     ))}

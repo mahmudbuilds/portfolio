@@ -66,24 +66,24 @@ export function ConceptHub({
             Five clean ways to explore my work.
           </MaskedHeading>
           <p className="text-base sm:text-lg text-ink-secondary leading-relaxed max-w-[60ch]">
-            {plainBio.intro} Pick any layout below to try a different direction —
+            {plainBio.intro} Pick any layout below to try a different direction,
             all written in plain, easy-to-read language.
           </p>
           <div className="flex items-center gap-3 pt-1">
             <LiquidMetalButton
-              href="/1"
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate("/1");
+                onNavigate("/");
               }}
             >
               <span>Open main portfolio</span>
             </LiquidMetalButton>
             <LiquidMetalButton
               viewMode="icon"
-              ariaLabel="Open Dual Mode portfolio (/1)"
-              title="Open Concept 1"
-              onClick={() => onNavigate("/1")}
+              ariaLabel="Open main portfolio"
+              title="Open main portfolio"
+              onClick={() => onNavigate("/")}
             />
           </div>
         </section>

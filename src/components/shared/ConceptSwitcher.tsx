@@ -5,8 +5,8 @@ import type { Theme } from "../../hooks/useTheme";
 import { TIGHT_SPRING } from "../../utils/motion";
 
 const ROUTES: { path: AppRoute; label: string; title: string }[] = [
-  { path: "/", label: "All", title: "All 5 concepts" },
-  { path: "/1", label: "1", title: "Product vs. Behind the Scenes" },
+  { path: "/concepts", label: "All", title: "All 5 layouts" },
+  { path: "/", label: "1", title: "Main portfolio (Simple / Details)" },
   { path: "/2", label: "2", title: "Interactive Project Map" },
   { path: "/3", label: "3", title: "Command-First Workspace" },
   { path: "/4", label: "4", title: "Living Ship Log" },
@@ -30,11 +30,12 @@ export function ConceptSwitcher({
 }: ConceptSwitcherProps) {
   const pill = (
     <nav
-      aria-label="Portfolio concepts"
+      aria-label="Portfolio layouts"
       className="inline-flex items-center gap-0.5 p-1 rounded-full elevated-surface bg-surface-elevated/90 backdrop-blur-md"
     >
       {ROUTES.map((item) => {
-        const active = route === item.path;
+        const active =
+          route === item.path || (item.path === "/" && route === "/1");
         return (
           <button
             key={item.path}
@@ -55,7 +56,7 @@ export function ConceptSwitcher({
               />
             )}
             <span className="relative z-10 inline-flex items-center gap-1">
-              {item.path === "/" ? (
+              {item.path === "/concepts" ? (
                 <>
                   <LayoutGrid className="w-3 h-3" aria-hidden="true" />
                   <span className="hidden sm:inline">{item.label}</span>

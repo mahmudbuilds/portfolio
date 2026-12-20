@@ -63,7 +63,7 @@ export function ArtifactStackPortfolio({ onOpenResume }: ArtifactStackPortfolioP
           </p>
         </section>
 
-        {/* Artifact Stack Grid — recedes gently while a focused case study is open */}
+        {/* Artifact Stack Grid: recedes gently while a focused case study is open */}
         <motion.section
           animate={{
             scale: selectedProject ? 0.975 : 1,
@@ -161,7 +161,7 @@ export function ArtifactStackPortfolio({ onOpenResume }: ArtifactStackPortfolioP
                 <ul className="space-y-1.5 text-sm text-ink-secondary">
                   {selectedProject.outcomes.map((line) => (
                     <li key={line} className="flex items-start gap-2">
-                      <span className="text-ink-muted">—</span>
+                      <span className="text-ink-muted">•</span>
                       <span>{line}</span>
                     </li>
                   ))}

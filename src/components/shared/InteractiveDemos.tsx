@@ -231,7 +231,7 @@ function VesperMiniDemo() {
   const copy = {
     notes: "Your notes open immediately with no loading spinner.",
     shortcuts: "Jump to search, create a note, or switch themes without touching a mouse.",
-    offline: "Every word saves quietly in your browser — unplug Wi-Fi and keep typing.",
+    offline: "Every word saves quietly in your browser. Unplug Wi-Fi and keep typing.",
   };
 
   return (

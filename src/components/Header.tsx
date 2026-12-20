@@ -65,7 +65,7 @@ export function SiteNav({ onOpenResume, theme, onToggleTheme }: SiteNavProps) {
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 h-14 sm:h-16 flex items-center justify-between gap-3">
         <a
           href="#top"
-          aria-label={`${developerBio.name} — Home`}
+          aria-label={`${developerBio.name} Home`}
           className="group inline-flex items-center gap-2 font-mono text-xs sm:text-sm tracking-[-0.01em] text-ink hover:text-accent transition-colors shrink-0 py-2"
         >
           <span

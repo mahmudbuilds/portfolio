@@ -1,8 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 
-export type AppRoute = "/" | "/1" | "/2" | "/3" | "/4" | "/5";
+export type AppRoute = "/" | "/1" | "/2" | "/3" | "/4" | "/5" | "/concepts";
 
-export const VALID_ROUTES: readonly AppRoute[] = ["/", "/1", "/2", "/3", "/4", "/5"];
+export const VALID_ROUTES: readonly AppRoute[] = [
+  "/",
+  "/1",
+  "/2",
+  "/3",
+  "/4",
+  "/5",
+  "/concepts",
+];
 
 export function normalizeRoute(pathname: string): AppRoute {
   const cleaned = pathname.replace(/\/+$/, "") || "/";

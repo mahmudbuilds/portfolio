@@ -35,8 +35,15 @@ export function App({ initialPath }: AppProps = {}) {
 
   const renderRoute = () => {
     switch (route) {
-      case "/1":
-        return <DualModePortfolio onOpenResume={handleOpenResume} />;
+      case "/concepts":
+        return (
+          <ConceptHub
+            onNavigate={navigate}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+            onOpenResume={handleOpenResume}
+          />
+        );
       case "/2":
         return <InteractiveMapPortfolio onOpenResume={handleOpenResume} />;
       case "/3":
@@ -54,19 +61,22 @@ export function App({ initialPath }: AppProps = {}) {
       case "/5":
         return <ArtifactStackPortfolio onOpenResume={handleOpenResume} />;
       case "/":
+      case "/1":
       default:
         return (
-          <ConceptHub
-            onNavigate={navigate}
+          <DualModePortfolio
             theme={theme}
             onToggleTheme={toggleTheme}
+            onNavigate={navigate}
             onOpenResume={handleOpenResume}
           />
         );
     }
   };
 
-  const showFloatingSwitcher = route !== "/" && route !== "/3";
+  // Hide the floating concept pill on the main portfolio (/, /1), the hub (/concepts), and /3 (which has its own dock)
+  const showFloatingSwitcher =
+    route !== "/" && route !== "/1" && route !== "/concepts" && route !== "/3";
 
   return (
     <MotionConfig reducedMotion="user">

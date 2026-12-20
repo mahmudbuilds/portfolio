@@ -7,7 +7,7 @@ const rootDir = path.resolve(__dirname, "..");
 const distDir = path.join(rootDir, "dist");
 const ssrDir = path.join(rootDir, "dist-ssr");
 
-const ROUTES = ["/", "/1", "/2", "/3", "/4", "/5"];
+const ROUTES = ["/", "/1", "/2", "/3", "/4", "/5", "/concepts"];
 
 async function prerender() {
   const ssrEntryPath = path.join(ssrDir, "entry-server.js");

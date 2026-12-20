@@ -1,4 +1,4 @@
-# Mahmud Tella (@mahmudbuilds) — Developer Portfolio
+# Mahmud Tella (@mahmudbuilds) - Developer Portfolio
 
 [![Live on Vercel](https://img.shields.io/badge/Live_Deployment-mahmudtella.vercel.app-000?style=for-the-badge&logo=vercel)](https://mahmudtella.vercel.app)
 [![React 19](https://img.shields.io/badge/React-19.3-61dafb?style=for-the-badge&logo=react)](https://react.dev/)
@@ -22,11 +22,11 @@ Personal engineering portfolio for **Mahmud Tella** ([@mahmudbuilds](https://git
 
 ## Featured Projects
 
-1. **[Vesper](https://vesper--ai.vercel.app)** ([Source](https://github.com/mahmudbuilds/vesper)) — Keyboard-first React 19 workspace exploring 60 FPS GPU-composited spring animations and local-first state persistence.
-2. **[Resonance](https://tryresonance.vercel.app)** ([Source](https://github.com/mahmudbuilds/resonance)) — Real-time AI voice synthesis studio with live voice cloning, server-enforced credit metering, and automated multi-key API failover.
-3. **[Inventry](https://github.com/mahmudbuilds/inventry)** — Multi-warehouse inventory platform built with Next.js 16, Django REST Framework, and PostgreSQL row-level locking to prevent overselling under concurrent orders.
-4. **[ResuMind](https://github.com/mahmudbuilds/ResuMind)** — 100% client-side ATS resume parser and keyword matcher with coordinate-aware multi-column PDF extraction and zero server PII storage.
-5. **[Flow Batch Automator](https://github.com/mahmudbuilds/flow-batch-automator)** — Chrome Manifest V3 extension with closed Shadow DOM isolation, MAIN-world buffer interception, and direct-to-disk File System Access API streaming.
+1. **[Vesper](https://vesper--ai.vercel.app)** ([Source](https://github.com/mahmudbuilds/vesper)) - Keyboard-first React 19 workspace exploring 60 FPS GPU-composited spring animations and local-first state persistence.
+2. **[Resonance](https://tryresonance.vercel.app)** ([Source](https://github.com/mahmudbuilds/resonance)) - Real-time AI voice synthesis studio with live voice cloning, server-enforced credit metering, and automated multi-key API failover.
+3. **[Inventry](https://github.com/mahmudbuilds/inventry)** - Multi-warehouse inventory platform built with Next.js 16, Django REST Framework, and PostgreSQL row-level locking to prevent overselling under concurrent orders.
+4. **[ResuMind](https://github.com/mahmudbuilds/ResuMind)** - 100% client-side ATS resume parser and keyword matcher with coordinate-aware multi-column PDF extraction and zero server PII storage.
+5. **[Flow Batch Automator](https://github.com/mahmudbuilds/flow-batch-automator)** - Chrome Manifest V3 extension with closed Shadow DOM isolation, MAIN-world buffer interception, and direct-to-disk File System Access API streaming.
 
 ---
 

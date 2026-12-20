@@ -72,7 +72,7 @@ export const plainBio = {
   role: "Software Engineer",
   headline: "I build apps that feel fast and never let you down.",
   intro:
-    "I design and build products from start to finish — from calm, responsive screens people enjoy using to the quiet behind-the-scenes rules that keep their data accurate and safe.",
+    "I design and build products from start to finish, from clean, fast screens to the quiet rules that keep data accurate and safe.",
   location: "Nigeria · Remote worldwide",
   timezone: "WAT (UTC+1)",
   replyTime: "Usually replies within a day",
@@ -130,7 +130,7 @@ export const conceptsMeta: ConceptMeta[] = [
     title: "Artifact Stack",
     shortTitle: "Card Stack",
     summary:
-      "Minimal project cards on a quiet canvas. Hover to fan out extra peeks behind each card — click to bring the full story front and center.",
+      "Minimal project cards on a quiet canvas. Hover to fan out extra peeks behind each card, then click to open the full story.",
     bestFor: "Standing out while staying tasteful and easy to browse.",
     feel: "Playful, refined, tactile",
   },
@@ -152,7 +152,7 @@ export const plainProjects: PlainProject[] = [
       "I built a fast workspace driven by keyboard shortcuts, gentle spring motion, and offline saving right in the browser.",
     speedNote: "Smooth 60 frames per second, zero server wait",
     tradeoff:
-      "Kept everything on the user’s device instead of adding cloud sync — trading multi-device access for instant speed and total privacy.",
+      "Kept everything on the user’s device instead of adding cloud sync, trading multi-device access for instant speed and total privacy.",
     highlights: ["Smooth motion", "Keyboard shortcuts", "Works offline"],
     outcomes: [
       "Opens menus and switches views with simple shortcuts so your hands never leave the keyboard.",
@@ -170,7 +170,7 @@ export const plainProjects: PlainProject[] = [
       {
         group: "Your notes",
         fields: ["Note title", "Written text", "Last edited time"],
-        note: "Saved straight inside your browser — never sent anywhere.",
+        note: "Saved straight inside your browser and never sent anywhere.",
       },
       {
         group: "Preferences",
@@ -216,7 +216,7 @@ export const plainProjects: PlainProject[] = [
         shortNote: "Stores your work right on your device.",
         why: "No account required and zero loading spinners between sessions.",
         edgeCase:
-          "Works seamlessly with no Wi-Fi — your changes are already safe the moment you stop typing.",
+          "Works seamlessly with no Wi-Fi. Your changes are safe the moment you stop typing.",
         detailTag: "Offline ready",
       },
     ],
@@ -253,14 +253,14 @@ export const plainProjects: PlainProject[] = [
     status: "Live demo",
     category: "Voice & AI",
     summary:
-      "Turns written scripts into natural spoken audio and custom voices in over 9 languages — without dropping requests when traffic gets busy.",
+      "Turns written scripts into natural spoken audio and custom voices in over 9 languages without dropping requests during busy moments.",
     problem:
       "Voice tools often cut out or fail right when you hit generate if the voice service hits a limit.",
     whatIBuilt:
       "A clean studio where you write a script, record a short voice sample, preview the sound wave, and get dependable audio backed by automatic fallback lines.",
     speedNote: "Automatic backup switching when a line gets busy",
     tradeoff:
-      "Checks and tracks usage on the server before starting a job — slightly stricter than doing it in the browser, but keeps balances honest.",
+      "Checks and tracks usage on the server before starting a job. Slightly stricter, and it keeps balances honest.",
     highlights: ["9+ languages", "Automatic backups", "Live balance"],
     outcomes: [
       "Records a custom voice from a quick mic clip or uploaded file and lets you play it back on a clean sound wave.",
@@ -368,7 +368,7 @@ export const plainProjects: PlainProject[] = [
       "A warehouse platform with clear staff roles and a strict single-file checkout line so stock numbers are always accurate.",
     speedNote: "Two orders at once? One succeeds, one politely stops",
     tradeoff:
-      "Brief pauses on the exact same item during simultaneous checkouts — keeping stock counts 100% trustworthy every single time.",
+      "Adds a brief pause when two people buy the same item at once, so stock counts stay accurate every time.",
     highlights: ["Never oversells", "3 staff roles", "Full history"],
     outcomes: [
       "Locks the item count for a split second during checkout so stock never drops below zero.",
@@ -466,17 +466,17 @@ export const plainProjects: PlainProject[] = [
     status: "Open source",
     category: "Privacy & Tools",
     summary:
-      "Checks how well a resume matches a job post right inside your browser — your personal details are never uploaded anywhere.",
+      "Checks how well a resume matches a job post right inside your browser. Your personal details are never uploaded.",
     problem:
       "Uploading a resume with your phone number, address, and work history to unknown websites feels uncomfortable.",
     whatIBuilt:
       "A resume checker that reads two-column PDFs cleanly on your own device and highlights missing skills immediately.",
     speedNote: "Instant results with zero file uploads",
     tradeoff:
-      "Runs entirely in the browser instead of on a big server — keeping private files 100% on your own machine.",
+      "Runs completely in the browser instead of on a server, keeping private files on your own machine.",
     highlights: ["Nothing uploaded", "Reads 2 columns", "Instant score"],
     outcomes: [
-      "Keeps your resume off external servers — close the tab and every trace disappears.",
+      "Keeps your resume off external servers. Close the tab and every trace disappears.",
       "Reads side-by-side columns in the natural human order instead of jumbling lines together.",
       "Shows missing words from a job post side by side so you know what to tighten up.",
     ],
@@ -577,7 +577,7 @@ export const plainProjects: PlainProject[] = [
       "A neat browser side panel that moves through your prompt queue one by one and saves finished files directly to your chosen folder.",
     speedNote: "Zero repetitive download pop-ups",
     tradeoff:
-      "Requires picking one folder once up front — in exchange, dozens of full-size files save hands-free with tidy names.",
+      "You pick one folder up front, and then dozens of full-size files save hands-free with clean names.",
     highlights: ["Zero pop-ups", "Full 2K/4K files", "Clean side panel"],
     outcomes: [
       "Saves full-quality images and videos straight into your folder without overwriting duplicates.",
@@ -637,7 +637,7 @@ export const plainProjects: PlainProject[] = [
         shortNote: "Writes files straight into your approved folder.",
         why: "No endless 'Save As' pop-ups clogging up the screen.",
         edgeCase:
-          "Strictly respects browser permissions — it can only see the one folder you chose.",
+          "Strictly respects browser permissions. It can only see the one folder you chose.",
         detailTag: "User approved",
       },
     ],
@@ -646,7 +646,7 @@ export const plainProjects: PlainProject[] = [
       lines: [
         "1. Pick one destination folder once and paste your list of prompts.",
         "2. The extension submits each job, waits until it actually finishes, and grabs the full file.",
-        "3. Saves cleanly with a unique name — zero pop-ups and no overwritten files.",
+        "3. Saves cleanly with a unique name, with no pop-ups and no overwritten files.",
       ],
     },
     artifactCard: {
@@ -691,7 +691,7 @@ export const plainTimeline = [
     date: "2023 – Present",
     title: "Independent Software Engineer",
     summary:
-      "Designing and shipping complete web apps and browser tools — from the very first screen sketch to the rules protecting people's data.",
+      "Designing and shipping complete web apps and browser tools, from first screen sketch to the rules protecting people's data.",
     notes: [
       "Built reliable store and warehouse backends that keep counts exact even when orders arrive together.",
       "Created smooth voice and workspace apps with automatic backup switching and zero clutter.",
@@ -701,31 +701,30 @@ export const plainTimeline = [
 ];
 
 export const plainStory = {
-  heading: "A bit about me",
-  lead: "I started building software in 2023 because I liked turning everyday annoyances into calm, reliable tools.",
+  heading: "About me",
+  lead: "I started building software in 2023 because I enjoy turning everyday annoyances into simple, reliable tools.",
   paragraphs: [
-    "My name is Mahmud Tella — online you’ll find me as @mahmudbuilds. I live in Nigeria and work remotely with people anywhere in the world. Over the last couple of years, I’ve published 27 public repositories on GitHub and shipped full web apps from blank screen to live users.",
-    "I don’t think of design and backend work as two separate jobs. A pretty button feels broken if it forgets your data or freezes when two people click at once — and a rock-solid server doesn’t help if the screen confuses everyone using it. I enjoy owning the whole experience end to end.",
-    "Most of my favorite projects started from real friction: keeping warehouse counts honest during simultaneous orders, stopping voice exports from dying under traffic limits, checking resumes without uploading private info, and cutting out endless browser download pop-ups.",
+    "My name is Mahmud Tella (@mahmudbuilds). I live in Nigeria and work remotely with teams anywhere. Over the past couple of years, I have published 27 public repositories on GitHub and shipped full web apps from scratch.",
+    "I like working on both the screen people see and the rules behind it. Good design feels broken if data gets lost, and reliable servers do not help if the app is confusing to use. Most of my projects solve real problems like keeping stock accurate, making voice tools reliable, checking resumes privately, and removing repetitive download pop-ups.",
   ],
   chapters: [
     {
       period: "2023",
       title: "Started building in public",
       detail:
-        "Joined GitHub, learned full-stack fundamentals by shipping real projects, and focused on solving everyday problems with code.",
+        "Joined GitHub and learned full-stack fundamentals by shipping real apps.",
     },
     {
       period: "2024",
-      title: "Reliable apps & privacy tools",
+      title: "Reliable apps and privacy tools",
       detail:
-        "Shipped Inventry (accurate stock tracking), ResuMind (private in-browser resume checks), and Flow Batch Automator (hands-free saving).",
+        "Built Inventry for accurate stock tracking, ResuMind for private resume checks, and Flow Batch Automator for hands-free saving.",
     },
     {
-      period: "2025 – Now",
-      title: "Calm interfaces & resilient systems",
+      period: "2025 to now",
+      title: "Calm interfaces and resilient apps",
       detail:
-        "Launched Resonance (9+ language voice studio with backup switching) and Vesper (keyboard-first workspace). Currently open to full-time roles.",
+        "Shipped Resonance and Vesper. Currently open to full-time software roles.",
     },
   ],
 };

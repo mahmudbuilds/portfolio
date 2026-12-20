@@ -473,7 +473,7 @@ export function CommandWorkspacePortfolio({
                 <ul className="space-y-2 text-sm text-ink-secondary">
                   {activeProject.outcomes.map((line) => (
                     <li key={line} className="flex items-start gap-2.5">
-                      <span className="text-ink-muted mt-0.5">—</span>
+                      <span className="text-ink-muted mt-0.5">•</span>
                       <span>{line}</span>
                     </li>
                   ))}

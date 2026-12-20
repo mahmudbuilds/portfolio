@@ -6,10 +6,15 @@ import { LiquidMetalButton } from "./LiquidMetalButton";
 
 interface SimpleFooterProps {
   onOpenResume: (trigger?: HTMLElement | null) => void;
+  onOpenConcepts?: () => void;
   compact?: boolean;
 }
 
-export function SimpleFooter({ onOpenResume, compact = false }: SimpleFooterProps) {
+export function SimpleFooter({
+  onOpenResume,
+  onOpenConcepts,
+  compact = false,
+}: SimpleFooterProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -21,15 +26,15 @@ export function SimpleFooter({ onOpenResume, compact = false }: SimpleFooterProp
   };
 
   return (
-    <footer className={`border-t border-line ${compact ? "pt-10 pb-24" : "pt-16 pb-28"}`}>
+    <footer className={`border-t border-line ${compact ? "pt-10 pb-24" : "pt-16 pb-20"}`}>
       <div className="space-y-8">
         <div className="space-y-3 max-w-xl">
           <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink">
-            Want to work together?
+            Say hello
           </h2>
           <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
-            I’m open to full-time software roles. Reach out anytime if you’re
-            hiring or just want to chat about one of these projects.
+            I am open to full-time software roles. Send an email anytime if you
+            are hiring or want to talk about any of these projects.
           </p>
         </div>
 
@@ -62,7 +67,19 @@ export function SimpleFooter({ onOpenResume, compact = false }: SimpleFooterProp
           <span>
             {plainBio.name} · {plainBio.location} · {plainBio.replyTime}
           </span>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
+            {onOpenConcepts && (
+              <a
+                href="/concepts"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenConcepts();
+                }}
+                className="clean-link hover:text-ink transition-colors"
+              >
+                Other layouts
+              </a>
+            )}
             <a
               href={plainBio.github}
               target="_blank"

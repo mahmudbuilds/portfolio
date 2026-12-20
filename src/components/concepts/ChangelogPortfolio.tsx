@@ -56,7 +56,7 @@ export function ChangelogPortfolio({ onOpenResume }: ChangelogPortfolioProps) {
             Everything I’ve shipped, with demos you can try.
           </MaskedHeading>
           <p className="text-base text-ink-secondary leading-relaxed">
-            A running log of apps, tools, and lessons learned — written in plain
+            A running log of apps, tools, and lessons learned, written in plain
             English. Click any entry to open a working mini-demo right inside
             the feed.
           </p>
@@ -236,7 +236,7 @@ export function ChangelogPortfolio({ onOpenResume }: ChangelogPortfolioProps) {
                     <ul className="space-y-1.5 text-sm text-ink-secondary">
                       {entry.notes.map((note) => (
                         <li key={note} className="flex items-start gap-2">
-                          <span className="text-ink-muted">—</span>
+                          <span className="text-ink-muted">•</span>
                           <span>{note}</span>
                         </li>
                       ))}
