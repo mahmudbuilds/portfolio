@@ -25,8 +25,8 @@ export function Stack() {
           </div>
           <div className="lg:col-span-6 lg:text-right">
             <ScrollFillText
-              text="Every tool here earns its spot in production. Select any row to see how I use it under the hood."
-              accents={["production.", "under", "hood."]}
+              text="Select any tool to see where and how I use it."
+              accents={["where", "how", "use"]}
               accentStyle="color"
               as="p"
               className="text-base sm:text-lg leading-relaxed lg:ml-auto max-w-[44ch]"

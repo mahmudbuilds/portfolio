@@ -12,8 +12,7 @@ export function ExperienceSection() {
             Experience
           </h2>
           <p className="text-sm sm:text-[15px] text-ink-muted max-w-[44ch] sm:text-right">
-            End-to-end engineering ownership across schema design, API
-            resilience, and interface craft.
+            Work spanning schema design, API reliability, and frontend UI.
           </p>
         </div>
         <EditorialRule className="bg-line-strong/70" />

@@ -15,7 +15,7 @@ const PRINCIPLES = [
     projectLabel: "Inventry",
   },
   {
-    title: "Design for upstream failure, not the happy path",
+    title: "Design for upstream failure",
     description:
       "Third-party APIs hit quotas and rate limits in production. Failover and usage metering belong in the server layer from day one.",
     example:

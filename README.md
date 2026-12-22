@@ -13,17 +13,17 @@ Personal engineering portfolio for **Mahmud Tella** ([@mahmudbuilds](https://git
 
 ## Architecture & Features
 
-- **Editorial Light & Dark System:** Warm paper (`#faf9f6`) and deep obsidian (`#111110`) palettes paired with Newsreader, DM Sans, and JetBrains Mono.
-- **Visual Proof & Diagrams:** Media-led flagship showcase featuring live project screenshots and an interactive SVG PostgreSQL row-locking concurrency diagram.
-- **Downloadable ATS Resume:** Direct static PDF download (`public/Mahmud-Tella-Resume.pdf`) alongside an accessible in-browser resume modal with Markdown copy and print formatting.
-- **Sticky Navigation & Accessibility:** Active-section tracking, skip-to-content link, proper semantic landmarks, focus-trapped modal, and WCAG AA contrast.
+- Warm paper (`#faf9f6`) and deep obsidian (`#111110`) themes with Newsreader, DM Sans, and JetBrains Mono.
+- Flagship project showcase with live screenshots and an interactive SVG PostgreSQL row-locking concurrency diagram.
+- Static PDF resume download (`public/Mahmud-Tella-Resume.pdf`) and an in-browser resume modal with Markdown copy and print formatting.
+- Sticky navigation with active-section tracking, skip-to-content link, semantic landmarks, focus-trapped modal, and WCAG AA contrast.
 
 ---
 
 ## Featured Projects
 
-1. **[Vesper](https://vesper--ai.vercel.app)** ([Source](https://github.com/mahmudbuilds/vesper)) - Keyboard-first React 19 workspace exploring 60 FPS GPU-composited spring animations and local-first state persistence.
-2. **[Resonance](https://tryresonance.vercel.app)** ([Source](https://github.com/mahmudbuilds/resonance)) - Real-time AI voice synthesis studio made with the Inworld TTS API to create voices from text, create custom voices, and clone voices, with server-enforced credit metering and automated multi-key API failover.
+1. **[Vesper](https://vesper--ai.vercel.app)** ([Source](https://github.com/mahmudbuilds/vesper)) - Keyboard-first React 19 workspace with 60 FPS GPU-composited spring animations and local-first state.
+2. **[Resonance](https://tryresonance.vercel.app)** ([Source](https://github.com/mahmudbuilds/resonance)) - Real-time AI voice studio built on the Inworld TTS API. Turns text into speech, designs custom voices, and clones voices with server-enforced credit metering and automatic multi-key API failover.
 3. **[Inventry](https://github.com/mahmudbuilds/inventry)** - Multi-warehouse inventory platform built with Next.js 16, Django REST Framework, and PostgreSQL row-level locking to prevent overselling under concurrent orders.
 4. **[ResuMind](https://github.com/mahmudbuilds/ResuMind)** - 100% client-side ATS resume parser and keyword matcher with coordinate-aware multi-column PDF extraction and zero server PII storage.
 5. **[Flow Batch Automator](https://github.com/mahmudbuilds/flow-batch-automator)** - Chrome Manifest V3 extension with closed Shadow DOM isolation, MAIN-world buffer interception, and direct-to-disk File System Access API streaming.

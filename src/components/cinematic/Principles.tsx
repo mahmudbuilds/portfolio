@@ -21,8 +21,8 @@ export function Principles() {
       <div className="max-w-[1440px] mx-auto space-y-16 sm:space-y-24">
         <div className="max-w-5xl">
           <ScrollFillText
-            text="Good software feels effortless on the surface because the hard rules are enforced underneath."
-            accents={["effortless", "hard", "enforced"]}
+            text="Software feels simple on the surface because the database and server enforce the hard rules."
+            accents={["simple", "hard", "rules."]}
             accentStyle="marker"
             as="h2"
             tone="sun"

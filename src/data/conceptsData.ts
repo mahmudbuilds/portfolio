@@ -60,7 +60,7 @@ export const plainBio = {
   role: "Software Engineer",
   headline: "I build apps that feel fast and never let you down.",
   intro:
-    "I design and build products from start to finish, from clean, fast screens to the quiet rules that keep data accurate and safe.",
+    "I design and build products end to end, from fast interfaces to the backend rules that keep data accurate.",
   location: "Nigeria · Remote worldwide",
   timezone: "WAT (UTC+1)",
   replyTime: "Usually replies within a day",
@@ -91,7 +91,7 @@ export const plainProjects: PlainProject[] = [
     highlights: ["Auto-settles bills", "Live shared pot", "Verified accounts"],
     outcomes: [
       "Checks electricity meters, data plans, and landlord bank accounts before anyone sends a naira.",
-      "Updates every flatmate's screen in real time and sends polite cooldown-limited reminders on WhatsApp.",
+      "Updates every flatmate's screen in real time and sends cooldown-limited reminders on WhatsApp.",
       "Generates downloadable QR links and printable receipts so the whole flat keeps a clean record.",
     ],
     tools: ["Next.js", "TypeScript", "Convex", "Clerk", "Payments"],
@@ -110,7 +110,7 @@ export const plainProjects: PlainProject[] = [
       {
         group: "Households & receipts",
         fields: ["Flatmate invites", "Share reminders", "Verified audit trail"],
-        note: "Saved securely so past bills and receipts are always easy to look up.",
+        note: "Saved so past bills and receipts stay easy to look up.",
       },
     ],
     nodes: [
@@ -199,7 +199,7 @@ export const plainProjects: PlainProject[] = [
     highlights: ["Smooth motion", "Keyboard shortcuts", "Works offline"],
     outcomes: [
       "Opens menus and switches views with simple shortcuts so your hands never leave the keyboard.",
-      "Keeps motion silky smooth without draining older laptops or making screens jump.",
+      "Keeps animations at 60 FPS without draining older laptops or making layouts jump.",
       "Saves notes directly on your computer so everything is still there when you go offline.",
     ],
     tools: ["React 19", "TypeScript", "Tailwind CSS", "Motion"],
@@ -259,12 +259,12 @@ export const plainProjects: PlainProject[] = [
         shortNote: "Stores your work right on your device.",
         why: "No account required and zero loading spinners between sessions.",
         edgeCase:
-          "Works seamlessly with no Wi-Fi. Your changes are safe the moment you stop typing.",
+          "Works with no Wi-Fi. Your changes are safe the moment you stop typing.",
         detailTag: "Offline ready",
       },
     ],
     ruleSnippet: {
-      label: "How it stays silky smooth",
+      label: "How it stays fast",
       lines: [
         "1. Listen for shortcut keys only when you aren't typing inside a text box.",
         "2. Slide panels using lightweight position shifts instead of resizing the whole page.",
@@ -307,7 +307,7 @@ export const plainProjects: PlainProject[] = [
     highlights: ["Inworld TTS API", "Custom voices", "Voice cloning"],
     outcomes: [
       "Generates speech from text, builds custom voices, and clones a voice from a quick mic clip or uploaded file with a clean sound wave player.",
-      "Switches automatically to a healthy backup key if the first voice line hits a limit, so exports finish smoothly.",
+      "Switches automatically to a healthy backup key if the first voice line hits a limit, so exports still finish.",
       "Counts every character accurately on the server so your balance updates live and stays fair.",
     ],
     tools: ["Next.js", "TypeScript", "Convex", "Clerk", "Inworld TTS"],
@@ -321,7 +321,7 @@ export const plainProjects: PlainProject[] = [
       {
         group: "Voice profiles",
         fields: ["Speaker name", "Language", "Saved sample clip"],
-        note: "Kept ready so a backup line can recreate the voice seamlessly.",
+        note: "Kept ready so a backup key can recreate the voice.",
       },
       {
         group: "Usage balance",
@@ -354,7 +354,7 @@ export const plainProjects: PlainProject[] = [
         id: "res-backup",
         step: "Step 3",
         title: "Backup switching",
-        shortNote: "Swaps keys quietly if one gets busy.",
+        shortNote: "Swaps keys if one hits a limit.",
         why: "Third-party voice services have strict traffic limits that break naive apps.",
         edgeCase:
           "If a backup key is used, the app automatically re-sends your saved sample clip so your custom voice keeps working.",
@@ -375,7 +375,7 @@ export const plainProjects: PlainProject[] = [
       label: "How backup switching works",
       lines: [
         "1. Try creating the voice clip on the main connection.",
-        "2. If that connection hits a busy limit, pause and quietly switch to a healthy backup.",
+        "2. If that connection hits a busy limit, switch to a healthy backup key.",
         "3. Recreate custom voices from the saved sample clip so the listener never notices.",
       ],
     },
@@ -409,7 +409,7 @@ export const plainProjects: PlainProject[] = [
       "When two orders arrive at the exact same second, basic apps subtract from an outdated count and accidentally sell stock they don’t have.",
     whatIBuilt:
       "A warehouse platform with clear staff roles and a strict single-file checkout line so stock numbers are always accurate.",
-    speedNote: "Two orders at once? One succeeds, one politely stops",
+    speedNote: "Two orders at once: one goes through, one gets rejected",
     tradeoff:
       "Adds a brief pause when two people buy the same item at once, so stock counts stay accurate every time.",
     highlights: ["Never oversells", "3 staff roles", "Full history"],
@@ -426,7 +426,7 @@ export const plainProjects: PlainProject[] = [
       {
         group: "Warehouses & items",
         fields: ["Item name", "Warehouse location", "Exact count"],
-        note: "Every change goes through a single locked step so numbers stay honest.",
+        note: "Every change goes through a single locked step so counts stay accurate.",
       },
       {
         group: "Team & order history",
@@ -617,7 +617,7 @@ export const plainProjects: PlainProject[] = [
     problem:
       "Creating dozens of high-res assets meant sitting at the screen and clicking 'Save As' over and over.",
     whatIBuilt:
-      "A neat browser side panel that moves through your prompt queue one by one and saves finished files directly to your chosen folder.",
+      "A browser side panel that moves through your prompt queue one by one and saves finished files directly to your chosen folder.",
     speedNote: "Zero repetitive download pop-ups",
     tradeoff:
       "You pick one folder up front, and then dozens of full-size files save hands-free with clean names.",
@@ -714,12 +714,12 @@ export const plainProjects: PlainProject[] = [
 export const plainSkills = [
   {
     group: "What people see",
-    summary: "Fast, calm screens that work smoothly on phones and laptops.",
+    summary: "Fast interfaces that work well on phones and laptops.",
     items: ["TypeScript", "React 19", "Next.js", "Tailwind CSS"],
   },
   {
     group: "Behind the scenes",
-    summary: "Reliable data, clear user roles, and steady backups under pressure.",
+    summary: "Reliable data, clear user roles, and failover under load.",
     items: ["Python", "Django REST", "PostgreSQL", "Convex"],
   },
   {
@@ -777,11 +777,11 @@ export const plainPrinciples = [
     proofUrl: "https://github.com/mahmudbuilds/inventry",
   },
   {
-    title: "Plan for bad days, not just smooth ones",
+    title: "Plan for when third-party services fail",
     productView:
       "When a background service gets busy, people shouldn’t lose their work or stare at an error.",
     systemsView:
-      "I build automatic retries and backup keys from day one so voice exports finish cleanly during spikes.",
+      "I build automatic retries and backup keys from day one so voice exports still finish during traffic spikes.",
     proof: "Resonance",
     proofUrl: "https://github.com/mahmudbuilds/resonance",
   },
@@ -842,7 +842,7 @@ export const plainStackGroups: StackGroup[] = [
   },
   {
     title: "Behind the scenes & data",
-    subtitle: "Quiet rules that store information safely and keep apps up.",
+    subtitle: "Backend rules that store data safely and keep apps running.",
     tools: [
       {
         name: "Python & Django REST",
@@ -858,7 +858,7 @@ export const plainStackGroups: StackGroup[] = [
       },
       {
         name: "Convex",
-        plainRole: "Updates live screens immediately whenever data or balances change.",
+        plainRole: "Updates screens in real time whenever data or balances change.",
         usedIn: "Rumi, Resonance",
         systemsNote: "Reactive queries, server-side credit checks, and multi-key retry actions.",
       },

@@ -4,7 +4,7 @@ export const developerBio = {
   name: "Mahmud Tella",
   handle: "@mahmudbuilds",
   title: "Full-Stack Software Engineer",
-  tagline: "Resilient web applications, transactional backends, and fast interfaces.",
+  tagline: "Web applications, transactional backends, and fast interfaces.",
   bio: "Full-stack software engineer building end-to-end web products with TypeScript, React, Next.js, Python (Django REST), PostgreSQL, and Convex. Focused on data integrity under load, fault-tolerant API integrations, and responsive interfaces.",
   location: "Nigeria · Remote worldwide",
   timezone: "WAT (UTC+1)",
@@ -25,7 +25,7 @@ export const projectsData: Project[] = [
     description:
       "A real-time bill-splitting app for flatmates across Nigeria covering prepaid electricity, shared router data, and vendor payouts. Dedicated virtual accounts, verified payment webhooks, and automated fulfillment eliminate chasing transfer screenshots.",
     fullDescription:
-      "Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, Convex reactive queries, Clerk v7 authentication, and Novac payment APIs (test mode). Verifies meter numbers, data bundles, and landlord NUBAN bank accounts upfront, updates every flatmate's screen in real time, and triggers bill settlement automatically when a pot hits 100%.",
+      "Built with Next.js 16 (App Router), React 19, Tailwind CSS v4, Convex reactive queries, Clerk v7 authentication, and Novac payment APIs (test mode). Verifies meter numbers, data bundles, and landlord NUBAN bank accounts upfront, updates every flatmate's screen in real time, and settles the bill automatically when a pot hits 100%.",
     category: "Full-Stack",
     stack: ["Next.js 16", "React 19", "TypeScript", "Convex", "Clerk", "Tailwind CSS"],
     features: [
@@ -67,18 +67,18 @@ export const projectsData: Project[] = [
   {
     id: "vesper",
     title: "Vesper",
-    tagline: "A keyboard-first React workspace exploring 60 FPS spring choreography and offline state",
+    tagline: "A keyboard-first React workspace with 60 FPS spring animations and offline state",
     description:
       "A frontend interaction and motion study built with React 19, TypeScript, and Motion. Focused on mouse-free command navigation, GPU-composited transitions without layout thrashing, and local-first note persistence.",
     fullDescription:
-      "Built with React 19, TypeScript, Tailwind CSS, and Motion to explore crisp interaction design for developer tools: global keyboard shortcuts, GPU-composited spring animations, and distraction-free dark-mode ergonomics.",
+      "Built with React 19, TypeScript, Tailwind CSS, and Motion to explore interaction design for developer tools: global keyboard shortcuts, GPU-composited spring animations, and a dark-mode workspace.",
     category: "Frontend Concepts",
     stack: ["React 19", "TypeScript", "Tailwind CSS", "Motion"],
     features: [
       "Keyboard-first command and navigation model designed for mouse-free workflow speed",
       "GPU-composited spring transitions tuned for consistent 60 FPS frame pacing without layout thrashing",
       "Local-first state persistence keeping workspace notes and preferences instant and offline-capable",
-      "High-contrast dark interface with restrained visual hierarchy",
+      "High-contrast dark interface",
     ],
     metrics: [
       { label: "Motion", value: "60 FPS springs" },
@@ -113,14 +113,14 @@ export const projectsData: Project[] = [
     title: "Resonance",
     tagline: "Generates studio-grade narration and cloned voices in 9+ languages without dropping requests under API limits",
     description:
-      "Made with the Inworld TTS API, this real-time speech synthesis studio lets you create voices from text, design custom voices, and clone voices with live microphone capture and interactive waveform scrubbing. Server-side credit metering and automated provider key failover keep synthesis reliable under concurrent load.",
+      "Real-time speech synthesis studio built on the Inworld TTS API. Turn text into speech, design custom voices, and clone voices with live microphone capture and interactive waveform scrubbing. Server-side credit metering and automatic provider key failover keep synthesis reliable under concurrent load.",
     fullDescription:
-      "Built with Next.js 16 (App Router), Convex reactive queries and serverless actions, Clerk authentication, the Inworld TTS API, and Wavesurfer.js. Supports creating voices from text, building custom voices, and cloning voices, while enforcing atomic character-level credit deduction on the server and automatically rotating API keys with cached voice re-cloning on provider failure.",
+      "Built with Next.js 16 (App Router), Convex reactive queries and serverless actions, Clerk authentication, the Inworld TTS API, and Wavesurfer.js. Turns text into speech, designs custom voices, and clones voices. Enforces atomic character-level credit deduction on the server and rotates API keys automatically with cached voice re-cloning on provider failure.",
     category: "AI & Systems",
     stack: ["Next.js 16", "TypeScript", "Convex", "Clerk", "Inworld TTS", "Wavesurfer.js"],
     features: [
       "Server-enforced character-level credit metering and reactive balance updates via Convex mutations",
-      "Automated multi-key API rotation with transparent failover and automatic voice re-cloning from cached audio samples",
+      "Automatic multi-key API rotation with failover and voice re-cloning from cached audio samples",
       "Multi-language neural text-to-speech (9+ languages) with pacing, emotion, and temperature controls",
       "Custom voice creation and voice cloning pipeline supporting live browser microphone capture and uploaded audio files",
       "Interactive waveform visualization and playback scrubbing powered by Wavesurfer.js",
@@ -159,9 +159,9 @@ export const projectsData: Project[] = [
     title: "Inventry",
     tagline: "Stops simultaneous warehouse orders from overselling the last unit in stock",
     description:
-      "A decoupled multi-warehouse inventory platform with role-based permissions for Admins, Managers, and Staff. Conflicting checkout and transfer requests are serialized inside atomic PostgreSQL transactions so stock counts never drift negative.",
+      "A multi-warehouse inventory platform with role-based permissions for Admins, Managers, and Staff. Conflicting checkout and transfer requests are serialized inside atomic PostgreSQL transactions so stock counts never drift negative.",
     fullDescription:
-      "Architected with a Next.js 16 (App Router) client and a Python / Django REST Framework API backed by PostgreSQL. Models multi-warehouse stock ledgers, enforces RBAC across Admins, Managers, and Staff, and serializes concurrent inventory mutations inside atomic database transactions.",
+      "Built with a Next.js 16 (App Router) client and a Python / Django REST Framework API backed by PostgreSQL. Models multi-warehouse stock ledgers, enforces RBAC across Admins, Managers, and Staff, and serializes concurrent inventory mutations inside atomic database transactions.",
     category: "Full-Stack",
     stack: ["Next.js 16", "TypeScript", "Python", "Django REST", "PostgreSQL"],
     features: [
@@ -318,10 +318,10 @@ export const experienceMilestonesData: ExperienceMilestone[] = [
     role: "Independent Full-Stack Engineer",
     company: "Self-Directed Product Engineering",
     description:
-      "Designing, building, and operating end-to-end web products and browser tools from database schema to production UI, with full ownership over data consistency, API resilience, and frontend performance.",
+      "Design, build, and run web products and browser tools from database schema to production UI, owning data consistency, API reliability, and frontend performance.",
     highlights: [
       "Engineered transactional PostgreSQL and Django REST backends with atomic write serialization, JWT authentication, and three-tier role-based access control.",
-      "Built fault-tolerant serverless workflows in Convex and Next.js featuring automated API key failover, server-side usage metering, and real-time reactive state.",
+      "Built fault-tolerant serverless workflows in Convex and Next.js with automatic API key failover, server-side usage metering, and real-time reactive state.",
       "Shipped privacy-first browser software including a client-side multi-column PDF parser and a Manifest V3 Chrome extension using closed Shadow DOM and the File System Access API.",
     ],
   },
