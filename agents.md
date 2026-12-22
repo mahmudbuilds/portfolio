@@ -21,3 +21,7 @@
 3. **Git Workflow**
    - Make atomic, descriptive git commits for each milestone or component update.
    - Push commits to the remote GitHub repository (`mahmudbuilds/portfolio`).
+
+4. **Writing Style: Humanizer**
+   - Follow the `humanizer` skill (`.agents/skills/humanizer/SKILL.md`) for all prose, UI copy, documentation, and replies.
+   - Preserve code blocks, commands, paths, identifiers, data, direct quotations, and link targets.
