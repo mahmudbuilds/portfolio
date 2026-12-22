@@ -32,11 +32,5 @@
         { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
       ]
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
   ]
 }
