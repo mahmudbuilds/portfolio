@@ -32,8 +32,8 @@ export function Principles() {
         </div>
 
         <div className="divide-y divide-sun-ink/20 border-y border-sun-ink/20">
-          {plainPrinciples.map((item, idx) => (
-            <ScrollActivePrinciple key={item.title} item={item} index={idx} />
+          {plainPrinciples.map((item) => (
+            <ScrollActivePrinciple key={item.title} item={item} />
           ))}
         </div>
       </div>
@@ -43,10 +43,8 @@ export function Principles() {
 
 function ScrollActivePrinciple({
   item,
-  index,
 }: {
   item: Principle;
-  index: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -71,10 +69,7 @@ function ScrollActivePrinciple({
         style={reduce ? undefined : { opacity, x }}
         className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start will-change-transform"
       >
-        <div className="lg:col-span-5 space-y-2">
-          <span className="font-mono text-xs text-sun-ink/70 tnum block">
-            0{index + 1}
-          </span>
+        <div className="lg:col-span-5">
           <h3 className="font-display font-semibold tracking-[-0.025em] leading-[1.08] text-2xl sm:text-3xl lg:text-[2.15rem] text-sun-ink">
             {item.title}
           </h3>

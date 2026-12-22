@@ -118,8 +118,6 @@ function StickyProjectCard({
   const mediaY = useTransform(cardScroll, [0, 1], [18, -18]);
 
   const stickyTop = 76 + index * 18;
-  const num = String(index + 1).padStart(2, "0");
-  const totalStr = String(total).padStart(2, "0");
 
   return (
     <div
@@ -146,15 +144,9 @@ function StickyProjectCard({
         )}
         {/* Top bar inside card */}
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-8 py-4 border-b border-line/80">
-          <div className="flex items-center gap-3 font-mono text-xs text-ink-muted tnum">
-            <span className="text-sun font-medium">
-              {num} / {totalStr}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>{project.category}</span>
-            <span aria-hidden="true">·</span>
-            <span>{project.dateLabel}</span>
-          </div>
+          <span className="font-mono text-xs text-sun font-medium">
+            {project.category}
+          </span>
 
           <div className="flex items-center gap-2">
             <div

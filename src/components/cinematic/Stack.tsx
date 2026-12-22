@@ -48,9 +48,6 @@ export function Stack() {
               className="rounded-2xl border border-line bg-surface p-6 sm:p-7 flex flex-col justify-between space-y-6"
             >
               <div className="space-y-2 pb-5 border-b border-line">
-                <span className="font-mono text-xs text-sun tnum block">
-                  0{groupIdx + 1}
-                </span>
                 <h3 className="font-display text-2xl font-semibold tracking-[-0.025em] text-ink">
                   {group.title}
                 </h3>
