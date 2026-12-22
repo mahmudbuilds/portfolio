@@ -116,12 +116,12 @@ ${skillCategoriesData
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-black/70 backdrop-blur-xs"
+      className="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-6 bg-black/75 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         ref={dialogRef}
-        className="relative w-full max-w-3xl max-h-[92vh] sm:max-h-[90vh] flex flex-col rounded-xl bg-paper border border-line-strong shadow-2xl overflow-hidden"
+        className="modal-panel relative w-full max-w-3xl max-h-[92vh] sm:max-h-[90vh] flex flex-col rounded-2xl bg-paper border border-line-strong shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Theme-aware Modal Toolbar */}
@@ -181,7 +181,7 @@ ${skillCategoriesData
         </div>
 
         {/* Printable Document Sheet (always crisp paper white for print accuracy) */}
-        <div className="overflow-y-auto bg-white text-[#161614] p-6 sm:p-10 space-y-6 text-sm leading-relaxed">
+        <div data-lenis-prevent className="overflow-y-auto overscroll-contain bg-white text-[#161614] p-6 sm:p-10 space-y-6 text-sm leading-relaxed">
           {/* Document Header */}
           <div className="border-b border-[#e4e1d9] pb-5 space-y-2">
             <h2 className="font-serif text-3xl tracking-[-0.02em] text-[#161614] font-normal">

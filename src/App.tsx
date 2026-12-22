@@ -1,13 +1,12 @@
 import { useState, useRef } from "react";
 import { MotionConfig } from "motion/react";
 import { ResumeModal } from "./components/ResumeModal";
-import { DualModePortfolio } from "./components/concepts/DualModePortfolio";
-import { useTheme } from "./hooks/useTheme";
+import { SmoothScroll } from "./components/cinematic/SmoothScroll";
+import { CinematicPortfolio } from "./components/cinematic/CinematicPortfolio";
 
 export function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
-  const { theme, toggleTheme } = useTheme();
 
   const handleOpenResume = (trigger?: HTMLElement | null) => {
     lastTriggerRef.current = trigger ?? (document.activeElement as HTMLElement | null);
@@ -23,17 +22,15 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-paper text-ink antialiased font-sans transition-colors duration-200">
-        <div className={isResumeOpen ? "no-print" : ""}>
-          <DualModePortfolio
-            theme={theme}
-            onToggleTheme={toggleTheme}
-            onOpenResume={handleOpenResume}
-          />
-        </div>
+      <SmoothScroll paused={isResumeOpen}>
+        <div className="min-h-screen bg-paper text-ink antialiased font-sans">
+          <div className={isResumeOpen ? "no-print" : ""}>
+            <CinematicPortfolio onOpenResume={handleOpenResume} />
+          </div>
 
-        <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />
-      </div>
+          <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />
+        </div>
+      </SmoothScroll>
     </MotionConfig>
   );
 }
