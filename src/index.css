@@ -1,11 +1,13 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-display: "Bricolage Grotesque", "Geist", -apple-system, sans-serif;
+  --font-serif: Georgia, Cambria, "Times New Roman", serif;
 
   --color-paper: var(--bg-paper);
   --color-surface: var(--bg-surface);
@@ -20,64 +22,48 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+
+  /* Signature: Lagos danfo yellow */
+  --color-sun: #ffc21a;
+  --color-sun-deep: #e8a900;
+  --color-sun-ink: #14110a;
+  --color-night: #0b0b0a;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 @layer base {
   :root {
-    --bg-paper: #f8f8f6;
-    --bg-surface: #f1f0ec;
-    --bg-elevated: #ffffff;
-    --bg-surface-hover: #e9e8e2;
-    --text-ink: #121211;
-    --text-secondary: #3c3c38;
-    --text-muted: #5c5c55;
-    --border-line: #e4e3dc;
-    --border-strong: #c9c8be;
-    --accent: #121211;
-    --accent-hover: #2c2c29;
-    --accent-ink: #f8f8f6;
-    --accent-soft: rgba(18, 18, 17, 0.06);
-    --selection-bg: rgba(18, 18, 17, 0.12);
-    --signal-green: #166534;
-    --signal-green-soft: rgba(22, 101, 52, 0.1);
-    --signal-amber: #92400e;
-    --signal-amber-soft: rgba(146, 64, 14, 0.1);
-    --signal-blue: #1e40af;
-    --signal-blue-soft: rgba(30, 64, 175, 0.08);
-    --card-shadow: 0 1px 2px rgba(18, 18, 17, 0.04), 0 8px 24px -12px rgba(18, 18, 17, 0.08);
-    --card-shadow-lg: 0 4px 12px rgba(18, 18, 17, 0.06), 0 24px 48px -18px rgba(18, 18, 17, 0.14);
-  }
-
-  html.dark {
-    --bg-paper: #0f0f0e;
-    --bg-surface: #161615;
-    --bg-elevated: #1b1b19;
-    --bg-surface-hover: #22221f;
-    --text-ink: #f3f3ef;
-    --text-secondary: #c9c8c2;
-    --text-muted: #8f8e87;
-    --border-line: #252522;
-    --border-strong: #3a3a35;
-    --accent: #f3f3ef;
-    --accent-hover: #dad9d2;
-    --accent-ink: #0f0f0e;
-    --accent-soft: rgba(243, 243, 239, 0.08);
-    --selection-bg: rgba(243, 243, 239, 0.18);
+    color-scheme: dark;
+    --bg-paper: #0b0b0a;
+    --bg-surface: #131311;
+    --bg-elevated: #191916;
+    --bg-surface-hover: #22221e;
+    --text-ink: #f2f0ea;
+    --text-secondary: #c4c1b8;
+    --text-muted: #9a978e;
+    --border-line: #24231f;
+    --border-strong: #3a3934;
+    --accent: #f2f0ea;
+    --accent-hover: #dad8d0;
+    --accent-ink: #0b0b0a;
+    --accent-soft: rgba(242, 240, 234, 0.08);
+    --selection-bg: #ffc21a;
     --signal-green: #4ade80;
     --signal-green-soft: rgba(74, 222, 128, 0.12);
-    --signal-amber: #fbbf24;
-    --signal-amber-soft: rgba(251, 191, 36, 0.12);
-    --signal-blue: #60a5fa;
-    --signal-blue-soft: rgba(96, 165, 250, 0.12);
-    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 32px -14px rgba(0, 0, 0, 0.48);
-    --card-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4), 0 32px 64px -20px rgba(0, 0, 0, 0.65);
+    --signal-amber: #ffc21a;
+    --signal-amber-soft: rgba(255, 194, 26, 0.12);
+    --signal-blue: #7cb4ff;
+    --signal-blue-soft: rgba(124, 180, 255, 0.12);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -14px rgba(0, 0, 0, 0.5);
+    --card-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4), 0 32px 64px -20px rgba(0, 0, 0, 0.7);
   }
 
   html {
     font-family: var(--font-sans);
     background-color: var(--bg-paper);
     color: var(--text-ink);
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -86,14 +72,14 @@
   body {
     background-color: var(--bg-paper);
     color: var(--text-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100vh;
-    caret-color: var(--text-ink);
+    caret-color: var(--color-sun);
   }
 
   ::selection {
     background-color: var(--selection-bg);
-    color: var(--text-ink);
+    color: var(--color-sun-ink);
   }
 
   a,
@@ -112,8 +98,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--text-ink);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-sun);
+    outline-offset: 3px;
     border-radius: 6px;
   }
 
@@ -125,7 +111,17 @@
   }
 }
 
-/* Smooth hairline link underline */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Tabular numerals for times, years, and counts */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline underline that draws in from the left */
 .clean-link {
   position: relative;
   display: inline-flex;
@@ -137,18 +133,47 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -1px;
+  bottom: -2px;
   height: 1px;
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 420ms var(--ease-out-expo);
 }
 
 .clean-link:hover::after,
 .clean-link:focus-visible::after {
   transform: scaleX(1);
   transform-origin: left center;
+}
+
+/* Rolling text link: label slides up and its twin follows from below */
+.roll-link {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.roll-link > span {
+  display: block;
+  transition: transform 520ms var(--ease-out-expo);
+}
+
+.roll-link > span + span {
+  position: absolute;
+  inset: 0;
+  transform: translateY(105%);
+}
+
+.roll-link:hover > span:first-child,
+.roll-link:focus-visible > span:first-child {
+  transform: translateY(-105%);
+}
+
+.roll-link:hover > span + span,
+.roll-link:focus-visible > span + span {
+  transform: translateY(0);
 }
 
 /* Animated dashed flow for diagrams */
@@ -162,7 +187,6 @@
   animation: signalDash 0.9s linear infinite;
 }
 
-/* Subtle elevation utilities without heavy shadows */
 .elevated-surface {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-line);
@@ -197,7 +221,6 @@
   color: var(--signal-blue);
 }
 
-/* Hide scrollbar for clean horizontal strips */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -206,30 +229,172 @@
   scrollbar-width: none;
 }
 
-/* Refined minimal scrollbar */
+/* Themed scrollbar */
+html {
+  scrollbar-color: #3a3934 transparent;
+  scrollbar-width: thin;
+}
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
+  background: #3a3934;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+  background: var(--color-sun);
+}
+
+/* ------------------------------------------------------------------ */
+/* Intro curtain: pure CSS so it plays before hydration                */
+/* ------------------------------------------------------------------ */
+@keyframes curtainLift {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes curtainWord {
+  0% {
+    transform: translateY(110%);
+  }
+  35%,
+  70% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-110%);
+  }
+}
+
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: var(--color-sun);
+  color: var(--color-sun-ink);
+  pointer-events: none;
+  animation: curtainLift 900ms var(--ease-out-expo) 650ms forwards;
+  border-bottom-left-radius: 0;
+}
+
+.intro-curtain__word {
+  display: block;
+  animation: curtainWord 1100ms var(--ease-out-expo) forwards;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero entrance: masked lines rise once the curtain lifts             */
+/* ------------------------------------------------------------------ */
+@keyframes riseIn {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.rise-in {
+  display: block;
+  transform: translateY(105%);
+  animation: riseIn 1100ms var(--ease-out-expo) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 900ms var(--ease-out-expo) forwards;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Scroll cue line */
+@keyframes cueTravel {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-sun);
+  animation: cueTravel 2.2s var(--ease-out-quart) infinite;
+}
+
+@keyframes softBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.status-dot {
+  animation: softBlink 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .intro-curtain {
+    display: none;
+  }
+  .rise-in,
+  .fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
   .signal-dash,
-  .liquid-metal-ring::before,
-  .liquid-metal-ring::after {
+  .scroll-cue::after,
+  .status-dot {
     animation: none !important;
+  }
+  .roll-link > span {
+    transition: none;
   }
   .clean-link::after {
     transition: opacity 150ms ease;
@@ -242,96 +407,40 @@
   }
 }
 
-/* Liquid Metal rotating border (inspired by johuniq's Liquid Metal Button) */
-@property --metal-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes metalOrbit {
+/* Resume modal entrance */
+@keyframes backdropIn {
   from {
-    --metal-angle: 0deg;
+    opacity: 0;
   }
   to {
-    --metal-angle: 360deg;
+    opacity: 1;
   }
 }
 
-.liquid-metal-ring {
-  position: relative;
-  border-radius: 9999px;
-  padding: 2px;
-  isolation: isolate;
-  background: #232326;
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.28),
-    0 8px 20px -10px rgba(0, 0, 0, 0.45);
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.liquid-metal-ring::before,
-.liquid-metal-ring::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--metal-angle),
-    #1c1c1f 0deg,
-    #3f3f46 28deg,
-    #d4d4d8 52deg,
-    #ffffff 64deg,
-    #a5b4fc 78deg,
-    #27272a 110deg,
-    #18181b 160deg,
-    #52525b 195deg,
-    #f4f4f5 218deg,
-    #ffffff 228deg,
-    #93c5fd 242deg,
-    #27272a 276deg,
-    #1c1c1f 360deg
-  );
-  animation: metalOrbit 4.2s linear infinite;
-  pointer-events: none;
-  z-index: 0;
+.modal-backdrop {
+  animation: backdropIn 360ms var(--ease-out-quart) both;
 }
 
-/* Subtle outer metallic sheen glow */
-.liquid-metal-ring::after {
-  filter: blur(7px);
-  opacity: 0.42;
-  inset: -1px;
-  z-index: -1;
+.modal-panel {
+  animation: panelIn 620ms var(--ease-out-expo) both;
 }
 
-.liquid-metal-ring:hover::before,
-.liquid-metal-ring:hover::after,
-.liquid-metal-ring:focus-visible::before,
-.liquid-metal-ring:focus-visible::after {
-  animation-duration: 2.1s;
-}
-
-.liquid-metal-ring:hover::after {
-  opacity: 0.62;
-}
-
-.liquid-metal-inner {
-  position: relative;
-  z-index: 1;
-  border-radius: 9999px;
-  background:
-    radial-gradient(120% 100% at 50% 0%, #2a2a2e 0%, #141416 55%, #0b0b0c 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-  color: #e4e4e7;
-  transition: color 200ms ease, background 200ms ease;
-}
-
-.liquid-metal-ring:hover .liquid-metal-inner {
-  color: #ffffff;
-  background:
-    radial-gradient(120% 100% at 50% 0%, #34343a 0%, #18181b 58%, #0d0d0f 100%);
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal-panel {
+    animation: none;
+  }
 }
 
 /* Print styles for resume */
@@ -345,5 +454,8 @@
   }
   .print-only {
     display: block !important;
+  }
+  .intro-curtain {
+    display: none !important;
   }
 }
