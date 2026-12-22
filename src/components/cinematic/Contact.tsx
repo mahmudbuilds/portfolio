@@ -98,8 +98,18 @@ export function Contact({ onOpenResume }: ContactProps) {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center text-sm text-ink-muted">
           <div className="space-y-1">
             <p className="text-ink font-medium">{plainBio.name}</p>
-            <p className="font-mono text-xs tnum">
-              {plainBio.location} · {time ?? "--:--"} WAT
+            <p className="font-mono text-xs tnum flex items-center gap-2">
+              <span>
+                {plainBio.location} · {time ?? "--:--"} WAT
+              </span>
+              <a
+                href="/space"
+                aria-label="Space"
+                title="Space"
+                className="inline-flex items-center justify-center w-5 h-5 text-ink-muted/35 hover:text-ink hover:rotate-90 transition-all duration-500"
+              >
+                ✦
+              </a>
             </p>
           </div>
 
