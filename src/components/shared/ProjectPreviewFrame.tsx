@@ -4,19 +4,25 @@ import { Check, Lock, FileText, FolderCheck, ShieldCheck } from "lucide-react";
 interface ProjectPreviewFrameProps {
   project: PlainProject;
   compact?: boolean;
+  frameless?: boolean;
+  eager?: boolean;
   className?: string;
 }
 
 export function ProjectPreviewFrame({
   project,
   compact = false,
+  frameless = false,
+  eager = false,
   className = "",
 }: ProjectPreviewFrameProps) {
+  const frameClass = frameless ? "" : "rounded-xl border border-line";
+
   if (project.screenshot) {
     const webpScreenshot = project.screenshot.replace(/\.png(\?.*)?$/i, ".webp$1");
     return (
       <div
-        className={`relative overflow-hidden rounded-xl border border-line bg-surface ${className}`}
+        className={`relative overflow-hidden ${frameClass} bg-surface ${className}`}
       >
         <picture>
           {webpScreenshot !== project.screenshot && (
@@ -27,7 +33,8 @@ export function ProjectPreviewFrame({
             alt={project.screenshotAlt ?? `${project.title} preview`}
             width={1280}
             height={800}
-            loading="lazy"
+            loading={eager ? "eager" : "lazy"}
+            fetchPriority={eager ? "high" : undefined}
             decoding="async"
             className="w-full h-full object-cover object-top block transition-transform duration-500 ease-out"
           />
@@ -39,7 +46,7 @@ export function ProjectPreviewFrame({
   if (project.id === "inventry") {
     return (
       <div
-        className={`relative overflow-hidden rounded-xl border border-line bg-surface-elevated flex flex-col ${
+        className={`relative overflow-hidden ${frameClass} bg-surface-elevated flex flex-col ${
           compact ? "p-3.5 gap-2.5" : "p-5 sm:p-6 gap-4"
         } ${className}`}
         aria-label="Inventry warehouse stock preview"
@@ -108,7 +115,7 @@ export function ProjectPreviewFrame({
   if (project.id === "resumind") {
     return (
       <div
-        className={`relative overflow-hidden rounded-xl border border-line bg-surface-elevated flex flex-col ${
+        className={`relative overflow-hidden ${frameClass} bg-surface-elevated flex flex-col ${
           compact ? "p-3.5 gap-2.5" : "p-5 sm:p-6 gap-4"
         } ${className}`}
         aria-label="ResuMind private resume check preview"
@@ -164,7 +171,7 @@ export function ProjectPreviewFrame({
   // Flow Batch Automator
   return (
     <div
-      className={`relative overflow-hidden rounded-xl border border-line bg-surface-elevated flex flex-col ${
+      className={`relative overflow-hidden ${frameClass} bg-surface-elevated flex flex-col ${
         compact ? "p-3.5 gap-2.5" : "p-5 sm:p-6 gap-4"
       } ${className}`}
       aria-label="Flow Batch Automator queue preview"

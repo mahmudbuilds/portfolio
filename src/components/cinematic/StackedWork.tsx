@@ -121,7 +121,8 @@ function StickyProjectCard({
 
   return (
     <div
-      className="relative lg:sticky"
+      id={`project-${project.id}`}
+      className="relative lg:sticky scroll-mt-24"
       style={{ top: `${stickyTop}px`, zIndex: index + 1 }}
     >
       <motion.article
