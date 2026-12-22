@@ -113,16 +113,16 @@ export const projectsData: Project[] = [
     title: "Resonance",
     tagline: "Generates studio-grade narration and cloned voices in 9+ languages without dropping requests under API limits",
     description:
-      "A real-time speech synthesis studio with live microphone voice cloning and interactive waveform scrubbing. Server-side credit metering and automated provider key failover keep synthesis reliable under concurrent load.",
+      "Made with the Inworld TTS API, this real-time speech synthesis studio lets you create voices from text, design custom voices, and clone voices with live microphone capture and interactive waveform scrubbing. Server-side credit metering and automated provider key failover keep synthesis reliable under concurrent load.",
     fullDescription:
-      "Built with Next.js 16 (App Router), Convex reactive queries and serverless actions, Clerk authentication, Inworld neural TTS, and Wavesurfer.js. Enforces atomic character-level credit deduction on the server and automatically rotates API keys with cached voice re-cloning on provider failure.",
+      "Built with Next.js 16 (App Router), Convex reactive queries and serverless actions, Clerk authentication, the Inworld TTS API, and Wavesurfer.js. Supports creating voices from text, building custom voices, and cloning voices, while enforcing atomic character-level credit deduction on the server and automatically rotating API keys with cached voice re-cloning on provider failure.",
     category: "AI & Systems",
     stack: ["Next.js 16", "TypeScript", "Convex", "Clerk", "Inworld TTS", "Wavesurfer.js"],
     features: [
       "Server-enforced character-level credit metering and reactive balance updates via Convex mutations",
       "Automated multi-key API rotation with transparent failover and automatic voice re-cloning from cached audio samples",
       "Multi-language neural text-to-speech (9+ languages) with pacing, emotion, and temperature controls",
-      "Voice cloning pipeline supporting live browser microphone capture and uploaded audio files",
+      "Custom voice creation and voice cloning pipeline supporting live browser microphone capture and uploaded audio files",
       "Interactive waveform visualization and playback scrubbing powered by Wavesurfer.js",
     ],
     metrics: [
@@ -150,9 +150,9 @@ export const projectsData: Project[] = [
     githubUrl: "https://github.com/mahmudbuilds/resonance",
     featured: true,
     accentHex: "#2563eb",
-    screenshot: "/projects/resonance.png?v=2",
+    screenshot: "/projects/resonance.png?v=3",
     screenshotAlt:
-      "Resonance AI voice synthesis studio showing the 'Voice Anything with studio clarity' hero, acoustic soundwave illustration, and interactive voice preview widget",
+      "Resonance voice studio showing the 'Create lifelike voices from text, or clone your own.' hero, Works with Inworld TTS badge, and live session preview card",
   },
   {
     id: "inventry",

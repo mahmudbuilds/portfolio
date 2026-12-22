@@ -296,26 +296,26 @@ export const plainProjects: PlainProject[] = [
     status: "Live demo",
     category: "Voice & AI",
     summary:
-      "Turns written scripts into natural spoken audio and custom voices in over 9 languages without dropping requests during busy moments.",
+      "Made with the Inworld TTS API. Create natural voices from text, design custom voices, and clone voices across 9+ languages without dropping requests during busy moments.",
     problem:
       "Voice tools often cut out or fail right when you hit generate if the voice service hits a limit.",
     whatIBuilt:
-      "A clean studio where you write a script, record a short voice sample, preview the sound wave, and get dependable audio backed by automatic fallback lines.",
+      "A clean studio built with the Inworld TTS API where you generate voices from text, design custom voices, clone voices from a short sample, and preview the sound wave with automatic fallback lines.",
     speedNote: "Automatic backup switching when a line gets busy",
     tradeoff:
       "Checks and tracks usage on the server before starting a job. Slightly stricter, and it keeps balances honest.",
-    highlights: ["9+ languages", "Automatic backups", "Live balance"],
+    highlights: ["Inworld TTS API", "Custom voices", "Voice cloning"],
     outcomes: [
-      "Records a custom voice from a quick mic clip or uploaded file and lets you play it back on a clean sound wave.",
+      "Generates speech from text, builds custom voices, and clones a voice from a quick mic clip or uploaded file with a clean sound wave player.",
       "Switches automatically to a healthy backup key if the first voice line hits a limit, so exports finish smoothly.",
       "Counts every character accurately on the server so your balance updates live and stays fair.",
     ],
-    tools: ["Next.js", "TypeScript", "Convex", "Clerk", "Audio"],
+    tools: ["Next.js", "TypeScript", "Convex", "Clerk", "Inworld TTS"],
     liveUrl: "https://tryresonance.vercel.app",
     githubUrl: "https://github.com/mahmudbuilds/resonance",
-    screenshot: "/projects/resonance.png?v=2",
+    screenshot: "/projects/resonance.png?v=3",
     screenshotAlt:
-      "Resonance voice studio showing the script box, speaker picker, and sound wave player",
+      "Resonance voice studio showing the 'Create lifelike voices from text, or clone your own.' hero, Works with Inworld TTS badge, and live session preview card",
     featured: true,
     dataMap: [
       {
