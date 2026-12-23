@@ -421,6 +421,9 @@ export const plainProjects: PlainProject[] = [
     tools: ["Next.js", "TypeScript", "Python", "Django REST", "PostgreSQL"],
     liveUrl: "https://inventry-roan.vercel.app",
     githubUrl: "https://github.com/mahmudbuilds/inventry",
+    screenshot: "/projects/inventry.png",
+    screenshotAlt:
+      "Inventry landing page showing the 'Never run out of stock. Never oversell.' hero headline, Try Live Demo CTA, and interactive workspace preview card",
     featured: true,
     dataMap: [
       {

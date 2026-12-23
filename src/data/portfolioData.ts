@@ -196,6 +196,9 @@ export const projectsData: Project[] = [
     githubUrl: "https://github.com/mahmudbuilds/inventry",
     featured: true,
     accentHex: "#0f766e",
+    screenshot: "/projects/inventry.png",
+    screenshotAlt:
+      "Inventry landing page showing the 'Never run out of stock. Never oversell.' hero headline, Try Live Demo CTA, and interactive workspace preview card",
     diagram: "inventry-locking",
   },
   {
