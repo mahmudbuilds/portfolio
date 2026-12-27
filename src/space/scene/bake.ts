@@ -8,8 +8,6 @@ import { DITHER, NOISE } from "./glsl";
 const FRAGMENT = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
-uniform int uSurface;
-uniform int uPass;
 ${NOISE}
 ${DITHER}
 
@@ -53,11 +51,11 @@ float iceCracks(vec3 p){
 }
 
 float height(vec3 p){
-  if(uSurface==0){ float h=oceanLand(p); return h>0.0 ? h*0.9+0.12*ridged(p*6.0,5)*smoothstep(0.0,0.2,h) : 0.0; }
-  if(uSurface==1) return 0.05*fbm(p*vec3(2.0,5.0,2.0),4);
-  if(uSurface==2) return 0.0;
-  if(uSurface==3) return 0.55*fbm(p*2.2,7)+0.5*ridged(p*1.7+3.0,6)-0.28*pow(1.0-abs(snoise(p*vec3(0.9,2.4,0.9)+2.0)),12.0)+0.13*craters(p*3.4,0.5)+0.06*craters(p*8.0,0.55);
-  if(uSurface==4) return 0.12*fbm(p*4.0,6)-0.22*iceCracks(p)+0.05*craters(p*5.0,0.2);
+  if(SURFACE==0){ float h=oceanLand(p); return h>0.0 ? h*0.9+0.12*ridged(p*6.0,5)*smoothstep(0.0,0.2,h) : 0.0; }
+  if(SURFACE==1) return 0.05*fbm(p*vec3(2.0,5.0,2.0),4);
+  if(SURFACE==2) return 0.0;
+  if(SURFACE==3) return 0.55*fbm(p*2.2,7)+0.5*ridged(p*1.7+3.0,6)-0.28*pow(1.0-abs(snoise(p*vec3(0.9,2.4,0.9)+2.0)),12.0)+0.13*craters(p*3.4,0.5)+0.06*craters(p*8.0,0.55);
+  if(SURFACE==4) return 0.12*fbm(p*4.0,6)-0.22*iceCracks(p)+0.05*craters(p*5.0,0.2);
   float c=lavaCracks(p);
   return 0.5*ridged(p*2.8,6)+0.2*fbm(p*8.0,5)-0.5*smoothstep(0.86,1.0,c);
 }
@@ -65,7 +63,7 @@ float height(vec3 p){
 void surface(vec3 p,out vec3 color,out float glow,out float gloss,out float cloud){
   glow=0.0; gloss=0.0; cloud=0.0;
   float lat=abs(p.y);
-  if(uSurface==0){
+  if(SURFACE==0){
     float h=oceanLand(p);
     float n=fbm(p*9.0,5);
     vec3 sea=mix(vec3(0.004,0.022,0.06),vec3(0.012,0.12,0.19),smoothstep(-0.45,0.0,h));
@@ -85,7 +83,7 @@ void surface(vec3 p,out vec3 color,out float glow,out float gloss,out float clou
     float web=pow(1.0-abs(snoise(p*13.0)),9.0)*0.55;
     glow=coast*region*(dots*1.2+web+0.12);
     cloud=cloudCover(p);
-  } else if(uSurface==1){
+  } else if(SURFACE==1){
     vec3 q=p*vec3(1.1,3.2,1.1);
     q.x+=0.9*lat; 
     vec3 w=vec3(fbm(q+2.0,4),fbm(q+7.7,4),fbm(q+13.0,4));
@@ -94,7 +92,7 @@ void surface(vec3 p,out vec3 color,out float glow,out float gloss,out float clou
     color=mix(vec3(0.62,0.33,0.16),vec3(0.95,0.72,0.44),smoothstep(-0.45,0.45,a));
     color=mix(color,vec3(1.0,0.90,0.74),smoothstep(0.05,0.5,b)*0.75);
     color=mix(color,vec3(0.48,0.20,0.17),smoothstep(0.1,0.6,-b)*0.5);
-  } else if(uSurface==2){
+  } else if(SURFACE==2){
     vec3 q=bandWarp(p);
     float y=q.y;
     float a=sin(y*21.0+1.3*sin(y*7.0))*0.5+0.5;
@@ -112,14 +110,14 @@ void surface(vec3 p,out vec3 color,out float glow,out float gloss,out float clou
     vec3 storm=mix(vec3(0.62,0.15,0.09),vec3(1.0,0.76,0.58),0.5+0.5*swirl);
     color=mix(color,storm,smoothstep(0.27,0.17,s));
     color=mix(color,vec3(1.0,0.92,0.82),0.7*exp(-pow((s-0.27)*30.0,2.0)));
-  } else if(uSurface==3){
+  } else if(SURFACE==3){
     float h=height(p);
     float n=fbm(p*6.0+11.0,6);
     color=mix(vec3(0.17,0.050,0.026),vec3(0.52,0.20,0.085),smoothstep(-0.2,0.6,h+0.3*n));
     color=mix(color,vec3(0.78,0.43,0.22),smoothstep(0.35,0.95,h+0.35*n));
     color=mix(color,vec3(0.075,0.030,0.026),smoothstep(0.10,0.42,fbm(p*1.3+40.0,5))*0.75);
     color=mix(color,vec3(0.86,0.80,0.76),smoothstep(0.90,0.94,lat+0.05*n));
-  } else if(uSurface==4){
+  } else if(SURFACE==4){
     float n=fbm(p*3.0,6);
     float c=iceCracks(p);
     color=mix(vec3(0.42,0.60,0.72),vec3(0.86,0.93,0.97),smoothstep(-0.4,0.35,n));
@@ -158,10 +156,10 @@ vec3 sky(vec3 p){
 
 void main(){
   vec3 p=sphere(vUv);
-  if(uSurface==6){ gl_FragColor=vec4(sqrt(sky(p))+dither(gl_FragCoord.xy),1.0); return; }
+  if(SURFACE==6){ gl_FragColor=vec4(sqrt(sky(p))+dither(gl_FragCoord.xy),1.0); return; }
   vec3 color; float glow,gloss,cloud;
   surface(p,color,glow,gloss,cloud);
-  if(uPass==0){ gl_FragColor=vec4(sqrt(clamp(color,0.0,1.0)),glow); return; }
+  if(PASS==0){ gl_FragColor=vec4(sqrt(clamp(color,0.0,1.0)),glow); return; }
   float e=0.0022;
   vec3 east=normalize(vec3(p.z,0.0,-p.x)+vec3(1e-6,0.0,0.0));
   vec3 north=cross(p,east);
@@ -204,38 +202,47 @@ export function createSkyTarget(width: number): THREE.WebGLRenderTarget {
   return createTarget(width, 1);
 }
 
-export interface Baker {
-  paint: (target: THREE.WebGLRenderTarget, surface: number, pass: 0 | 1) => void;
-  dispose: () => void;
+export interface PaintJob {
+  target: THREE.WebGLRenderTarget;
+  surface: number;
+  pass: 0 | 1;
 }
 
-export function createBaker(gl: THREE.WebGLRenderer): Baker {
-  const material = new THREE.ShaderMaterial({
-    vertexShader: VERTEX,
-    fragmentShader: FRAGMENT,
-    uniforms: { uSurface: { value: 0 }, uPass: { value: 0 } },
-    depthTest: false,
-    depthWrite: false,
-  });
+/**
+ * Paints every map, then resolves. Each map gets its own small program and they
+ * all compile in the background: one program holding every recipe can take some
+ * graphics drivers a very long time to compile, with the page frozen meanwhile.
+ */
+export async function paintMaps(gl: THREE.WebGLRenderer, jobs: PaintJob[], signal: AbortSignal): Promise<void> {
   const geometry = new THREE.PlaneGeometry(2, 2);
-  const scene = new THREE.Scene();
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.frustumCulled = false;
-  scene.add(mesh);
   const camera = new THREE.Camera();
-
-  return {
-    paint(target, surface, pass) {
-      material.uniforms.uSurface.value = surface;
-      material.uniforms.uPass.value = pass;
-      const previous = gl.getRenderTarget();
-      gl.setRenderTarget(target);
-      gl.render(scene, camera);
-      gl.setRenderTarget(previous);
-    },
-    dispose() {
-      material.dispose();
-      geometry.dispose();
-    },
-  };
+  try {
+    await Promise.all(
+      jobs.map(async ({ target, surface, pass }) => {
+        const material = new THREE.ShaderMaterial({
+          vertexShader: VERTEX,
+          fragmentShader: FRAGMENT,
+          defines: { SURFACE: surface, PASS: pass },
+          depthTest: false,
+          depthWrite: false,
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.frustumCulled = false;
+        const scene = new THREE.Scene();
+        scene.add(mesh);
+        try {
+          await gl.compileAsync(scene, camera);
+          if (signal.aborted) return;
+          const previous = gl.getRenderTarget();
+          gl.setRenderTarget(target);
+          gl.render(scene, camera);
+          gl.setRenderTarget(previous);
+        } finally {
+          material.dispose();
+        }
+      })
+    );
+  } finally {
+    geometry.dispose();
+  }
 }

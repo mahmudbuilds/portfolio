@@ -1,14 +1,18 @@
 import type { RefObject } from "react";
 import { plainBio, plainProjects } from "../../data/conceptsData";
 import type { Flight } from "../scene/flight";
+import type { SceneStatus } from "../SpacePortfolio";
 import { worlds } from "../worlds";
+import { StillPlanet } from "./StillPlanet";
 
 interface HeroProps {
   flightRef: RefObject<Flight>;
-  showLabels: boolean;
+  scene: SceneStatus;
 }
 
-export function Hero({ flightRef, showLabels }: HeroProps) {
+export function Hero({ flightRef, scene }: HeroProps) {
+  const showLabels = scene === "ready";
+
   return (
     <section id="top" data-stop="top" aria-label="Introduction" className="relative h-[130svh]">
       {/* The render loop moves these to follow their planets. */}
@@ -42,6 +46,26 @@ export function Hero({ flightRef, showLabels }: HeroProps) {
           </div>
         ))}
       </div>
+
+      {!showLabels && (
+        <div className="absolute inset-x-5 top-[11svh] sm:inset-x-10 sm:top-[15svh]">
+          <div className="mx-auto grid max-w-[1100px] grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-6 sm:gap-8">
+            {plainProjects.map((project, i) => (
+              <a key={project.id} href={`#${project.id}`} className="flex flex-col items-center gap-3 text-center">
+                <StillPlanet index={i} className="w-14 sm:w-[min(100%,6rem)]" />
+                <span className="text-[13px] font-semibold leading-tight sm:text-sm" style={{ color: worlds[i].accent }}>
+                  {project.title}
+                </span>
+              </a>
+            ))}
+          </div>
+          <p role="status" className="mt-6 text-center text-sm text-dust">
+            {scene === "loading"
+              ? "Loading the 3D planets. You can start reading while they arrive."
+              : "The 3D view could not load, so these are the simple planets. Reload the page to try again."}
+          </p>
+        </div>
+      )}
 
       <div className="stop-content pointer-events-none sticky top-0 flex h-svh items-end px-5 pb-24 sm:px-10 sm:pb-28">
         <div className="mx-auto w-full max-w-[1500px]">

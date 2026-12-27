@@ -2,6 +2,7 @@ import { useRef, type CSSProperties, type PointerEvent, type RefObject } from "r
 import type { PlainProject } from "../../data/conceptsData";
 import type { Flight } from "../scene/flight";
 import { worlds } from "../worlds";
+import { StillPlanet } from "./StillPlanet";
 
 interface WorldStopProps {
   project: PlainProject;
@@ -59,6 +60,13 @@ export function WorldStop({ project, index, flightRef, canSpin, onLand }: WorldS
           className={`absolute inset-x-0 top-0 h-[48%] touch-pan-y select-none lg:h-full lg:w-1/2 ${
             canSpin ? "cursor-grab active:cursor-grabbing" : ""
           } ${textRight ? "lg:left-0 lg:right-auto" : "lg:left-auto lg:right-0"}`}
+        />
+
+        <StillPlanet
+          index={index}
+          className={`pointer-events-none absolute left-1/2 top-[9svh] w-[min(68vw,34svh)] -translate-x-1/2 transition-opacity duration-1000 lg:top-1/2 lg:w-[min(38vw,72svh)] lg:-translate-y-1/2 ${
+            textRight ? "lg:left-[27%]" : "lg:left-[73%]"
+          } ${canSpin ? "opacity-0" : "opacity-100"}`}
         />
 
         <div
