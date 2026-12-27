@@ -13,10 +13,12 @@ Personal engineering portfolio for **Mahmud Tella** ([@mahmudbuilds](https://git
 
 ## Architecture & Features
 
-- Warm paper (`#faf9f6`) and deep obsidian (`#111110`) themes with Newsreader, DM Sans, and JetBrains Mono.
-- Flagship project showcase with live screenshots and an interactive SVG PostgreSQL row-locking concurrency diagram.
+- Designed around the Lagos danfo: bus yellow, black livery stripes, and the [Danfo](https://fonts.google.com/specimen/Danfo) typeface, with Hanken Grotesk for text.
+- Illustrated hero whose sky follows the current time in Lagos. Visitors can change the time of day, stop the bus, or honk the horn.
+- Each project gets a full-width band in its own colour, with a drawer covering the problem, the build, and the trade-off.
+- Three small simulations show the engineering rules at work: a race for the last item in stock, a backup API key, and a file that never leaves the browser.
 - Static PDF resume download (`public/Mahmud-Tella-Resume.pdf`) and an in-browser resume modal with Markdown copy and print formatting.
-- Sticky navigation with active-section tracking, skip-to-content link, semantic landmarks, focus-trapped modal, and WCAG AA contrast.
+- Sticky navigation with active-section tracking, skip link, semantic landmarks, focus-trapped modal, and reduced-motion support.
 
 ---
 

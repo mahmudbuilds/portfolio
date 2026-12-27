@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
-import { SmoothScroll } from "../components/cinematic/SmoothScroll";
+import { SmoothScroll } from "../components/shared/SmoothScroll";
 import { plainProjects } from "../data/conceptsData";
 import { createFlight } from "./scene/flight";
 import { About } from "./sections/About";
