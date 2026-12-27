@@ -1,95 +1,95 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
-import { MotionConfig } from "motion/react";
 import { SmoothScroll } from "../components/cinematic/SmoothScroll";
-import { createInitialSceneState } from "./scene/spaceState";
-import { SpaceHeader } from "./sections/SpaceHeader";
-import { SpaceHero } from "./sections/SpaceHero";
-import { SpaceWork } from "./sections/SpaceWork";
-import { SpacePrinciples } from "./sections/SpacePrinciples";
-import { SpaceAbout } from "./sections/SpaceAbout";
-import { SpaceStack } from "./sections/SpaceStack";
-import { SpaceContact } from "./sections/SpaceContact";
+import { plainProjects } from "../data/conceptsData";
+import { createFlight } from "./scene/flight";
+import { About } from "./sections/About";
+import { Contact } from "./sections/Contact";
+import { FlightPath } from "./sections/FlightPath";
+import { Header } from "./sections/Header";
+import { Hero } from "./sections/Hero";
+import { Landing } from "./sections/Landing";
+import { Rules } from "./sections/Rules";
+import { StarChart } from "./sections/StarChart";
+import { WorldStop } from "./sections/WorldStop";
+import { useFlightPath } from "./useFlightPath";
 
 const SpaceScene = lazy(() => import("./scene/SpaceScene"));
 
+function supportsWebGL(): boolean {
+  try {
+    const context = document.createElement("canvas").getContext("webgl2");
+    context?.getExtension("WEBGL_lose_context")?.loseContext();
+    return context !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function SpacePortfolio() {
-  const sceneStateRef = useRef(createInitialSceneState());
-  const [activeProjectIndex, setActiveProjectIndex] = useState(0);
-
-  const handleActiveProjectChange = useCallback((index: number) => {
-    setActiveProjectIndex(index);
-    sceneStateRef.current.activeProjectIndex = index;
-  }, []);
-
-  useEffect(() => {
-    sceneStateRef.current.activeProjectIndex = activeProjectIndex;
-  }, [activeProjectIndex]);
+  const flightRef = useRef(createFlight());
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [webgl] = useState(supportsWebGL);
+  const [ready, setReady] = useState(false);
+  const [landed, setLanded] = useState(-1);
+  const active = useFlightPath(flightRef, rootRef);
 
   useEffect(() => {
-    const updateScroll = () => {
-      const maxScroll = Math.max(
-        1,
-        document.documentElement.scrollHeight - window.innerHeight
-      );
-      sceneStateRef.current.scrollProgress = Math.min(
-        1,
-        Math.max(0, window.scrollY / maxScroll)
-      );
-    };
+    flightRef.current.landed = landed;
+    flightRef.current.invalidate?.();
+  }, [landed]);
 
-    const updatePointer = (e: PointerEvent) => {
-      sceneStateRef.current.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
-      sceneStateRef.current.pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+  useEffect(() => {
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      flightRef.current.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+      flightRef.current.pointerY = (e.clientY / window.innerHeight) * 2 - 1;
     };
-
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    window.addEventListener("resize", updateScroll, { passive: true });
-    window.addEventListener("pointermove", updatePointer, { passive: true });
-
-    return () => {
-      window.removeEventListener("scroll", updateScroll);
-      window.removeEventListener("resize", updateScroll);
-      window.removeEventListener("pointermove", updatePointer);
-    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
   }, []);
+
+  const handleReady = useCallback(() => setReady(true), []);
+  const takeOff = useCallback(() => setLanded(-1), []);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <SmoothScroll>
-        <div className="relative min-h-screen bg-black text-white antialiased font-sans">
-          {/* Lazy-loaded fixed Three.js canvas behind the entire document */}
-          <Suspense fallback={<div className="space-fallback-stars" aria-hidden="true" />}>
-            <SpaceScene sceneStateRef={sceneStateRef} />
-          </Suspense>
-
-          {/* Lightweight monochrome vignette & fine grain overlays */}
-          <div
-            aria-hidden="true"
-            className="fixed inset-0 z-[1] pointer-events-none space-vignette"
-          />
-          <div
-            aria-hidden="true"
-            className="fixed inset-0 z-[1] pointer-events-none space-grain"
-          />
-
-          {/* Foreground DOM content */}
-          <div className="relative z-10">
-            <SpaceHeader />
-            <main>
-              <SpaceHero />
-              <SpaceWork
-                activeIndex={activeProjectIndex}
-                onActiveChange={handleActiveProjectChange}
-              />
-              <SpacePrinciples />
-              <SpaceAbout />
-              <SpaceStack />
-            </main>
-            <SpaceContact />
-          </div>
+    <SmoothScroll paused={landed >= 0}>
+      <div ref={rootRef} className="relative">
+        <div aria-hidden="true" className="still-sky fixed inset-0 bg-void">
+          {webgl && (
+            <div className={`h-full transition-opacity duration-[1600ms] ${ready ? "opacity-100" : "opacity-0"}`}>
+              <Suspense fallback={null}>
+                <SpaceScene flightRef={flightRef} onReady={handleReady} />
+              </Suspense>
+            </div>
+          )}
         </div>
-      </SmoothScroll>
-    </MotionConfig>
+
+        <div
+          className={`relative transition-opacity duration-500 ${landed >= 0 ? "opacity-0" : "opacity-100"}`}
+        >
+          <Header />
+          <main>
+            <Hero flightRef={flightRef} showLabels={webgl && ready} />
+            {plainProjects.map((project, index) => (
+              <WorldStop
+                key={project.id}
+                project={project}
+                index={index}
+                flightRef={flightRef}
+                canSpin={webgl}
+                onLand={setLanded}
+              />
+            ))}
+            <Rules />
+            <About />
+            <StarChart />
+          </main>
+          <Contact />
+          <FlightPath active={active} />
+        </div>
+
+        {landed >= 0 && <Landing index={landed} onClose={takeOff} />}
+      </div>
+    </SmoothScroll>
   );
 }
