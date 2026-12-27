@@ -1,114 +1,169 @@
-import { Component, useEffect, useState, type ReactNode, type RefObject } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import * as THREE from "three";
-import type { SpaceSceneState } from "./spaceState";
-import { Starfield } from "./Starfield";
-import { WireframePlanet } from "./WireframePlanet";
-import { ProjectOrbit } from "./ProjectOrbit";
+import { Component, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { PerformanceMonitor } from "@react-three/drei";
+import { worlds } from "../worlds";
+import { AsteroidBelt } from "./AsteroidBelt";
+import { createBaker, createMaps, createSkyTarget, SKY_SURFACE, type Baker } from "./bake";
+import { BlackHole } from "./BlackHole";
+import { CameraRig } from "./CameraRig";
+import { FOV, type Flight } from "./flight";
+import { Orbits } from "./Orbits";
+import { Planet } from "./Planet";
+import { Rings } from "./Rings";
+import { CargoLine, FrameSpiral, Moons } from "./Satellites";
+import { Sky } from "./Sky";
+import { Sun } from "./Sun";
 
-interface SpaceSceneProps {
-  sceneStateRef: RefObject<SpaceSceneState>;
+interface SceneProps {
+  flightRef: RefObject<Flight>;
+  onReady: () => void;
 }
 
-function CameraRig({
-  sceneStateRef,
-  reducedMotion,
-}: {
-  sceneStateRef: RefObject<SpaceSceneState>;
+interface SystemProps extends SceneProps {
   reducedMotion: boolean;
-}) {
-  useFrame((state, delta) => {
-    if (reducedMotion) return;
+  compact: boolean;
+}
 
-    const dt = Math.min(delta, 0.05);
-    const { scrollProgress, pointerX, pointerY } = sceneStateRef.current;
+function System({ flightRef, onReady, reducedMotion, compact }: SystemProps) {
+  const gl = useThree((s) => s.gl);
+  const invalidate = useThree((s) => s.invalidate);
+  const [painted, setPainted] = useState(false);
 
-    // Gentle forward drift along Z paired with subtle pointer parallax
-    const targetX = pointerX * 0.55 + Math.sin(scrollProgress * Math.PI * 1.5) * 0.4;
-    const targetY = -pointerY * 0.35 - scrollProgress * 0.8;
-    const targetZ = 8.4 - scrollProgress * 4.2;
+  const maps = useMemo(() => {
+    const width = Math.min(compact ? 1024 : 2048, gl.capabilities.maxTextureSize);
+    const anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy());
+    return { planets: worlds.map(() => createMaps(width, anisotropy)), sky: createSkyTarget(width) };
+  }, [compact, gl]);
 
-    const factor = 1 - Math.exp(-3.5 * dt);
-    state.camera.position.x = THREE.MathUtils.lerp(state.camera.position.x, targetX, factor);
-    state.camera.position.y = THREE.MathUtils.lerp(state.camera.position.y, targetY, factor);
-    state.camera.position.z = THREE.MathUtils.lerp(state.camera.position.z, targetZ, factor);
-    state.camera.lookAt(0, -scrollProgress * 0.4, -4.5);
+  useEffect(
+    () => () => {
+      maps.planets.forEach((m) => {
+        m.albedo.dispose();
+        m.detail.dispose();
+      });
+      maps.sky.dispose();
+    },
+    [maps]
+  );
+
+  const queue = useRef<{ baker: Baker; jobs: (() => void)[] } | null>(null);
+  useEffect(() => {
+    const baker = createBaker(gl);
+    const jobs = [() => baker.paint(maps.sky, SKY_SURFACE, 0)];
+    worlds.forEach((w, i) => {
+      jobs.push(() => baker.paint(maps.planets[i].albedo, w.surface, 0));
+      jobs.push(() => baker.paint(maps.planets[i].detail, w.surface, 1));
+    });
+    queue.current = { baker, jobs };
+    invalidate();
+    return () => {
+      baker.dispose();
+      queue.current = null;
+    };
+  }, [gl, invalidate, maps]);
+
+  // One map per frame keeps the page responsive while the planets are painted.
+  useFrame(() => {
+    const q = queue.current;
+    if (!q || q.jobs.length === 0) return;
+    q.jobs.shift()?.();
+    if (q.jobs.length === 0) {
+      setPainted(true);
+      onReady();
+    }
+    invalidate();
   });
 
-  return null;
+  useEffect(() => {
+    const flight = flightRef.current;
+    flight.invalidate = invalidate;
+    return () => {
+      flight.invalidate = null;
+    };
+  }, [flightRef, invalidate]);
+
+  return (
+    <>
+      <CameraRig flightRef={flightRef} reducedMotion={reducedMotion} />
+      <ambientLight intensity={0.05} />
+      {painted && (
+        <>
+          <Sky texture={maps.sky.texture} compact={compact} reducedMotion={reducedMotion} />
+          <Sun reducedMotion={reducedMotion} />
+          <Orbits />
+          {worlds.map((w, i) => (
+            <Planet key={w.id} index={i} maps={maps.planets[i]} flightRef={flightRef} reducedMotion={reducedMotion}>
+              {w.id === "rumi" && <Moons radius={w.radius} reducedMotion={reducedMotion} />}
+              {w.id === "resonance" && (
+                <Rings index={i} radius={w.radius} compact={compact} reducedMotion={reducedMotion} />
+              )}
+              {w.id === "inventry" && <CargoLine radius={w.radius} reducedMotion={reducedMotion} />}
+              {w.id === "flow-batch-automator" && (
+                <FrameSpiral radius={w.radius} reducedMotion={reducedMotion} />
+              )}
+            </Planet>
+          ))}
+          <AsteroidBelt compact={compact} reducedMotion={reducedMotion} />
+          <BlackHole sky={maps.sky.texture} compact={compact} reducedMotion={reducedMotion} />
+        </>
+      )}
+    </>
+  );
 }
 
-class SceneErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
-  constructor(props: { children: ReactNode }) {
-    super(props);
-    this.state = { hasError: false };
-  }
+class SceneErrorBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
+  state = { failed: false };
 
   static getDerivedStateFromError() {
-    return { hasError: true };
+    return { failed: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError();
   }
 
   render() {
-    if (this.state.hasError) {
-      return <div className="space-fallback-stars" aria-hidden="true" />;
-    }
-    return this.props.children;
+    return this.state.failed ? null : this.props.children;
   }
 }
 
-export default function SpaceScene({ sceneStateRef }: SpaceSceneProps) {
-  const [reducedMotion, setReducedMotion] = useState(false);
-  const [isCompact, setIsCompact] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-
+function useMediaQuery(query: string): boolean {
+  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotion = () => setReducedMotion(mq.matches);
-    updateMotion();
-    mq.addEventListener("change", updateMotion);
+    const mq = window.matchMedia(query);
+    const update = () => setMatches(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, [query]);
+  return matches;
+}
 
-    const updateSize = () => setIsCompact(window.innerWidth < 768);
-    updateSize();
-    window.addEventListener("resize", updateSize);
+export default function SpaceScene({ flightRef, onReady }: SceneProps) {
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const compact = useMediaQuery("(max-width: 767px), (pointer: coarse)");
+  const maxDpr = Math.min(window.devicePixelRatio, compact ? 1.5 : 1.75);
+  const [dpr, setDpr] = useState(maxDpr);
 
-    const updateVisibility = () => setIsVisible(document.visibilityState === "visible");
-    updateVisibility();
-    document.addEventListener("visibilitychange", updateVisibility);
-
-    return () => {
-      mq.removeEventListener("change", updateMotion);
-      window.removeEventListener("resize", updateSize);
-      document.removeEventListener("visibilitychange", updateVisibility);
-    };
-  }, []);
-
-  const frameloop = !isVisible ? "never" : reducedMotion ? "demand" : "always";
-
+  // Browsers already pause the loop in hidden tabs.
   return (
-    <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none bg-black">
-      <SceneErrorBoundary>
-        <Canvas
-          dpr={[1, 1.75]}
-          frameloop={frameloop}
-          camera={{ position: [0, 0, 8.4], fov: 46, near: 0.1, far: 160 }}
-          gl={{
-            antialias: true,
-            alpha: false,
-            powerPreference: "high-performance",
-          }}
-        >
-          <color attach="background" args={["#000000"]} />
-          <fog attach="fog" args={["#000000", 14, 92]} />
-          <CameraRig sceneStateRef={sceneStateRef} reducedMotion={reducedMotion} />
-          <Starfield
-            sceneStateRef={sceneStateRef}
-            reducedMotion={reducedMotion}
-            isCompact={isCompact}
-          />
-          <WireframePlanet sceneStateRef={sceneStateRef} reducedMotion={reducedMotion} />
-          <ProjectOrbit sceneStateRef={sceneStateRef} reducedMotion={reducedMotion} />
-        </Canvas>
-      </SceneErrorBoundary>
-    </div>
+    <SceneErrorBoundary onError={onReady}>
+      <Canvas
+        flat
+        dpr={dpr}
+        frameloop={reducedMotion ? "demand" : "always"}
+        camera={{ fov: FOV, near: 0.05, far: 1200 }}
+        gl={{ antialias: true, powerPreference: "high-performance" }}
+      >
+        <color attach="background" args={["#04050a"]} />
+        <PerformanceMonitor
+          flipflops={3}
+          onDecline={() => setDpr((d) => Math.max(0.75, d - 0.25))}
+          onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))}
+          onFallback={() => setDpr(1)}
+        />
+        <System flightRef={flightRef} onReady={onReady} reducedMotion={reducedMotion} compact={compact} />
+      </Canvas>
+    </SceneErrorBoundary>
   );
 }
