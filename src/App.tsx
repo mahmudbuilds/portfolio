@@ -1,8 +1,8 @@
 import { useState, useRef } from "react";
 import { MotionConfig } from "motion/react";
 import { ResumeModal } from "./components/ResumeModal";
-import { SmoothScroll } from "./components/cinematic/SmoothScroll";
-import { CinematicPortfolio } from "./components/cinematic/CinematicPortfolio";
+import { SmoothScroll } from "./components/shared/SmoothScroll";
+import { DanfoPortfolio } from "./components/danfo/DanfoPortfolio";
 
 export function App() {
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -22,10 +22,10 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <SmoothScroll paused={isResumeOpen}>
+      <SmoothScroll paused={isResumeOpen} anchorOffset={0}>
         <div className="min-h-screen bg-paper text-ink antialiased font-sans">
           <div className={isResumeOpen ? "no-print" : ""}>
-            <CinematicPortfolio onOpenResume={handleOpenResume} />
+            <DanfoPortfolio onOpenResume={handleOpenResume} />
           </div>
 
           <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />

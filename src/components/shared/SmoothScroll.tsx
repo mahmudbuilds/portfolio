@@ -6,6 +6,8 @@ interface SmoothScrollProps {
   children: ReactNode;
   /** Pause smooth scrolling (e.g. while a modal is open). */
   paused?: boolean;
+  /** Extra distance, in px, added to in-page link targets. */
+  anchorOffset?: number;
 }
 
 /**
@@ -13,7 +15,7 @@ interface SmoothScrollProps {
  * so Motion's useScroll and sticky positioning keep working untouched.
  * Skipped entirely for visitors who prefer reduced motion.
  */
-export function SmoothScroll({ children, paused = false }: SmoothScrollProps) {
+export function SmoothScroll({ children, paused = false, anchorOffset = -24 }: SmoothScrollProps) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export function SmoothScroll({ children, paused = false }: SmoothScrollProps) {
       lerp: 0.09,
       wheelMultiplier: 1,
       autoRaf: true,
-      anchors: { offset: -24 },
+      anchors: { offset: anchorOffset },
     });
     lenisRef.current = instance;
 
@@ -31,7 +33,7 @@ export function SmoothScroll({ children, paused = false }: SmoothScrollProps) {
       instance.destroy();
       lenisRef.current = null;
     };
-  }, []);
+  }, [anchorOffset]);
 
   useEffect(() => {
     const instance = lenisRef.current;
