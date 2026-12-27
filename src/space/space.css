@@ -105,6 +105,17 @@
   background-size: 340px 340px;
 }
 
+.still-planet {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 24% 38%, transparent 30%, rgb(4 5 10 / 0.94) 74%),
+    repeating-linear-gradient(168deg, rgb(4 5 10 / 0.16) 0 7%, transparent 11% 19%),
+    var(--accent);
+  box-shadow: -4px -2px 34px -6px var(--accent);
+}
+
 .button {
   display: inline-flex;
   align-items: center;
