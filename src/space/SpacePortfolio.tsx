@@ -11,9 +11,21 @@ import { Landing } from "./sections/Landing";
 import { Rules } from "./sections/Rules";
 import { StarChart } from "./sections/StarChart";
 import { WorldStop } from "./sections/WorldStop";
+import { SceneBoundary } from "./SceneBoundary";
 import { useFlightPath } from "./useFlightPath";
 
-const SpaceScene = lazy(() => import("./scene/SpaceScene"));
+const loadScene = () => import("./scene/SpaceScene");
+// Starts downloading straight away, and tries once more if the connection drops.
+const firstLoad = loadScene().catch(
+  () => new Promise<Awaited<ReturnType<typeof loadScene>>>((resolve, reject) => {
+    window.setTimeout(() => loadScene().then(resolve, reject), 2500);
+  })
+);
+// Handled by SceneBoundary; this stops a failure from being reported twice.
+firstLoad.catch(() => undefined);
+const SpaceScene = lazy(() => firstLoad);
+
+export type SceneStatus = "loading" | "ready" | "failed";
 
 function supportsWebGL(): boolean {
   try {
@@ -28,8 +40,8 @@ function supportsWebGL(): boolean {
 export function SpacePortfolio() {
   const flightRef = useRef(createFlight());
   const rootRef = useRef<HTMLDivElement>(null);
-  const [webgl] = useState(supportsWebGL);
-  const [ready, setReady] = useState(false);
+  const [scene, setScene] = useState<SceneStatus>(() => (supportsWebGL() ? "loading" : "failed"));
+  const ready = scene === "ready";
   const [landed, setLanded] = useState(-1);
   const active = useFlightPath(flightRef, rootRef);
 
@@ -48,18 +60,21 @@ export function SpacePortfolio() {
     return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
-  const handleReady = useCallback(() => setReady(true), []);
+  const handleReady = useCallback(() => setScene("ready"), []);
+  const handleError = useCallback(() => setScene("failed"), []);
   const takeOff = useCallback(() => setLanded(-1), []);
 
   return (
     <SmoothScroll paused={landed >= 0}>
       <div ref={rootRef} className="relative">
         <div aria-hidden="true" className="still-sky fixed inset-0 bg-void">
-          {webgl && (
+          {scene !== "failed" && (
             <div className={`h-full transition-opacity duration-[1600ms] ${ready ? "opacity-100" : "opacity-0"}`}>
-              <Suspense fallback={null}>
-                <SpaceScene flightRef={flightRef} onReady={handleReady} />
-              </Suspense>
+              <SceneBoundary onError={handleError}>
+                <Suspense fallback={null}>
+                  <SpaceScene flightRef={flightRef} onReady={handleReady} onError={handleError} />
+                </Suspense>
+              </SceneBoundary>
             </div>
           )}
         </div>
@@ -69,14 +84,14 @@ export function SpacePortfolio() {
         >
           <Header />
           <main>
-            <Hero flightRef={flightRef} showLabels={webgl && ready} />
+            <Hero flightRef={flightRef} scene={scene} />
             {plainProjects.map((project, index) => (
               <WorldStop
                 key={project.id}
                 project={project}
                 index={index}
                 flightRef={flightRef}
-                canSpin={webgl}
+                canSpin={ready}
                 onLand={setLanded}
               />
             ))}

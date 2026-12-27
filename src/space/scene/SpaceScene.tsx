@@ -1,9 +1,9 @@
-import { Component, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useMemo, useState, type RefObject } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
 import { worlds } from "../worlds";
 import { AsteroidBelt } from "./AsteroidBelt";
-import { createBaker, createMaps, createSkyTarget, SKY_SURFACE, type Baker } from "./bake";
+import { createMaps, createSkyTarget, paintMaps, SKY_SURFACE, type PaintJob } from "./bake";
 import { BlackHole } from "./BlackHole";
 import { CameraRig } from "./CameraRig";
 import { FOV, type Flight } from "./flight";
@@ -17,6 +17,7 @@ import { Sun } from "./Sun";
 interface SceneProps {
   flightRef: RefObject<Flight>;
   onReady: () => void;
+  onError: () => void;
 }
 
 interface SystemProps extends SceneProps {
@@ -24,7 +25,7 @@ interface SystemProps extends SceneProps {
   compact: boolean;
 }
 
-function System({ flightRef, onReady, reducedMotion, compact }: SystemProps) {
+function System({ flightRef, onReady, onError, reducedMotion, compact }: SystemProps) {
   const gl = useThree((s) => s.gl);
   const invalidate = useThree((s) => s.invalidate);
   const [painted, setPainted] = useState(false);
@@ -46,33 +47,36 @@ function System({ flightRef, onReady, reducedMotion, compact }: SystemProps) {
     [maps]
   );
 
-  const queue = useRef<{ baker: Baker; jobs: (() => void)[] } | null>(null);
   useEffect(() => {
-    const baker = createBaker(gl);
-    const jobs = [() => baker.paint(maps.sky, SKY_SURFACE, 0)];
+    const abort = new AbortController();
+    const jobs: PaintJob[] = [{ target: maps.sky, surface: SKY_SURFACE, pass: 0 }];
     worlds.forEach((w, i) => {
-      jobs.push(() => baker.paint(maps.planets[i].albedo, w.surface, 0));
-      jobs.push(() => baker.paint(maps.planets[i].detail, w.surface, 1));
+      jobs.push({ target: maps.planets[i].albedo, surface: w.surface, pass: 0 });
+      jobs.push({ target: maps.planets[i].detail, surface: w.surface, pass: 1 });
     });
-    queue.current = { baker, jobs };
-    invalidate();
-    return () => {
-      baker.dispose();
-      queue.current = null;
-    };
-  }, [gl, invalidate, maps]);
+    paintMaps(gl, jobs, abort.signal).then(
+      () => {
+        if (abort.signal.aborted) return;
+        setPainted(true);
+        onReady();
+        invalidate();
+      },
+      () => {
+        if (!abort.signal.aborted) onError();
+      }
+    );
+    return () => abort.abort();
+  }, [gl, invalidate, maps, onError, onReady]);
 
-  // One map per frame keeps the page responsive while the planets are painted.
-  useFrame(() => {
-    const q = queue.current;
-    if (!q || q.jobs.length === 0) return;
-    q.jobs.shift()?.();
-    if (q.jobs.length === 0) {
-      setPainted(true);
-      onReady();
-    }
-    invalidate();
-  });
+  useEffect(() => {
+    const canvas = gl.domElement;
+    canvas.addEventListener("webglcontextlost", onError);
+    gl.debug.onShaderError = (context, program, _vertex, fragment) => {
+      console.error("Space shader failed", context.getProgramInfoLog(program), context.getShaderInfoLog(fragment));
+      onError();
+    };
+    return () => canvas.removeEventListener("webglcontextlost", onError);
+  }, [gl, onError]);
 
   useEffect(() => {
     const flight = flightRef.current;
@@ -111,22 +115,6 @@ function System({ flightRef, onReady, reducedMotion, compact }: SystemProps) {
   );
 }
 
-class SceneErrorBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  componentDidCatch() {
-    this.props.onError();
-  }
-
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
-
 function useMediaQuery(query: string): boolean {
   const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
@@ -139,7 +127,7 @@ function useMediaQuery(query: string): boolean {
   return matches;
 }
 
-export default function SpaceScene({ flightRef, onReady }: SceneProps) {
+export default function SpaceScene({ flightRef, onReady, onError }: SceneProps) {
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const compact = useMediaQuery("(max-width: 767px), (pointer: coarse)");
   const maxDpr = Math.min(window.devicePixelRatio, compact ? 1.5 : 1.75);
@@ -147,7 +135,6 @@ export default function SpaceScene({ flightRef, onReady }: SceneProps) {
 
   // Browsers already pause the loop in hidden tabs.
   return (
-    <SceneErrorBoundary onError={onReady}>
       <Canvas
         flat
         dpr={dpr}
@@ -162,8 +149,7 @@ export default function SpaceScene({ flightRef, onReady }: SceneProps) {
           onIncline={() => setDpr((d) => Math.min(maxDpr, d + 0.25))}
           onFallback={() => setDpr(1)}
         />
-        <System flightRef={flightRef} onReady={onReady} reducedMotion={reducedMotion} compact={compact} />
+        <System flightRef={flightRef} onReady={onReady} onError={onError} reducedMotion={reducedMotion} compact={compact} />
       </Canvas>
-    </SceneErrorBoundary>
   );
 }

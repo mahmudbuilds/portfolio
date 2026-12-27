@@ -33,7 +33,6 @@ uniform vec3 uAtmosphere;
 uniform float uStrength;
 uniform float uBump;
 uniform float uTime;
-uniform int uSurface;
 uniform vec3 uRingNormal;
 ${NOISE}
 ${DITHER}
@@ -59,7 +58,7 @@ void main(){
     slope+=closeUp*0.42*vec2(n,fbm(p*38.0+31.0,5));
     color*=1.0+0.4*closeUp*n;
   }
-  slope*=1.0-detail.b*0.85*float(uSurface==0);
+  slope*=1.0-detail.b*0.85*float(SURFACE==0);
   vec3 east=normalize(vec3(p.z,0.0,-p.x)+vec3(1e-6,0.0,0.0));
   vec3 north=cross(p,east);
   vec3 N=normalize(uRotation*(p+east*slope.x+north*slope.y));
@@ -68,7 +67,7 @@ void main(){
   float day=smoothstep(-0.16,0.22,facing);
   float light=max(dot(N,L),0.0)*day;
 
-  if(uSurface==0){
+  if(SURFACE==0){
     float drift=uTime*0.0016;
     float cloud=texture2D(uDetail,vUv+vec2(drift,0.0)).a;
     float shade=texture2D(uDetail,vUv+vec2(drift+0.004,0.002)).a;
@@ -80,7 +79,7 @@ void main(){
   }
 
   // Shadow the rings cast on their planet.
-  if(uSurface==2){
+  if(SURFACE==2){
     float d=dot(L,uRingNormal);
     float t=-dot(vWorld-uCenter,uRingNormal)/d;
     if(t>0.0){
@@ -97,10 +96,10 @@ void main(){
   float spec=pow(max(dot(N,H),0.0),70.0)*detail.b*day;
   lit+=spec*vec3(1.0,0.82,0.62)*1.1;
 
-  if(uSurface==0){
+  if(SURFACE==0){
     float night=smoothstep(0.10,-0.14,facing);
     lit+=glow*night*vec3(1.0,0.60,0.26)*1.5;
-  } else if(uSurface==5){
+  } else if(SURFACE==5){
     float pulse=0.82+0.18*sin(uTime*0.6+8.0*snoise(p*1.6));
     lit+=(vec3(1.0,0.20,0.03)*glow*2.4+vec3(1.0,0.72,0.28)*pow(glow,4.0)*2.6)*pulse;
   }
@@ -178,13 +177,13 @@ export function Planet({ index, maps, flightRef, reducedMotion, children }: Plan
       surface: new THREE.ShaderMaterial({
         vertexShader: SURFACE_VERTEX,
         fragmentShader: SURFACE_FRAGMENT,
+        defines: { SURFACE: world.surface },
         uniforms: {
           ...shared,
           uAlbedo: { value: maps.albedo.texture },
           uDetail: { value: maps.detail.texture },
           uRotation: { value: new THREE.Matrix3() },
           uBump: { value: BUMP[world.surface] },
-          uSurface: { value: world.surface },
           uTime: { value: 0 },
           uRingNormal: { value: ringNormal },
         },
