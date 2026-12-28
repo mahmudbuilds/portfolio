@@ -4,8 +4,8 @@
   "description": "Portfolio of Mahmud Tella (@mahmudbuilds), a Full-Stack Software Engineer building resilient web applications, transactional backends, and fast interfaces.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffc21a",
-  "theme_color": "#ffc21a",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/favicon-48x48.png",
