@@ -13,6 +13,10 @@ interface Letter {
   middle: number;
 }
 
+/** Blank space built into each side of a capital, in em. It shows at this size. */
+const bearing = (letter: string, straight: string, round: string) =>
+  straight.includes(letter) ? 0.062 : round.includes(letter) ? 0.034 : 0.008;
+
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 function measure(node: HTMLElement, width: number) {
@@ -54,7 +58,11 @@ export function startStretch(line: HTMLElement) {
   function fit() {
     boxWidth = line.clientWidth;
     const natural = letters.reduce((sum, l) => sum + advance(l, rest), 0);
-    const size = Math.min(boxWidth / natural, window.innerHeight * 0.6);
+    const text = word.textContent!.toUpperCase();
+    const before = bearing(text[0], "BDEFHIKLMNPRU", "CGOQS");
+    const after = bearing(text[text.length - 1], "HIMNU", "BDEGLOQS");
+    const inked = natural - before - after;
+    const size = Math.min(boxWidth / inked, window.innerHeight * 0.6);
     room = natural;
     let x = 0;
     for (const l of letters) {
@@ -63,7 +71,7 @@ export function startStretch(line: HTMLElement) {
       x += w;
     }
     line.style.fontSize = `${size}px`;
-    word.style.transform = `scaleX(${boxWidth / (natural * size)})`;
+    word.style.transform = `scaleX(${boxWidth / (inked * size)}) translateX(${-before}em)`;
     draw();
   }
 
