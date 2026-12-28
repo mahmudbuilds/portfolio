@@ -564,6 +564,7 @@ h2 {
   /* Keeps all four footer links on one row. */
   .contact .links {
     column-gap: clamp(14px, 5.5vw, 28px);
+    font-size: min(1em, 4.6vw);
   }
 
   .notes {
