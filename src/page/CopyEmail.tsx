@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { plainBio } from "../../data/conceptsData";
-import { copyToClipboard } from "../../utils/clipboard";
+import { plainBio } from "../data/conceptsData";
+import { copyToClipboard } from "./clipboard";
 
 interface CopyEmailProps {
   className?: string;

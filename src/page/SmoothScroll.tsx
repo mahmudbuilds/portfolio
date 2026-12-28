@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import Lenis from "lenis";
-import { LenisContext } from "../../hooks/useLenis";
+import { LenisContext } from "./useLenis";
 
 interface SmoothScrollProps {
   children: ReactNode;

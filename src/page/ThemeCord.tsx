@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
-import { useTheme } from "../../hooks/useTheme";
+import { useTheme } from "./useTheme";
 
 /** A light cord hanging from the top of the page. Pulling it changes the theme. */
 export function ThemeCord() {

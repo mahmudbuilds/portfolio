@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { SmoothScroll } from "../../components/shared/SmoothScroll";
-import { CopyEmail } from "../../components/danfo/CopyEmail";
-import { plainBio, plainProjects, plainSkills, plainStory, type PlainProject } from "../../data/conceptsData";
+import { SmoothScroll } from "./SmoothScroll";
+import { CopyEmail } from "./CopyEmail";
+import { plainBio, plainProjects, plainSkills, plainStory, type PlainProject } from "../data/conceptsData";
 import type { FigureName } from "./figures";
 import { NightSky } from "./NightSky";
 import { ThemeCord } from "./ThemeCord";

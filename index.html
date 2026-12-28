@@ -8,9 +8,24 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#ffc21a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Sets the theme before the first paint, so a dark page never flashes white.
+      (() => {
+        let theme;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0c0c0e" : "#ffffff";
+      })();
+    </script>
 
     <title>Mahmud Tella | Full-Stack Software Engineer</title>
     <meta
@@ -233,16 +248,14 @@
       }
     </script>
 
-    <!-- Google Fonts: Danfo (display, after Lagos bus lettering) & Hanken Grotesk (text) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Danfo:ELSH@0..100&family=Hanken+Grotesk:wght@400..800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..700&display=swap"
       rel="stylesheet"
     />
-
   </head>
-  <body class="antialiased">
+  <body>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
