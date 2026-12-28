@@ -42,16 +42,17 @@
 .scene-sky { background: linear-gradient(var(--sky-a), var(--sky-b) 82%); }
 
 .scene-sun {
+  display: none;
   position: absolute;
   right: 4%;
-  top: 36%;
+  top: 13%;
   width: clamp(72px, 11vw, 170px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--sun);
   transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-@media (min-width: 640px) { .scene-sun { top: 13%; } }
+@media (min-width: 640px) { .scene-sun { display: block; } }
 [data-sky="morning"] .scene-sun { transform: translate(-10%, 105%); }
 [data-sky="evening"] .scene-sun { transform: translate(-120%, 150%) scale(1.35); }
 [data-sky="night"] .scene-sun { transform: translate(0, 0) scale(0.7); }
