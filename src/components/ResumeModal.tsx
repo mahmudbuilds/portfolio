@@ -1,12 +1,7 @@
-import { useState, useEffect, useRef } from "react";
-import { X, Printer, Copy, Check, Mail, Download } from "lucide-react";
-import { GithubIcon, TwitterIcon } from "./SocialIcons";
-import {
-  developerBio,
-  projectsData,
-  skillCategoriesData,
-  experienceMilestonesData,
-} from "../data/portfolioData";
+import { Fragment, useState, useEffect, useRef } from "react";
+import { X, Printer, Copy, Check, Download } from "lucide-react";
+import { developerBio } from "../data/portfolioData";
+import { resumeData } from "../data/resumeData";
 import { copyToClipboard } from "../utils/clipboard";
 
 interface ResumeModalProps {
@@ -65,44 +60,53 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   };
 
   const handleCopyMarkdown = async () => {
-    const md = `
-# ${developerBio.name}
-**${developerBio.title}**
-Email: ${developerBio.email} | GitHub: ${developerBio.github} | X: ${developerBio.twitter}
+    const contactLine = [
+      resumeData.location,
+      ...resumeData.contacts.map((c) => `${c.label} (${c.href})`),
+    ].join(" | ");
 
-## Summary
-${developerBio.bio}
+    const educationMd = resumeData.education
+      .map(
+        (ed) =>
+          `### ${ed.institution} — ${ed.location}\n*${ed.degree}* (${ed.dates})`
+      )
+      .join("\n\n");
 
-## Selected Projects
-${projectsData
-  .map(
-    (p) => `
-### ${p.title}
-- **Stack:** ${p.stack.join(", ")}
-- **Summary:** ${p.tagline}
-- **Key Features:**
-${p.features.map((f) => `  * ${f}`).join("\n")}
-- **Links:** GitHub (${p.githubUrl})${p.liveUrl ? ` | Live (${p.liveUrl})` : ""}
-`
-  )
-  .join("\n")}
+    const projectsMd = resumeData.projects
+      .map((p) => {
+        const links = p.links.map((l) => `[${l.label}](${l.href})`).join(" | ");
+        const bullets = p.bullets.map((b) => `- ${b}`).join("\n");
+        return `### ${p.name} | *${p.stack}* (${links})\n${bullets}`;
+      })
+      .join("\n\n");
 
-## Experience
-${experienceMilestonesData
-  .map(
-    (m) => `
-### ${m.role}, ${m.company} (${m.year})
-${m.description}
-${m.highlights.map((h) => `- ${h}`).join("\n")}
-`
-  )
-  .join("\n")}
+    const experienceMd = resumeData.experience
+      .map((exp) => {
+        const bullets = exp.bullets.map((b) => `- ${b}`).join("\n");
+        return `### ${exp.role} (${exp.dates})\n*${exp.organization}* — *${exp.location}*\n${bullets}`;
+      })
+      .join("\n\n");
 
-## Core Stack
-${skillCategoriesData
-  .map((cat) => `**${cat.name}:** ${cat.skills.map((s) => s.name).join(", ")}`)
-  .join("\n")}
-    `.trim();
+    const skillsMd = resumeData.skills
+      .map((s) => `- **${s.category}:** ${s.items.join(", ")}`)
+      .join("\n");
+
+    const md = [
+      `# ${resumeData.name}`,
+      contactLine,
+      "",
+      "## Education",
+      educationMd,
+      "",
+      "## Projects",
+      projectsMd,
+      "",
+      "## Experience",
+      experienceMd,
+      "",
+      "## Technical Skills",
+      skillsMd,
+    ].join("\n");
 
     const ok = await copyToClipboard(md);
     if (ok) {
@@ -116,12 +120,12 @@ ${skillCategoriesData
       role="dialog"
       aria-modal="true"
       aria-labelledby="resume-modal-title"
-      className="modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-6 bg-black/75 backdrop-blur-sm"
+      className="resume-modal-backdrop modal-backdrop fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-6 bg-black/75 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         ref={dialogRef}
-        className="modal-panel relative w-full max-w-3xl max-h-[92vh] sm:max-h-[90vh] flex flex-col rounded-2xl bg-paper border border-line-strong shadow-2xl overflow-hidden"
+        className="resume-modal-panel modal-panel relative w-full max-w-[850px] max-h-[92vh] sm:max-h-[90vh] flex flex-col rounded-2xl bg-paper border border-line-strong shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Theme-aware Modal Toolbar */}
@@ -180,78 +184,97 @@ ${skillCategoriesData
           </div>
         </div>
 
-        {/* Printable Document Sheet (always crisp paper white for print accuracy) */}
-        <div data-lenis-prevent className="overflow-y-auto overscroll-contain bg-white text-[#161614] p-6 sm:p-10 space-y-6 text-sm leading-relaxed">
-          {/* Document Header */}
-          <div className="border-b border-[#e4e1d9] pb-5 space-y-2">
-            <h2 className="font-serif text-3xl tracking-[-0.02em] text-[#161614] font-normal">
-              {developerBio.name}
+        {/* Printable Jake's Resume Document Sheet */}
+        <article
+          data-lenis-prevent
+          className="resume-sheet overflow-y-auto overscroll-contain bg-white text-black px-5 py-6 sm:px-11 sm:py-9 space-y-4 text-[12.5px] sm:text-[13px] leading-[1.35]"
+        >
+          {/* Centered Header */}
+          <header className="text-center space-y-1">
+            <h2 className="resume-small-caps text-[26px] sm:text-[30px] font-bold tracking-[0.02em] leading-tight text-black">
+              {resumeData.name}
             </h2>
-            <p className="text-sm font-medium text-[#43413c]">
-              {developerBio.title} · {developerBio.location}
+            <p className="text-[11.5px] sm:text-[12.5px] text-black flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
+              <span>{resumeData.location}</span>
+              {resumeData.contacts.map((contact) => {
+                const isExternal = contact.href.startsWith("http");
+                return (
+                  <Fragment key={contact.href}>
+                    <span aria-hidden="true">|</span>
+                    <a
+                      href={contact.href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "me noopener noreferrer" : undefined}
+                      className="underline decoration-black/80 underline-offset-2 hover:decoration-black text-black"
+                    >
+                      {contact.label}
+                    </a>
+                  </Fragment>
+                );
+              })}
             </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#4f4c46] pt-1">
-              <a
-                href={`mailto:${developerBio.email}`}
-                className="inline-flex items-center gap-1 hover:text-[#161614]"
-              >
-                <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                {developerBio.email}
-              </a>
-              <a
-                href={developerBio.github}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#161614]"
-              >
-                <GithubIcon className="w-3.5 h-3.5" />
-                github.com/mahmudbuilds
-              </a>
-              <a
-                href={developerBio.twitter}
-                target="_blank"
-                rel="me noopener noreferrer"
-                className="inline-flex items-center gap-1 hover:text-[#161614]"
-              >
-                <TwitterIcon className="w-3.5 h-3.5" />
-                x.com/mahmudbuilds
-              </a>
-            </div>
-          </div>
+          </header>
 
-          {/* Summary */}
+          {/* Education */}
           <section className="space-y-1.5">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
-              Summary
+            <h3 className="resume-small-caps text-[15px] sm:text-[16px] font-normal tracking-[0.02em] text-black border-b border-black pb-0.5">
+              Education
             </h3>
-            <p className="text-xs sm:text-[13px] text-[#2e2d2a] leading-relaxed">
-              {developerBio.bio}
-            </p>
+            <div className="pl-2 sm:pl-3 space-y-2">
+              {resumeData.education.map((edu) => (
+                <div key={edu.institution} className="space-y-0.5">
+                  <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                    <span className="font-bold text-black">{edu.institution}</span>
+                    <span className="text-black">{edu.location}</span>
+                  </div>
+                  <div className="flex items-baseline justify-between gap-2 flex-wrap italic text-[12px] sm:text-[12.5px]">
+                    <span>{edu.degree}</span>
+                    <span>{edu.dates}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
 
-          {/* Selected Projects */}
-          <section className="space-y-4">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
-              Selected Projects
+          {/* Projects */}
+          <section className="space-y-2">
+            <h3 className="resume-small-caps text-[15px] sm:text-[16px] font-normal tracking-[0.02em] text-black border-b border-black pb-0.5">
+              Projects
             </h3>
-            <div className="space-y-4">
-              {projectsData.map((project) => (
-                <div key={project.id} className="space-y-1">
-                  <div className="flex items-baseline justify-between flex-wrap gap-1">
-                    <span className="font-semibold text-[#161614]">
-                      {project.title}
-                    </span>
-                    <span className="text-[11px] font-mono text-[#4f4c46]">
-                      {project.stack.join(" · ")}
-                    </span>
+            <div className="pl-2 sm:pl-3 space-y-2.5">
+              {resumeData.projects.map((project) => (
+                <div key={project.name} className="space-y-0.5">
+                  <div className="flex items-baseline justify-between gap-x-3 gap-y-0.5 flex-wrap sm:flex-nowrap">
+                    <div className="min-w-0">
+                      <span className="font-bold text-black">{project.name}</span>
+                      <span className="mx-1.5" aria-hidden="true">
+                        |
+                      </span>
+                      <em className="italic text-black">{project.stack}</em>
+                    </div>
+                    <div className="shrink-0 text-[12px] sm:text-[12.5px] whitespace-nowrap">
+                      {project.links.map((link, idx) => (
+                        <Fragment key={link.href}>
+                          {idx > 0 && (
+                            <span className="mx-1.5" aria-hidden="true">
+                              |
+                            </span>
+                          )}
+                          <a
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-black/80 underline-offset-2 hover:decoration-black text-black"
+                          >
+                            {link.label}
+                          </a>
+                        </Fragment>
+                      ))}
+                    </div>
                   </div>
-                  <p className="text-xs text-[#383631]">{project.tagline}</p>
-                  <ul className="space-y-0.5 text-xs text-[#2e2d2a] pt-0.5">
-                    {project.features.slice(0, 2).map((feat) => (
-                      <li key={feat} className="flex items-start gap-2">
-                        <span className="text-[#4f4c46] select-none">•</span>
-                        <span>{feat}</span>
-                      </li>
+                  <ul className="list-disc pl-5 space-y-0.5 text-[12px] sm:text-[12.5px] leading-[1.35] text-black marker:text-black">
+                    {project.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
                     ))}
                   </ul>
                 </div>
@@ -260,34 +283,24 @@ ${skillCategoriesData
           </section>
 
           {/* Experience */}
-          <section className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
+          <section className="space-y-2">
+            <h3 className="resume-small-caps text-[15px] sm:text-[16px] font-normal tracking-[0.02em] text-black border-b border-black pb-0.5">
               Experience
             </h3>
-            <div className="space-y-4">
-              {experienceMilestonesData.map((milestone) => (
-                <div key={milestone.year} className="space-y-1.5">
-                  <div className="flex items-baseline justify-between flex-wrap gap-1">
-                    <div>
-                      <span className="font-semibold text-[#161614]">
-                        {milestone.role}
-                      </span>
-                      <span className="text-xs text-[#4f4c46]">
-                        {" "}
-                        · {milestone.company}
-                      </span>
-                    </div>
-                    <span className="text-xs font-mono tabular-nums text-[#4f4c46]">
-                      {milestone.year}
-                    </span>
+            <div className="pl-2 sm:pl-3 space-y-2.5">
+              {resumeData.experience.map((exp) => (
+                <div key={`${exp.role}-${exp.dates}`} className="space-y-0.5">
+                  <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                    <span className="font-bold text-black">{exp.role}</span>
+                    <span className="text-black">{exp.dates}</span>
                   </div>
-                  <p className="text-xs text-[#383631]">{milestone.description}</p>
-                  <ul className="space-y-1 text-xs text-[#2e2d2a]">
-                    {milestone.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2">
-                        <span className="text-[#4f4c46] select-none">•</span>
-                        <span>{h}</span>
-                      </li>
+                  <div className="flex items-baseline justify-between gap-2 flex-wrap italic text-[12px] sm:text-[12.5px]">
+                    <span>{exp.organization}</span>
+                    <span>{exp.location}</span>
+                  </div>
+                  <ul className="list-disc pl-5 pt-0.5 space-y-0.5 text-[12px] sm:text-[12.5px] leading-[1.35] text-black marker:text-black">
+                    {exp.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
                     ))}
                   </ul>
                 </div>
@@ -295,25 +308,21 @@ ${skillCategoriesData
             </div>
           </section>
 
-          {/* Core Stack */}
-          <section className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#4f4c46] font-medium border-b border-[#e4e1d9] pb-1">
-              Core Stack
+          {/* Technical Skills */}
+          <section className="space-y-1.5">
+            <h3 className="resume-small-caps text-[15px] sm:text-[16px] font-normal tracking-[0.02em] text-black border-b border-black pb-0.5">
+              Technical Skills
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              {skillCategoriesData.map((category) => (
-                <div key={category.name} className="space-y-0.5">
-                  <span className="font-medium text-[#161614] block">
-                    {category.name}
-                  </span>
-                  <p className="text-[#383631]">
-                    {category.skills.map((s) => s.name).join(", ")}
-                  </p>
-                </div>
+            <div className="pl-2 sm:pl-3 space-y-0.5 text-[12px] sm:text-[12.5px] leading-[1.35] text-black">
+              {resumeData.skills.map((group) => (
+                <p key={group.category}>
+                  <strong className="font-bold">{group.category}:</strong>{" "}
+                  {group.items.join(", ")}
+                </p>
               ))}
             </div>
           </section>
-        </div>
+        </article>
       </div>
     </div>
   );
