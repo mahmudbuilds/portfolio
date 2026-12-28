@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { startStretch } from "./stretch";
 
 /** Words set as wide as the page, one per line. Screen readers get plain text. */
-export function Elastic({ lines }: { lines: string[] }) {
+export function Elastic({ lines, label = lines.join(" ") }: { lines: string[]; label?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export function Elastic({ lines }: { lines: string[] }) {
 
   return (
     <>
-      <span className="sr">{lines.join(" ")}</span>
+      <span className="sr">{label}</span>
       <span className="elastic" ref={ref} aria-hidden="true">
         {lines.map((line) => (
           <span className="line" key={line}>

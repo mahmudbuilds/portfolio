@@ -3,6 +3,7 @@ import { SmoothScroll } from "../../components/shared/SmoothScroll";
 import { plainBio, plainProjects, plainSkills, plainStory, type PlainProject } from "../../data/conceptsData";
 import { Elastic } from "./Elastic";
 import { Print } from "./Print";
+import { useTallScreen } from "./useTallScreen";
 
 /** Projects in page order, with each name broken into lines. */
 const WORK: { id: PlainProject["id"]; lines: string[] }[] = [
@@ -55,6 +56,8 @@ function Project({ id, lines }: (typeof WORK)[number]) {
 }
 
 export function ElasticPage() {
+  const tall = useTallScreen();
+
   return (
     <SmoothScroll anchorOffset={0}>
       <a className="skip" href="#rumi">
@@ -70,7 +73,11 @@ export function ElasticPage() {
           </a>
         </nav>
         <h1>
-          <Elastic lines={["Mahmud", "Tella"]} />
+          <Elastic
+            key={String(tall)}
+            label={plainBio.name}
+            lines={tall ? ["Mah", "mud", "Tel", "la"] : ["Mahmud", "Tella"]}
+          />
         </h1>
         <div className="intro">
           <p className="headline">{plainBio.headline}</p>
