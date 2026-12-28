@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { CopyEmail } from "../../components/danfo/CopyEmail";
 import { SmoothScroll } from "../../components/shared/SmoothScroll";
 import { plainBio, plainSkills, plainStory } from "../../data/conceptsData";
@@ -6,6 +6,14 @@ import { FLOORS, type Floor } from "./floors";
 import { Lift } from "./Lift";
 import { Rooftop } from "./Rooftop";
 import { Lobby } from "./rooms/Lobby";
+
+function Cloud({ style }: { style: CSSProperties }) {
+  return (
+    <svg className="cloud" viewBox="0 0 270 100" style={style} aria-hidden="true">
+      <path d="M36 100a34 34 0 0 1-4-67A50 50 0 0 1 122 22a42 42 0 0 1 72 18 31 31 0 0 1 40 60Z" />
+    </svg>
+  );
+}
 
 function ProjectFloor({ id, level, project, Room }: Floor) {
   return (
@@ -69,7 +77,10 @@ export function TowerPage() {
           <p className="lead">{plainBio.intro}</p>
         </div>
         <i className="sun" aria-hidden="true" />
+        <Cloud style={{ right: "26%", top: "12%" }} />
+        <Cloud style={{ right: "3%", top: "33%", animationDelay: "-14s" }} />
         <Rooftop />
+        <i className="winding" aria-hidden="true" />
       </header>
       <main className="tower">
         <Lift level={level} onLevel={setLevel} />

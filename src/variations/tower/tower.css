@@ -99,8 +99,8 @@ a {
 }
 
 h1 {
-  max-width: 13ch;
-  font-size: clamp(44px, min(7.6vw, 13.5vh), 124px);
+  max-width: 15ch;
+  font-size: clamp(42px, min(7.4vw, 14vh), 124px);
   line-height: 0.94;
   letter-spacing: -0.035em;
   font-weight: 800;
@@ -133,8 +133,57 @@ h1 {
   position: relative;
   display: block;
   width: 100%;
-  height: clamp(210px, 40vh, 420px);
+  height: clamp(230px, 46vh, 520px);
   margin-top: auto;
+}
+
+@media (min-width: 961px) {
+  /* The roof rises into the space beside the intro. */
+  .rooftop {
+    margin-top: min(-13vh, -90px);
+  }
+}
+
+/* Winding house for the lift, straight above its shaft */
+.winding {
+  position: absolute;
+  bottom: 48px;
+  left: calc((100% - var(--shaft)) * 1.25 / 2.25 - 14px);
+  width: calc(var(--shaft) + 28px);
+  height: calc(var(--shaft) * 0.92);
+  border-top: 14px solid var(--night);
+  background: linear-gradient(90deg, var(--brick) 72%, #c43e22 72%);
+}
+
+.winding::before {
+  content: "";
+  position: absolute;
+  inset: 16% 34% auto 18%;
+  aspect-ratio: 1;
+  border: calc(var(--shaft) * 0.07) solid var(--night);
+  border-radius: 50%;
+  background: conic-gradient(#ffc531 0 25%, #fff 0 50%, #ffc531 0 75%, #fff 0);
+  animation: wind 9s linear infinite;
+}
+
+@keyframes wind {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.cloud {
+  position: absolute;
+  width: clamp(110px, 17vw, 270px);
+  aspect-ratio: 27 / 10;
+  fill: #fff;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  to {
+    translate: -60px 0;
+  }
 }
 
 /* Floors */
@@ -594,6 +643,7 @@ dt {
   padding: clamp(70px, 14vh, 150px) var(--gap) clamp(40px, 8vh, 90px);
   background:
     linear-gradient(#b9b4c9 0 22px, #8a849f 22px 34px, transparent 34px),
+    repeating-linear-gradient(90deg, #ffc531 0 90px, transparent 90px 150px) 0 calc(100% - 22px) / 100% 8px no-repeat,
     var(--wall);
 }
 
@@ -636,8 +686,20 @@ dt {
     padding: 36px var(--gap) 56px;
   }
 
-  .shaft {
+  .shaft,
+  .winding {
     left: 0;
+  }
+
+  .winding {
+    width: calc(var(--shaft) + 14px);
+    height: calc(var(--shaft) * 1.2);
+  }
+
+  .sun {
+    top: auto;
+    bottom: 34%;
+    right: 12%;
   }
 
   .scene::before {
@@ -653,6 +715,12 @@ dt {
 
   .room {
     gap: 30px;
+  }
+}
+
+@media (max-width: 720px) {
+  .cloud {
+    display: none;
   }
 }
 
