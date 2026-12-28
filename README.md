@@ -20,6 +20,16 @@ Personal engineering portfolio for **Mahmud Tella** ([@mahmudbuilds](https://git
 - Static PDF resume download (`public/Mahmud-Tella-Resume.pdf`) and an in-browser resume modal with Markdown copy and print formatting.
 - Sticky navigation with active-section tracking, skip link, semantic landmarks, focus-trapped modal, and reduced-motion support.
 
+### Redesign variations
+
+Three alternative designs live next to the main page. Each has its own HTML entry, styles and script, and is hidden from search engines.
+
+| Route | Design | Code |
+| --- | --- | --- |
+| `/1` | White. One black line runs through the whole page and draws a working diagram for each project. | `src/variations/line` |
+| `/2` | Graphite. A 3D macropad with a key per project. Press the keys on screen, or 1 to 8 on a keyboard. | `src/variations/pad` |
+| `/3` | Stone. The site is one paragraph, and tapping a phrase unfolds the detail inside it. | `src/variations/fold` |
+
 ---
 
 ## Featured Projects
