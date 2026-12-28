@@ -303,6 +303,42 @@ h2 {
     opacity 150ms 600ms;
 }
 
+/* Vesper */
+#vesper {
+  --wall: #2f3196;
+  --ink: #fff;
+}
+
+.typed {
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  fill: #2f3196;
+  white-space: pre;
+}
+
+.caret {
+  fill: #ff5a36;
+  animation: blink 1.1s steps(2, jump-none) infinite;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0;
+  }
+}
+
+.key {
+  cursor: pointer;
+}
+
+.cap {
+  transition: translate 90ms;
+}
+
+.key[data-down] .cap {
+  translate: 0 5px;
+}
+
 /* Lift */
 .shaft {
   position: absolute;
