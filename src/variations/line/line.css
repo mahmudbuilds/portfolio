@@ -235,6 +235,7 @@ ul {
 }
 
 .hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-height: calc(100svh - 80px);
@@ -279,6 +280,40 @@ h1 {
   margin-top: 24px;
   max-width: 25em;
   color: var(--soft);
+}
+
+.night {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+:root.dark .night {
+  display: block;
+}
+
+.night i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.night svg {
+  position: absolute;
+  right: 11%;
+  top: 9%;
+  width: clamp(72px, 10vw, 150px);
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 860px) {
+  .night svg {
+    display: none;
+  }
 }
 
 /* Projects */
@@ -442,6 +477,10 @@ h2 {
     animation-delay: 90ms;
   }
 
+  .night i {
+    animation: twinkle 6s ease-in-out infinite;
+  }
+
   @supports (animation-timeline: view()) {
     .shot {
       animation: open linear both;
@@ -455,6 +494,12 @@ h2 {
   from {
     opacity: 0;
     transform: translateY(0.35em);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
   }
 }
 

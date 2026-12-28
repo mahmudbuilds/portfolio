@@ -3,6 +3,7 @@ import { SmoothScroll } from "../../components/shared/SmoothScroll";
 import { CopyEmail } from "../../components/danfo/CopyEmail";
 import { plainBio, plainProjects, plainSkills, plainStory, type PlainProject } from "../../data/conceptsData";
 import type { FigureName } from "./figures";
+import { NightSky } from "./NightSky";
 import { ThemeCord } from "./ThemeCord";
 import { startThread } from "./thread";
 
@@ -121,6 +122,7 @@ export function LinePage() {
         </header>
         <main id="top">
           <section className="hero">
+            <NightSky />
             <div className="wrap">
               <h1>{plainBio.headline}</h1>
               <p className="lead">{plainBio.intro}</p>
