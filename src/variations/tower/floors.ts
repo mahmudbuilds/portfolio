@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { plainProjects, type PlainProject } from "../../data/conceptsData";
+import { BillRoom } from "./rooms/BillRoom";
 
 export interface Floor {
   id: PlainProject["id"];
@@ -13,8 +14,13 @@ const ORDER: PlainProject["id"][] = [
   "rumi", "vesper", "resonance", "inventry", "flow-batch-automator", "resumind",
 ];
 
+const ROOMS: Partial<Record<PlainProject["id"], ComponentType>> = {
+  rumi: BillRoom,
+};
+
 export const FLOORS: Floor[] = ORDER.map((id, i) => ({
   id,
   level: String(ORDER.length - i),
   project: plainProjects.find((p) => p.id === id)!,
+  Room: ROOMS[id],
 }));
