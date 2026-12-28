@@ -180,7 +180,7 @@ export function LinePage() {
           </div>
           <FigureBand name="end" />
           <p className="wrap links">
-            <CopyEmail className="plain">{(copied) => (copied ? "Copied" : "Copy the address")}</CopyEmail>
+            <CopyEmail className="plain">{(copied) => (copied ? "Copied" : "Copy email")}</CopyEmail>
             <a {...openResume}>Resume</a>
             <a href={plainBio.github} target="_blank" rel="noreferrer">
               GitHub

@@ -561,6 +561,11 @@ h2 {
     margin-left: -8px;
   }
 
+  /* Keeps all four footer links on one row. */
+  .contact .links {
+    column-gap: clamp(14px, 5.5vw, 28px);
+  }
+
   .notes {
     grid-template-columns: minmax(0, 1fr);
     gap: 2px;
