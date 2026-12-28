@@ -77,11 +77,13 @@ header {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 18px var(--edge);
-  mix-blend-mode: difference;
+  padding: 18px var(--edge) 34px;
+  background: linear-gradient(#000 62%, transparent);
+  pointer-events: none;
 }
 
 header a {
+  pointer-events: auto;
   padding-block: 8px;
 }
 

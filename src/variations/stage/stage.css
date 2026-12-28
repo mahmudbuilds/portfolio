@@ -71,7 +71,6 @@ dd {
   top: 12px;
 }
 
-/* White text in difference mode reads black on the page and inverts over pictures. */
 header {
   position: fixed;
   inset: 0 0 auto;
@@ -80,8 +79,7 @@ header {
   justify-content: space-between;
   gap: 16px;
   padding: 14px var(--edge);
-  color: #fff;
-  mix-blend-mode: difference;
+  background: #fff;
 }
 
 header a {
