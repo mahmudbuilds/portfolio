@@ -177,6 +177,48 @@ ul {
 
 .name {
   font-weight: 600;
+  margin-right: auto;
+}
+
+/* The light cord. It hangs from the top edge, so it ignores the header padding. */
+.cord {
+  align-self: flex-start;
+  flex: none;
+  width: 44px;
+  height: 72px;
+  margin: -18px -14px -18px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cord svg {
+  display: block;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+.cord circle {
+  transition: fill 300ms;
+}
+
+.cord:hover circle,
+:root.dark .cord circle {
+  fill: currentColor;
+}
+
+:root.dark .cord:hover circle {
+  fill: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 .top nav a,
@@ -422,6 +464,22 @@ h2 {
   }
   to {
     clip-path: inset(0 round 10px);
+  }
+}
+
+@media (max-width: 520px) {
+  .top {
+    gap: 12px;
+    padding-inline: 22px;
+    font-size: 15px;
+  }
+
+  .top nav {
+    gap: 13px;
+  }
+
+  .cord {
+    margin-left: -8px;
   }
 }
 

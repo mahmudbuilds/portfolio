@@ -3,6 +3,7 @@ import { SmoothScroll } from "../../components/shared/SmoothScroll";
 import { CopyEmail } from "../../components/danfo/CopyEmail";
 import { plainBio, plainProjects, plainSkills, plainStory, type PlainProject } from "../../data/conceptsData";
 import type { FigureName } from "./figures";
+import { ThemeCord } from "./ThemeCord";
 import { startThread } from "./thread";
 
 /** What each drawing shows, in the order the line reaches them. */
@@ -116,6 +117,7 @@ export function LinePage() {
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </nav>
+          <ThemeCord />
         </header>
         <main id="top">
           <section className="hero">
