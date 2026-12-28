@@ -371,8 +371,9 @@ function inventry(s: Stage): Figure {
       const arrive = smooth((c - 0.5) / 1.7);
       const through = smooth((c - 2.7) / 1.3);
       const sold = c > 2.7 && c < 7;
-      put(a, at(0.02) + (gate - at(0.02)) * arrive + (at(0.88) - gate) * through, mid);
-      show(a, c > 2.15 && c < 2.7 ? 0 : on * Math.min(1, (7 - c) * 3));
+      const ax = at(0.02) + (gate - at(0.02)) * arrive + (at(0.88) - gate) * through;
+      put(a, ax, mid);
+      show(a, Math.abs(ax - gate) < R ? 0 : on * Math.min(1, (7 - c) * 3));
       const back = c > 3.1 && !still ? Math.sin((c - 3.1) * 15) * Math.exp(-(c - 3.1) * 3.4) * 34 : 0;
       const [bx, by] = second(at(0.04) + (stop - R * 0.28 - at(0.04)) * arrive - Math.abs(back));
       put(b, bx, by);
