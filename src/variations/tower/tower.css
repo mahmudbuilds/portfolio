@@ -439,6 +439,11 @@ h2 {
   transition: opacity 120ms;
 }
 
+/* Ground floor */
+#about {
+  --wall: #cdbdff;
+}
+
 /* Lift */
 .shaft {
   position: absolute;

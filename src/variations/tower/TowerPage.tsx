@@ -5,6 +5,7 @@ import { plainBio, plainSkills, plainStory } from "../../data/conceptsData";
 import { FLOORS, type Floor } from "./floors";
 import { Lift } from "./Lift";
 import { Rooftop } from "./Rooftop";
+import { Lobby } from "./rooms/Lobby";
 
 function ProjectFloor({ id, level, project, Room }: Floor) {
   return (
@@ -76,7 +77,9 @@ export function TowerPage() {
           <ProjectFloor key={floor.id} {...floor} />
         ))}
         <section className="floor" id="about" data-level="G" aria-labelledby="about-title">
-          <div className="scene" />
+          <div className="scene">
+            <Lobby />
+          </div>
           <div className="wall">
             <p className="floor-name">Ground floor</p>
             <h2 id="about-title">{plainStory.heading}</h2>
