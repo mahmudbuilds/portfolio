@@ -429,6 +429,16 @@ h2 {
   }
 }
 
+/* ResuMind */
+#resumind {
+  --wall: #1b6b4b;
+  --ink: #fff;
+}
+
+.read {
+  transition: opacity 120ms;
+}
+
 /* Lift */
 .shaft {
   position: absolute;
