@@ -194,9 +194,47 @@ nav a:hover {
 }
 
 .print {
+  position: relative;
+  align-self: start;
+  overflow: clip;
+}
+
+.print img {
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Greys become pink where they are light and wine where they are dark. */
+.inks {
+  position: relative;
+  isolation: isolate;
+  background: var(--pink);
+}
+
+.inks img {
+  filter: grayscale(1) contrast(1.35) brightness(1.1);
+  mix-blend-mode: multiply;
+}
+
+.inks::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--wine);
+  mix-blend-mode: lighten;
+}
+
+.colour {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 800ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+.print:hover .colour,
+.print[data-colour] .colour {
+  clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
 }
 
 .claims {

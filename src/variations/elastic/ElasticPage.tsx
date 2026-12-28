@@ -2,6 +2,7 @@ import { CopyEmail } from "../../components/danfo/CopyEmail";
 import { SmoothScroll } from "../../components/shared/SmoothScroll";
 import { plainBio, plainProjects, plainSkills, plainStory, type PlainProject } from "../../data/conceptsData";
 import { Elastic } from "./Elastic";
+import { Print } from "./Print";
 
 /** Projects in page order, with each name broken into lines. */
 const WORK: { id: PlainProject["id"]; lines: string[] }[] = [
@@ -22,14 +23,7 @@ function Project({ id, lines }: (typeof WORK)[number]) {
       </h2>
       <div className="columns">
         {project.screenshot ? (
-          <img
-            className="print"
-            src={`/projects/${id}.webp`}
-            alt={project.screenshotAlt}
-            width={1280}
-            height={800}
-            loading="lazy"
-          />
+          <Print src={`/projects/${id}.webp`} alt={project.screenshotAlt} />
         ) : (
           <ul className="claims">
             {project.outcomes.map((line) => (
