@@ -139,6 +139,10 @@ h1 {
 
 @media (min-width: 961px) {
   /* The roof rises into the space beside the intro. */
+  .pitch {
+    flex: 1 0 auto;
+  }
+
   .rooftop {
     margin-top: min(-13vh, -90px);
   }
