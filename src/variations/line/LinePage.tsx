@@ -6,6 +6,7 @@ import type { FigureName } from "./figures";
 import { NightSky } from "./NightSky";
 import { ThemeCord } from "./ThemeCord";
 import { startThread } from "./thread";
+import { useHeaderHide } from "./useHeaderHide";
 
 /** What each drawing shows, in the order the line reaches them. */
 const STOPS: { id: PlainProject["id"]; caption: string; touch?: string }[] = [
@@ -84,6 +85,7 @@ function Project({ id, caption, touch }: (typeof STOPS)[number]) {
 export function LinePage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const headerHidden = useHeaderHide();
 
   useEffect(() => {
     let stop: (() => void) | undefined;
@@ -109,16 +111,18 @@ export function LinePage() {
       </a>
       <div className="page" ref={pageRef}>
         <svg ref={svgRef} className="thread" aria-hidden="true" />
-        <header className="wrap top">
-          <a href="#top" className="name">
-            Mahmud Tella
-          </a>
-          <nav aria-label="Main">
-            <a href="#rumi">Work</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <ThemeCord />
+        <header className="top" data-hidden={headerHidden || undefined}>
+          <div className="wrap top-row">
+            <a href="#top" className="name">
+              Mahmud Tella
+            </a>
+            <nav aria-label="Main">
+              <a href="#rumi">Work</a>
+              <a href="#about">About</a>
+              <a href="#contact">Contact</a>
+            </nav>
+            <ThemeCord />
+          </div>
         </header>
         <main id="top">
           <section className="hero">

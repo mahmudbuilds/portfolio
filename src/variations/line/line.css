@@ -158,6 +158,19 @@ ul {
 
 /* Opening */
 .top {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--paper);
+  transition: translate 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Moves far enough to take the cord with it. */
+.top[data-hidden]:not(:focus-within) {
+  translate: 0 -120%;
+}
+
+.top-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -513,7 +526,7 @@ h2 {
 }
 
 @media (max-width: 520px) {
-  .top {
+  .top-row {
     gap: 12px;
     padding-inline: 22px;
     font-size: 15px;
