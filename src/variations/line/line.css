@@ -61,6 +61,7 @@ ul {
 
 .page {
   position: relative;
+  isolation: isolate;
 }
 
 .wrap {
@@ -296,9 +297,11 @@ h1 {
   color: var(--soft);
 }
 
+/* Sits under the line and the astronaut, which cover the stars behind them. */
 .night {
   position: absolute;
   inset: 0;
+  z-index: -1;
   display: none;
   pointer-events: none;
 }
@@ -318,7 +321,7 @@ h1 {
   right: 11%;
   top: 9%;
   width: clamp(72px, 10vw, 150px);
-  fill: none;
+  fill: var(--paper);
   stroke: var(--ink);
   stroke-width: 4;
   stroke-linejoin: round;
