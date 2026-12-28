@@ -6,21 +6,26 @@ import tailwindcss from '@tailwindcss/vite'
 
 const rootDir = dirname(fileURLToPath(import.meta.url))
 
-function spaceRoutePlugin(): Plugin {
-  const rewriteSpace = (req: { url?: string }, _res: unknown, next: () => void) => {
-    if (req.url === '/space' || req.url?.startsWith('/space?')) {
-      req.url = req.url.replace('/space', '/space/index.html')
+/** Pages served from their own HTML entry, next to the main one. */
+const PAGES = ['space', '1', '2', '3']
+
+function pageRoutesPlugin(): Plugin {
+  const rewritePage = (req: { url?: string }, _res: unknown, next: () => void) => {
+    const [path, query] = (req.url ?? '').split('?')
+    const page = path.replace(/^\/|\/$/g, '')
+    if (PAGES.includes(page)) {
+      req.url = `/${page}/index.html${query ? `?${query}` : ''}`
     }
     next()
   }
 
   return {
-    name: 'space-route-rewrite',
+    name: 'page-route-rewrite',
     configureServer(server) {
-      server.middlewares.use(rewriteSpace)
+      server.middlewares.use(rewritePage)
     },
     configurePreviewServer(server) {
-      server.middlewares.use(rewriteSpace)
+      server.middlewares.use(rewritePage)
     },
   }
 }
@@ -28,7 +33,7 @@ function spaceRoutePlugin(): Plugin {
 // https://vite.dev/config/
 export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
-    spaceRoutePlugin(),
+    pageRoutesPlugin(),
     react(),
     tailwindcss(),
   ],
@@ -38,7 +43,9 @@ export default defineConfig(({ isSsrBuild }) => ({
         rollupOptions: {
           input: {
             main: resolve(rootDir, 'index.html'),
-            space: resolve(rootDir, 'space/index.html'),
+            ...Object.fromEntries(
+              PAGES.map((page) => [`page-${page}`, resolve(rootDir, page, 'index.html')])
+            ),
           },
         },
       },
