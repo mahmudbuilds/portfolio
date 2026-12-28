@@ -1,13 +1,16 @@
 /** Limits of Archivo's width axis, in percent. */
 const NARROW = 62;
+/** The axis runs straight between these three points and bends at this one. */
+const NORMAL = 100;
 const WIDE = 125;
 /** How far the letter under the pointer can grow past its resting width. */
 const PULL = 62;
 
 interface Letter {
   node: HTMLElement;
-  /** Advance at each end of the axis, for a font size of 1px. */
+  /** Advance at each point of the axis, for a font size of 1px. */
   narrow: number;
+  normal: number;
   wide: number;
   /** Middle of the letter at rest, 0 to 1 along the line. */
   middle: number;
@@ -43,14 +46,22 @@ export function startStretch(line: HTMLElement) {
   let pull = 0;
 
   const advance = (l: Letter, width: number) =>
-    l.narrow + ((l.wide - l.narrow) * (width - NARROW)) / (WIDE - NARROW);
+    width < NORMAL
+      ? l.narrow + ((l.normal - l.narrow) * (width - NARROW)) / (NORMAL - NARROW)
+      : l.normal + ((l.wide - l.normal) * (width - NORMAL)) / (WIDE - NORMAL);
 
   function setup() {
     word.style.transform = "none";
     line.style.fontSize = "100px";
     letters.length = 0;
     for (const node of word.children as HTMLCollectionOf<HTMLElement>) {
-      letters.push({ node, narrow: measure(node, NARROW), wide: measure(node, WIDE), middle: 0 });
+      letters.push({
+        node,
+        narrow: measure(node, NARROW),
+        normal: measure(node, NORMAL),
+        wide: measure(node, WIDE),
+        middle: 0,
+      });
     }
     fit();
   }
