@@ -1,10 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./fold.css";
-import { FoldPage } from "./FoldPage";
+import "./elastic.css";
+import { ElasticPage } from "./ElasticPage";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <FoldPage />
+    <ElasticPage />
   </StrictMode>
 );
