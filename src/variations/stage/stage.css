@@ -179,7 +179,9 @@ h1 {
   max-width: 24em;
 }
 
+/* Isolated, so the pictures stack among themselves and stay behind the words. */
 .trail {
+  isolation: isolate;
   position: absolute;
   inset: 0;
 }
