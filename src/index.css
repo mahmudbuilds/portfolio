@@ -255,16 +255,60 @@ html {
   }
 }
 
+/* Jake's Resume sheet typography */
+.resume-sheet {
+  font-family: "CMU Serif", "Latin Modern Roman", "Times New Roman", Times, Georgia, serif;
+}
+
+.resume-small-caps {
+  font-variant-caps: small-caps;
+}
+
 /* Print styles for resume */
 @media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
   body {
     background: #ffffff !important;
-    color: #121211 !important;
+    color: #000000 !important;
   }
+
   .no-print {
     display: none !important;
   }
+
   .print-only {
     display: block !important;
   }
+
+  .resume-modal-backdrop {
+    position: static !important;
+    inset: auto !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    display: block !important;
+  }
+
+  .resume-modal-panel {
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .resume-sheet {
+    overflow: visible !important;
+    padding: 0 !important;
+    font-size: 10pt !important;
+    line-height: 1.3 !important;
+  }
 }
+
