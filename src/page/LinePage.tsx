@@ -5,7 +5,8 @@ import { plainBio, plainProjects, plainSkills, plainStory, type PlainProject } f
 import type { FigureName } from "./figures";
 import { NightSky } from "./NightSky";
 import { ThemeCord } from "./ThemeCord";
-import { Resume, resumeLink } from "./Resume";
+import { Resume } from "./Resume";
+import { resumeLink } from "./resumeLink";
 import { startThread } from "./thread";
 import { useHeaderHide } from "./useHeaderHide";
 

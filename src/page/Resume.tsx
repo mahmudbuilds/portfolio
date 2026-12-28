@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef } from "react";
 import { plainBio } from "../data/conceptsData";
 import { resumeData } from "../data/resumeData";
 import type { ResumeLink as Link } from "../types";
@@ -121,13 +121,3 @@ export function Resume({ open, onClose }: { open: boolean; onClose: () => void }
     </dialog>
   );
 }
-
-/** Link props that open the viewer, while new-tab clicks still get the PDF. */
-export const resumeLink = (open: () => void) => ({
-  href: plainBio.resumePdfUrl,
-  onClick: (e: MouseEvent) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    open();
-  },
-});
