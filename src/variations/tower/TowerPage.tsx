@@ -10,7 +10,7 @@ import { Lobby } from "./rooms/Lobby";
 function ProjectFloor({ id, level, project, Room }: Floor) {
   return (
     <section className="floor" id={id} data-level={level} aria-labelledby={`${id}-title`}>
-      <div className="scene">{Room && <Room />}</div>
+      <div className="scene" data-number={level}>{Room && <Room />}</div>
       <div className="wall">
         <p className="floor-name">
           Floor {level}. {project.category}, {project.dateLabel}
@@ -77,7 +77,7 @@ export function TowerPage() {
           <ProjectFloor key={floor.id} {...floor} />
         ))}
         <section className="floor" id="about" data-level="G" aria-labelledby="about-title">
-          <div className="scene">
+          <div className="scene" data-number="G">
             <Lobby />
           </div>
           <div className="wall">

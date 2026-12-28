@@ -156,7 +156,21 @@ h1 {
 }
 
 .scene {
+  position: relative;
   display: grid;
+}
+
+/* The floor number, painted on the back wall */
+.scene::before {
+  content: attr(data-number);
+  position: absolute;
+  right: 5%;
+  top: 70px;
+  color: color-mix(in srgb, var(--wall), var(--night) 13%);
+  font-size: clamp(120px, 27vw, 460px);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-weight: 900;
 }
 
 .wall {
@@ -174,7 +188,7 @@ h1 {
 
 h2 {
   margin-bottom: 4px;
-  font-size: clamp(50px, 6.6vw, 112px);
+  font-size: clamp(50px, 6.2vw, 112px);
   line-height: 0.9;
   letter-spacing: -0.035em;
   font-weight: 800;
@@ -242,6 +256,9 @@ h2 {
 }
 
 .room svg {
+  /* On floors taller than the screen, the drawing stays in view until the floor ends. */
+  position: sticky;
+  bottom: 0;
   display: block;
   width: 100%;
   height: auto;
@@ -623,8 +640,19 @@ dt {
     left: 0;
   }
 
+  .scene::before {
+    display: none;
+  }
+
+  /* Covers cords and pipes that hang from the ceiling. */
   .control {
-    padding-top: 28px;
+    padding-block: 28px 12px;
+    background: var(--wall);
+    transition: background-color 600ms;
+  }
+
+  .room {
+    gap: 30px;
   }
 }
 

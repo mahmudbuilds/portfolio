@@ -2,9 +2,9 @@ import { useState } from "react";
 import { Room } from "../Room";
 
 const FLATMATES = [
-  { name: "Tobi", x: 190, skin: "#6f3d25", top: "#ff5a36", legs: "#2f4fc4" },
-  { name: "Amina", x: 370, skin: "#8a4f30", top: "#fff", legs: "#1d1a33" },
-  { name: "Dayo", x: 550, skin: "#5b301d", top: "#ffc531", legs: "#7a3a26" },
+  { name: "Tobi", x: 150, skin: "#6f3d25", top: "#ff5a36", legs: "#2f4fc4" },
+  { name: "Amina", x: 320, skin: "#8a4f30", top: "#fff", legs: "#1d1a33" },
+  { name: "Dayo", x: 490, skin: "#5b301d", top: "#ffc531", legs: "#7a3a26" },
 ];
 
 function Hair({ name }: { name: string }) {
@@ -33,10 +33,10 @@ export function BillRoom() {
       hint={lit ? "The pot is full, so the meter topped itself up." : "The power is off until all three shares are in."}
       on={lit}
     >
-      <circle className="glow" cx="280" cy="80" r="330" fill="#fff" opacity={lit ? 0.35 : 0} />
-      <path stroke="#1d1a33" strokeWidth="5" d="M280-900V40" />
-      <path fill="#1d1a33" d="M262 36h36v26h-36z" />
-      <circle className="glow" cx="280" cy="88" r="34" fill={lit ? "#ffe04d" : "#8b86ad"} />
+      <circle className="glow" cx="118" cy="80" r="330" fill="#fff" opacity={lit ? 0.35 : 0} />
+      <path stroke="#1d1a33" strokeWidth="5" d="M118-900V40" />
+      <path fill="#1d1a33" d="M100 36h36v26h-36z" />
+      <circle className="glow" cx="118" cy="88" r="34" fill={lit ? "#ffe04d" : "#8b86ad"} />
 
       {/* The prepaid meter */}
       <path fill="#1d1a33" opacity=".2" d="M578 42h160v170H578z" />

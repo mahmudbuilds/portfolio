@@ -31,7 +31,7 @@ export function ReadingRoom() {
       hint={
         columns
           ? "ResuMind finishes the left column before it starts the right one."
-          : "Most PDF readers do this, and the two columns get mixed up."
+          : "Plain PDF text extraction does this, and the two columns get mixed up."
       }
     >
       {/* Shelves */}
