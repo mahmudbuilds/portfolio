@@ -4,6 +4,7 @@ import { BillRoom } from "./rooms/BillRoom";
 import { KeyRoom } from "./rooms/KeyRoom";
 import { StudioRoom } from "./rooms/StudioRoom";
 import { StockRoom } from "./rooms/StockRoom";
+import { BeltRoom } from "./rooms/BeltRoom";
 
 export interface Floor {
   id: PlainProject["id"];
@@ -22,6 +23,7 @@ const ROOMS: Partial<Record<PlainProject["id"], ComponentType>> = {
   vesper: KeyRoom,
   resonance: StudioRoom,
   inventry: StockRoom,
+  "flow-batch-automator": BeltRoom,
 };
 
 export const FLOORS: Floor[] = ORDER.map((id, i) => ({
