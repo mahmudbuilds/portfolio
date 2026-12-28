@@ -1,0 +1,180 @@
+%-------------------------
+% Resume in LaTeX (Jake's Resume Format)
+% Based on: https://github.com/jakegut/resume (MIT License)
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks,
+  pdftitle={Mahmud Tella - Resume},
+  pdfauthor={Mahmud Tella},
+  pdfsubject={Full-Stack Software Engineer Resume},
+  pdfkeywords={Mahmud Tella, Full-Stack Software Engineer, TypeScript, React, Next.js, Python, Django REST, PostgreSQL, Convex}
+]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins (~0.5in)
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.55in}
+\addtolength{\textheight}{1.1in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting (small caps + full-width black rule)
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure generated PDF is machine readable / ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands (Jake's Resume macros)
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small#2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Mahmud Tella} \\ \vspace{2pt}
+    \small Lagos, Nigeria (Remote) $|$
+    \href{mailto:mahxgithub@gmail.com}{\underline{mahxgithub@gmail.com}} $|$
+    \href{https://mahmudtella.vercel.app}{\underline{mahmudtella.vercel.app}} $|$
+    \href{https://github.com/mahmudbuilds}{\underline{github.com/mahmudbuilds}}
+\end{center}
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Obafemi Awolowo University}{Ile-Ife, Nigeria}
+      {Bachelor of Science in Computer Science with Mathematics}{2025 -- 2030 (Expected)}
+  \resumeSubHeadingListEnd
+
+
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Rumi} $|$ \emph{Next.js 16, React 19, TypeScript, Convex, Clerk, Novac API}}
+      {\href{https://rumi-umber.vercel.app}{\underline{Live Demo}} $|$ \href{https://github.com/mahmudbuilds/rumi}{\underline{GitHub}}}
+      \resumeItemListStart
+        \resumeItem{Engineered a real-time shared bill-splitting platform across 3 settlement modes (prepaid electricity tokens, shared router data, and rent/vendor NUBAN payouts) with automatic fulfillment triggered at 100\% pot funding.}
+        \resumeItem{Designed a 7-table reactive Convex ledger with dedicated virtual accounts, live payment status propagation, household invite codes, cooldown-limited reminders, QR share links, and canvas-exported PNG receipts.}
+        \resumeItem{Hardened payment integrity with HMAC-signed server/viewer tokens, sliding-window rate limiting, webhook IP allowlisting, and server-side Novac API transaction re-verification to block spoofed or duplicate credits.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Inventry} $|$ \emph{Next.js 16, TypeScript, Python, Django REST Framework, PostgreSQL}}
+      {\href{https://inventry-roan.vercel.app}{\underline{Live Demo}} $|$ \href{https://github.com/mahmudbuilds/inventry}{\underline{GitHub}}}
+      \resumeItemListStart
+        \resumeItem{Architected a multi-warehouse inventory platform eliminating race-condition overselling by serializing concurrent stock-decrement writes inside atomic PostgreSQL transactions with row-level locking (SELECT FOR UPDATE).}
+        \resumeItem{Built a decoupled Python/Django REST Framework API enforcing stateless JWT authentication, 3-tier role-based access control (Admins, Managers, Staff), serializer validation, low-stock alerts, and relational audit trails.}
+        \resumeItem{Developed a responsive Next.js 16 operations dashboard with role-scoped navigation and optimistic UI updates across desktop, tablet, and warehouse floor devices.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Resonance} $|$ \emph{Next.js 16, TypeScript, Convex, Clerk, Inworld TTS, Wavesurfer.js}}
+      {\href{https://tryresonance.vercel.app}{\underline{Live Demo}} $|$ \href{https://github.com/mahmudbuilds/resonance}{\underline{GitHub}}}
+      \resumeItemListStart
+        \resumeItem{Built a real-time AI speech synthesis and voice-cloning studio spanning 9+ languages with live microphone capture, uploaded audio cloning, and interactive Wavesurfer.js waveform playback and scrubbing.}
+        \resumeItem{Engineered an automated multi-key API failover layer in Convex serverless actions that detects upstream quota errors, rotates to a healthy provider key, and re-clones custom voices from cached audio buffers.}
+        \resumeItem{Implemented atomic, server-enforced character-level credit metering via Convex mutations paired with Clerk middleware route guards to prevent client-side quota bypass.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{ResuMind} $|$ \emph{React Router 7, TypeScript, Vite, Tailwind CSS, Client-Side PDF Parsing}}
+      {\href{https://resumind-khaki.vercel.app}{\underline{Live Demo}} $|$ \href{https://github.com/mahmudbuilds/ResuMind}{\underline{GitHub}}}
+      \resumeItemListStart
+        \resumeItem{Created a 100\% client-side ATS resume analyzer that eliminates backend PII storage (0 bytes uploaded) by running PDF extraction, tokenization, and job-description keyword gap scoring entirely in browser memory.}
+        \resumeItem{Implemented coordinate-aware PDF text reconstruction clustering bounding boxes by column geometry to preserve sequential reading order across multi-column resume layouts.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Flow Batch Automator} $|$ \emph{JavaScript, Chrome Manifest V3, Shadow DOM, File System Access API, IndexedDB}}
+      {\href{https://github.com/mahmudbuilds/flow-batch-automator}{\underline{GitHub}}}
+      \resumeItemListStart
+        \resumeItem{Developed a Chrome Manifest V3 extension bridging a MAIN-world binary buffer interceptor with the extension context to stream uncompressed 2K/4K media directly to authorized folders with filename conflict resolution.}
+        \resumeItem{Encapsulated the injected side panel inside a closed Shadow Root driven by a MutationObserver state machine and IndexedDB-persisted directory handles, isolating UI controls from host page DOM changes.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Independent Full-Stack Software Engineer}{2023 -- Present}
+      {Self-Directed Product Engineering}{Lagos, Nigeria (Remote)}
+      \resumeItemListStart
+        \resumeItem{Architected, shipped, and maintained end-to-end web products and browser tools across 30+ public GitHub repositories, owning relational schema design, API contracts, security boundaries, and production deployments.}
+        \resumeItem{Engineered fault-tolerant backend systems combining PostgreSQL transactional row locking, HMAC-verified payment webhooks, stateless JWT/RBAC permissions, and automated multi-key serverless failover.}
+        \resumeItem{Built responsive React and TypeScript interfaces, including a keyboard-first 60 FPS GPU-composited workspace (Vesper) and local-first privacy tools, shipped via Vercel and automated CI/CD workflows.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      \textbf{Languages}{: TypeScript, JavaScript (ES6+), Python, SQL (PostgreSQL), HTML/CSS, Rust} \\
+      \textbf{Frameworks \& Libraries}{: React 19, Next.js 16, React Router 7, Django REST, Node.js, Tailwind CSS, Vite, Motion, Wavesurfer.js} \\
+      \textbf{Databases \& Backend}{: PostgreSQL, Convex, Prisma, SQLite, Supabase, REST APIs, Clerk, JWT Authentication, RBAC, Webhooks} \\
+      \textbf{Developer Tools \& Testing}{: Git, GitHub Actions, Playwright, Vitest, Jest, Vercel, Chrome Manifest V3, IndexedDB}
+    }}
+  \end{itemize}
+
+\end{document}
