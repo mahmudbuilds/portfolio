@@ -64,16 +64,15 @@ const voice: Shape = (put, count) => {
     const k = (b / (bars - 1)) * 2 - 1;
     const tall = (0.14 + 0.8 * Math.abs(Math.sin(b * 1.9) * Math.cos(b * 0.7))) * (1 - k * k * 0.75);
     const a = Math.random() * TAU;
-    put(i, k * 1.12 + Math.cos(a) * 0.022, rand(-tall, tall), Math.sin(a) * 0.022);
+    put(i, k * 0.98 + Math.cos(a) * 0.022, rand(-tall, tall), Math.sin(a) * 0.022);
   }
 };
 
 /** Inventry: shelves of boxes with one gone. */
 const boxes: Shape = (put, count) => {
   const cells: [number, number, number][] = [];
-  for (let x = -1; x <= 1; x++)
-    for (let y = -1; y <= 1; y++)
-      for (let z = -1; z <= 1; z++) if (!(x === 1 && y === 1 && z === 1)) cells.push([x, y, z]);
+  for (const x of [-1, 1])
+    for (const y of [-1, 1]) for (const z of [-1, 1]) if (!(x === 1 && y === 1 && z === 1)) cells.push([x, y, z]);
   const ry = 0.7;
   const rx = 0.5;
   for (let i = 0; i < count; i++) {
@@ -81,8 +80,8 @@ const boxes: Shape = (put, count) => {
     const p = [rand(-1, 1), rand(-1, 1), rand(-1, 1)];
     const flat = Math.floor(rand(0, 3));
     p[flat] = Math.sign(p[flat]);
-    if (Math.random() < 0.75) p[(flat + 1) % 3] = Math.sign(p[(flat + 1) % 3]);
-    const [x, y, z] = p.map((v, k) => c[k] * 0.46 + v * 0.18);
+    if (Math.random() < 0.8) p[(flat + 1) % 3] = Math.sign(p[(flat + 1) % 3]);
+    const [x, y, z] = p.map((v, k) => c[k] * 0.36 + v * 0.27);
     const x1 = x * Math.cos(ry) + z * Math.sin(ry);
     const z1 = z * Math.cos(ry) - x * Math.sin(ry);
     put(i, x1, y * Math.cos(rx) - z1 * Math.sin(rx), y * Math.sin(rx) + z1 * Math.cos(rx));
