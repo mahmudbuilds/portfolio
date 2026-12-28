@@ -168,7 +168,7 @@ ul {
 }
 
 /* Moves far enough to take the cord with it. */
-.top[data-hidden]:not(:focus-within) {
+.top[data-hidden]:not(:has(:focus-visible)) {
   translate: 0 -120%;
 }
 
