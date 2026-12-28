@@ -19,11 +19,6 @@ Personal engineering portfolio for **Mahmud Tella** ([@mahmudbuilds](https://git
 - Skip link, semantic landmarks, keyboard-friendly dialog, and a finished still version for visitors who prefer reduced motion.
 - The page is prerendered at build time (`scripts/prerender.mjs`). Its code lives in `src/page` and its text in `src/data`.
 
---- | --- | --- |
-| `/1` | Black and white. One line runs through the whole page and draws a working diagram for each project. Pull the light cord to switch between the light and dark themes. | `src/variations/line` |
-| `/2` | Pure black. One cloud of white particles takes a new shape for each project and parts around the pointer. | `src/variations/particles` |
-| `/3` | Pure white. Screenshots follow the pointer in the opening, then a pinned stage rolls names and wipes screenshots as you scroll. | `src/variations/stage` |
-
 ---
 
 ## Featured Projects
