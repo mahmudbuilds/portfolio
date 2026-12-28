@@ -71,6 +71,7 @@ export function Stage() {
           return (
             <article
               key={id}
+              id={id}
               data-state={i < active ? "before" : i > active ? "after" : "now"}
               onFocus={() => reveal(i)}
               style={{ zIndex: i }}
