@@ -4,6 +4,14 @@
   --ink: #0b0b0c;
   --soft: #5d5f64;
   --paper: #ffffff;
+  color-scheme: light;
+}
+
+:root.dark {
+  --ink: #f3f3f0;
+  --soft: #a3a5ac;
+  --paper: #0c0c0e;
+  color-scheme: dark;
 }
 
 * {
@@ -312,6 +320,14 @@ h2 {
   width: 100%;
   height: auto;
   transition: scale 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root.dark .shot img {
+  filter: brightness(0.86);
+}
+
+:root.dark .shot:hover img {
+  filter: none;
 }
 
 .shot:hover img {
