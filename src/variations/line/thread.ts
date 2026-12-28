@@ -137,11 +137,11 @@ export function startThread(page: HTMLElement, svg: SVGSVGElement) {
         piece.drawn = drawn;
       }
       const visible = piece.bottom > viewTop - 80 && piece.top < viewBottom + 80;
-      if (visible && (changed || !still)) {
+      if (still ? changed : visible) {
         piece.figure?.frame?.({ t: (now - born) / 1000, dt, drawn, still });
       }
     }
-    // With motion off nothing changes after the first pass, so check in slowly.
+    // With motion off, one pass draws every figure in its finished state.
     if (still) return;
     frameId = requestAnimationFrame(tick);
   }
