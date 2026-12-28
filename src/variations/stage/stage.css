@@ -193,6 +193,8 @@ h1 {
   width: clamp(170px, 21vw, 380px);
   height: auto;
   clip-path: inset(50%);
+  /* Grey pictures keep the inverted headline free of colour. */
+  filter: grayscale(1) contrast(1.15);
 }
 
 /* Work, listed */
