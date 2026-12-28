@@ -7,8 +7,6 @@ import { ASTRONAUT } from "../line/astronaut";
  */
 export function Lift({ level, onLevel }: { level: string; onLevel: (level: string) => void }) {
   const carRef = useRef<HTMLDivElement>(null);
-  const report = useRef(onLevel);
-  report.current = onLevel;
 
   useEffect(() => {
     const car = carRef.current!;
@@ -26,7 +24,7 @@ export function Lift({ level, onLevel }: { level: string; onLevel: (level: strin
       const rect = here.getBoundingClientRect();
       const edge = Math.min(middle - rect.top, rect.bottom - middle);
       car.toggleAttribute("data-open", edge > Math.min(rect.height * 0.22, box.height));
-      report.current(here.dataset.level!);
+      onLevel(here.dataset.level!);
     };
     const onScroll = () => {
       frame ||= requestAnimationFrame(measure);
@@ -39,7 +37,7 @@ export function Lift({ level, onLevel }: { level: string; onLevel: (level: strin
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [onLevel]);
 
   return (
     <div className="shaft" aria-hidden="true">
