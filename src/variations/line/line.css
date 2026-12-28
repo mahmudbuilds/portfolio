@@ -50,6 +50,7 @@ a {
 
 h1,
 h2,
+h3,
 p,
 dl,
 dd,
@@ -369,6 +370,18 @@ h2 {
   max-width: 36em;
 }
 
+.notes {
+  display: grid;
+  grid-template-columns: 8em minmax(0, 1fr);
+  gap: 16px 20px;
+  padding-block: 8px;
+}
+
+.notes h3 {
+  font-size: inherit;
+  font-weight: 600;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -538,6 +551,15 @@ h2 {
 
   .cord {
     margin-left: -8px;
+  }
+
+  .notes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .notes p + h3 {
+    margin-top: 14px;
   }
 }
 

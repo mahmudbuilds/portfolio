@@ -45,8 +45,12 @@ function Project({ id, caption, touch }: (typeof STOPS)[number]) {
         </div>
         <div className="project-text">
           <p className="lead">{project.summary}</p>
-          <p>{project.whatIBuilt}</p>
-          <p>{project.tradeoff}</p>
+          <div className="notes">
+            <h3>What I built</h3>
+            <p>{project.whatIBuilt}</p>
+            <h3>The trade-off</h3>
+            <p>{project.tradeoff}</p>
+          </div>
           <p className="meta">{project.tools.join(", ")}</p>
           <p className="links">
             {project.liveUrl && (
