@@ -15,12 +15,12 @@
    - **Vite 8**
    - **React 19**
    - **TypeScript**
-   - **Tailwind CSS v4**
-   - **Lucide React** for iconography
+   - Plain CSS in `src/page`
 
 3. **Git Workflow**
    - Make atomic, descriptive git commits for each milestone or component update.
-   - Push commits to the remote GitHub repository (`mahmudbuilds/portfolio`).
+   - Commit on `main` and push straight to `main` on GitHub (`mahmudbuilds/portfolio`). Do not create feature branches or pull requests unless asked.
+   - Run `bun run build` before pushing, because `main` deploys to production.
 
 4. **Writing Style: Humanizer**
    - Follow the `humanizer` skill (`.agents/skills/humanizer/SKILL.md`) for all prose, UI copy, documentation, and replies.
