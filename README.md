@@ -27,8 +27,8 @@ Three alternative designs live next to the main page. Each has its own HTML entr
 | Route | Design | Code |
 | --- | --- | --- |
 | `/1` | Black and white. One line runs through the whole page and draws a working diagram for each project. Pull the light cord to switch between the light and dark themes. | `src/variations/line` |
-| `/2` | Flat colour. The site is a building with one project per floor, a lift that follows you down, and something to try in every room. | `src/variations/tower` |
-| `/3` | Pink and wine. Project names fill the page width and stretch under the pointer. Screenshots are printed in the same two inks until you point at them. | `src/variations/elastic` |
+| `/2` | Pure black. One cloud of white particles takes a new shape for each project and parts around the pointer. | `src/variations/particles` |
+| `/3` | Pure white. Screenshots follow the pointer in the opening, then a pinned stage rolls names and wipes screenshots as you scroll. | `src/variations/stage` |
 
 ---
 
