@@ -3,7 +3,10 @@ import { SmoothScroll } from "../../components/shared/SmoothScroll";
 import { CopyEmail } from "../../components/danfo/CopyEmail";
 import { plainBio, plainProjects, plainSkills, plainStory, type PlainProject } from "../../data/conceptsData";
 import type { FigureName } from "./figures";
+import { NightSky } from "./NightSky";
+import { ThemeCord } from "./ThemeCord";
 import { startThread } from "./thread";
+import { useHeaderHide } from "./useHeaderHide";
 
 /** What each drawing shows, in the order the line reaches them. */
 const STOPS: { id: PlainProject["id"]; caption: string; touch?: string }[] = [
@@ -42,8 +45,12 @@ function Project({ id, caption, touch }: (typeof STOPS)[number]) {
         </div>
         <div className="project-text">
           <p className="lead">{project.summary}</p>
-          <p>{project.whatIBuilt}</p>
-          <p>{project.tradeoff}</p>
+          <div className="notes">
+            <h3>What I built</h3>
+            <p>{project.whatIBuilt}</p>
+            <h3>The trade-off</h3>
+            <p>{project.tradeoff}</p>
+          </div>
           <p className="meta">{project.tools.join(", ")}</p>
           <p className="links">
             {project.liveUrl && (
@@ -82,6 +89,7 @@ function Project({ id, caption, touch }: (typeof STOPS)[number]) {
 export function LinePage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
+  const headerHidden = useHeaderHide();
 
   useEffect(() => {
     let stop: (() => void) | undefined;
@@ -107,18 +115,22 @@ export function LinePage() {
       </a>
       <div className="page" ref={pageRef}>
         <svg ref={svgRef} className="thread" aria-hidden="true" />
-        <header className="wrap top">
-          <a href="#top" className="name">
-            Mahmud Tella
-          </a>
-          <nav aria-label="Main">
-            <a href="#rumi">Work</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-          </nav>
+        <header className="top" data-hidden={headerHidden || undefined}>
+          <div className="wrap top-row">
+            <a href="#top" className="name">
+              Mahmud Tella
+            </a>
+            <nav aria-label="Main">
+              <a href="#rumi">Work</a>
+              <a href="#about">About</a>
+              <a href="#contact">Contact</a>
+            </nav>
+            <ThemeCord />
+          </div>
         </header>
         <main id="top">
           <section className="hero">
+            <NightSky />
             <div className="wrap">
               <h1>{plainBio.headline}</h1>
               <p className="lead">{plainBio.intro}</p>

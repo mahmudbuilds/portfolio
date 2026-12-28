@@ -26,9 +26,9 @@ Three alternative designs live next to the main page. Each has its own HTML entr
 
 | Route | Design | Code |
 | --- | --- | --- |
-| `/1` | White. One black line runs through the whole page and draws a working diagram for each project. | `src/variations/line` |
-| `/2` | Graphite. A 3D macropad with a key per project. Press the keys on screen, or 1 to 8 on a keyboard. | `src/variations/pad` |
-| `/3` | Stone. The site is one paragraph, and tapping a phrase unfolds the detail inside it. | `src/variations/fold` |
+| `/1` | Black and white. One line runs through the whole page and draws a working diagram for each project. Pull the light cord to switch between the light and dark themes. | `src/variations/line` |
+| `/2` | Pure black. One cloud of white particles takes a new shape for each project and parts around the pointer. | `src/variations/particles` |
+| `/3` | Pure white. Screenshots follow the pointer in the opening, then a pinned stage rolls names and wipes screenshots as you scroll. | `src/variations/stage` |
 
 ---
 
