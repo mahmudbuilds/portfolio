@@ -3,7 +3,6 @@
 [![Live on Vercel](https://img.shields.io/badge/Live_Deployment-mahmudtella.vercel.app-000?style=for-the-badge&logo=vercel)](https://mahmudtella.vercel.app)
 [![React 19](https://img.shields.io/badge/React-19.3-61dafb?style=for-the-badge&logo=react)](https://react.dev/)
 [![Vite 8](https://img.shields.io/badge/Bundler-Vite_8-646cff?style=for-the-badge&logo=vite)](https://vite.dev/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind%20CSS-v4-38bdf8?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 
 Personal engineering portfolio for **Mahmud Tella** ([@mahmudbuilds](https://github.com/mahmudbuilds)), Full-Stack Software Engineer.
 
@@ -13,19 +12,14 @@ Personal engineering portfolio for **Mahmud Tella** ([@mahmudbuilds](https://git
 
 ## Architecture & Features
 
-- Designed around the Lagos danfo: bus yellow, black livery stripes, and the [Danfo](https://fonts.google.com/specimen/Danfo) typeface, with Hanken Grotesk for text.
-- Illustrated hero whose sky follows the current time in Lagos. Visitors can change the time of day, stop the bus, or honk the horn.
-- Each project gets a full-width band in its own colour, with a drawer covering the problem, the build, and the trade-off.
-- Three small simulations show the engineering rules at work: a race for the last item in stock, a backup API key, and a file that never leaves the browser.
-- Static PDF resume download (`public/Mahmud-Tella-Resume.pdf`) and an in-browser resume modal with Markdown copy and print formatting.
-- Sticky navigation with active-section tracking, skip link, semantic landmarks, focus-trapped modal, and reduced-motion support.
+- Black and white, with one line that runs through the whole page and draws a working diagram for each project. Set in [Rethink Sans](https://fonts.google.com/specimen/Rethink+Sans).
+- An astronaut sits on the line in the opening. Move the pointer across the line to pluck it, or press a key at the Vesper drawing.
+- Light and dark themes, switched by pulling the cord in the header and remembered between visits.
+- Resume viewer in the page (`src/page/Resume.tsx`) with print styles, plus the PDF at `public/Mahmud-Tella-Resume.pdf`.
+- Skip link, semantic landmarks, keyboard-friendly dialog, and a finished still version for visitors who prefer reduced motion.
+- The page is prerendered at build time (`scripts/prerender.mjs`). Its code lives in `src/page` and its text in `src/data`.
 
-### Redesign variations
-
-Three alternative designs live next to the main page. Each has its own HTML entry, styles and script, and is hidden from search engines.
-
-| Route | Design | Code |
-| --- | --- | --- |
+--- | --- | --- |
 | `/1` | Black and white. One line runs through the whole page and draws a working diagram for each project. Pull the light cord to switch between the light and dark themes. | `src/variations/line` |
 | `/2` | Pure black. One cloud of white particles takes a new shape for each project and parts around the pointer. | `src/variations/particles` |
 | `/3` | Pure white. Screenshots follow the pointer in the opening, then a pinned stage rolls names and wipes screenshots as you scroll. | `src/variations/stage` |
