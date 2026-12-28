@@ -26,9 +26,9 @@ Three alternative designs live next to the main page. Each has its own HTML entr
 
 | Route | Design | Code |
 | --- | --- | --- |
-| `/1` | White. One black line runs through the whole page and draws a working diagram for each project. | `src/variations/line` |
-| `/2` | Graphite. A 3D macropad with a key per project. Press the keys on screen, or 1 to 8 on a keyboard. | `src/variations/pad` |
-| `/3` | Stone. The site is one paragraph, and tapping a phrase unfolds the detail inside it. | `src/variations/fold` |
+| `/1` | Black and white. One line runs through the whole page and draws a working diagram for each project. Pull the light cord to switch between the light and dark themes. | `src/variations/line` |
+| `/2` | Flat colour. The site is a building with one project per floor, a lift that follows you down, and something to try in every room. | `src/variations/tower` |
+| `/3` | Pink and wine. Project names fill the page width and stretch under the pointer. Screenshots are printed in the same two inks until you point at them. | `src/variations/elastic` |
 
 ---
 
