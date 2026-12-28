@@ -552,6 +552,11 @@ h2 {
     gap: 13px;
   }
 
+  /* Four links do not fit beside the name here. */
+  .nav-about {
+    display: none;
+  }
+
   .cord {
     margin-left: -8px;
   }

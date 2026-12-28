@@ -1,10 +1,11 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SmoothScroll } from "./SmoothScroll";
 import { CopyEmail } from "./CopyEmail";
 import { plainBio, plainProjects, plainSkills, plainStory, type PlainProject } from "../data/conceptsData";
 import type { FigureName } from "./figures";
 import { NightSky } from "./NightSky";
 import { ThemeCord } from "./ThemeCord";
+import { Resume, resumeLink } from "./Resume";
 import { startThread } from "./thread";
 import { useHeaderHide } from "./useHeaderHide";
 
@@ -90,6 +91,8 @@ export function LinePage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const headerHidden = useHeaderHide();
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const openResume = resumeLink(() => setResumeOpen(true));
 
   useEffect(() => {
     let stop: (() => void) | undefined;
@@ -109,7 +112,7 @@ export function LinePage() {
   }, []);
 
   return (
-    <SmoothScroll>
+    <SmoothScroll paused={resumeOpen}>
       <a className="skip" href="#rumi">
         Skip to the work
       </a>
@@ -122,8 +125,11 @@ export function LinePage() {
             </a>
             <nav aria-label="Main">
               <a href="#rumi">Work</a>
-              <a href="#about">About</a>
+              <a href="#about" className="nav-about">
+                About
+              </a>
               <a href="#contact">Contact</a>
+              <a {...openResume}>Resume</a>
             </nav>
             <ThemeCord />
           </div>
@@ -176,9 +182,7 @@ export function LinePage() {
           <FigureBand name="end" />
           <p className="wrap links">
             <CopyEmail className="plain">{(copied) => (copied ? "Copied" : "Copy the address")}</CopyEmail>
-            <a href={plainBio.resumePdfUrl} target="_blank" rel="noreferrer">
-              Resume (PDF)
-            </a>
+            <a {...openResume}>Resume</a>
             <a href={plainBio.github} target="_blank" rel="noreferrer">
               GitHub
             </a>
@@ -188,6 +192,7 @@ export function LinePage() {
           </p>
         </footer>
       </div>
+      <Resume open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </SmoothScroll>
   );
 }
