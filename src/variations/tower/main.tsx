@@ -1,10 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./pad.css";
-import { PadPage } from "./PadPage";
+import "./tower.css";
+import { TowerPage } from "./TowerPage";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <PadPage />
+    <TowerPage />
   </StrictMode>
 );

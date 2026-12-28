@@ -1,0 +1,470 @@
+@import "lenis/dist/lenis.css";
+
+:root {
+  --night: #1d1a33;
+  --brick: #ff5a36;
+  --shaft: clamp(56px, 12vw, 184px);
+  --gap: clamp(20px, 4.5vw, 76px);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #2c2a3d;
+  color: var(--night);
+  font: 400 17px/1.55 "Gabarito", "Avenir Next Rounded", "Nunito", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+.skip {
+  position: absolute;
+  left: 20px;
+  top: -80px;
+  z-index: 9;
+  padding: 12px 18px;
+  background: var(--night);
+  color: #fff;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+/* Sky and roof */
+.sky {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: clip;
+  background: linear-gradient(#4aa8f0, #bfe3fb 78%);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px var(--gap);
+  font-weight: 600;
+}
+
+.top a {
+  padding-block: 10px;
+  text-decoration: none;
+}
+
+.top nav {
+  display: flex;
+  gap: clamp(14px, 3vw, 34px);
+}
+
+.top a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.pitch {
+  position: relative;
+  z-index: 1;
+  padding: clamp(16px, 4vh, 52px) var(--gap) 36px;
+}
+
+h1 {
+  max-width: 13ch;
+  font-size: clamp(44px, min(7.6vw, 13.5vh), 124px);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: clamp(20px, 1.7vw, 26px);
+  line-height: 1.32;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.pitch .lead {
+  margin-top: 22px;
+  max-width: 25em;
+}
+
+.sun {
+  position: absolute;
+  right: 9%;
+  top: 15%;
+  width: clamp(90px, 15vw, 230px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd84a;
+}
+
+.rooftop {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(210px, 40vh, 420px);
+  margin-top: auto;
+}
+
+/* Floors */
+.tower {
+  position: relative;
+}
+
+.floor {
+  --wall: #ddd;
+  --ink: var(--night);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) var(--shaft) minmax(0, 1fr);
+  min-height: 100svh;
+  background: var(--wall);
+  color: var(--ink);
+  border-bottom: 26px solid var(--night);
+  transition: background-color 600ms, color 600ms;
+}
+
+.scene {
+  display: grid;
+}
+
+.wall {
+  grid-column: 3;
+  align-self: center;
+  display: grid;
+  gap: 16px;
+  padding: clamp(48px, 8vh, 96px) calc(var(--gap) + 34px) clamp(48px, 8vh, 96px) var(--gap);
+}
+
+.floor-name,
+.tools {
+  font-weight: 500;
+}
+
+h2 {
+  margin-bottom: 4px;
+  font-size: clamp(50px, 6.6vw, 112px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+.links a,
+.links button,
+.control button {
+  padding: 12px 20px;
+  border: 2px solid currentColor;
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: translate 200ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.links a:first-child,
+.links button:first-child {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--wall);
+}
+
+.links a:hover,
+.links button:hover,
+.control button:hover {
+  translate: 0 -3px;
+}
+
+.links a:active,
+.links button:active,
+.control button:active {
+  translate: 0 2px;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 14px;
+  border: 10px solid #fff;
+  border-radius: 4px;
+  box-shadow: 10px 12px 0 rgb(29 26 51 / 0.22);
+}
+
+.room {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: clip;
+}
+
+.room svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.room svg text {
+  font-weight: 700;
+}
+
+.control {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 32px var(--gap) 0;
+}
+
+.control button {
+  border-color: var(--night);
+  background: #fff;
+  color: var(--night);
+  touch-action: manipulation;
+}
+
+.control p {
+  flex: 1 1 12em;
+  max-width: 24em;
+  line-height: 1.35;
+}
+
+/* Lift */
+.shaft {
+  position: absolute;
+  z-index: 2;
+  inset: 0 auto 26px calc((100% - var(--shaft)) * 1.25 / 2.25);
+  width: var(--shaft);
+  overflow: clip;
+  background:
+    linear-gradient(90deg, #0f0d1f 6px, transparent 6px calc(100% - 6px), #0f0d1f calc(100% - 6px)),
+    linear-gradient(90deg, transparent 14%, #3a3560 14% 17%, transparent 17% 83%, #3a3560 83% 86%, transparent 86%),
+    #262244;
+}
+
+.car {
+  position: sticky;
+  top: calc(50vh - var(--shaft) * 0.72);
+  width: calc(var(--shaft) - 12px);
+  margin-inline: auto;
+}
+
+/* The cable */
+.car::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 2px);
+  bottom: 100%;
+  width: 4px;
+  height: 120vh;
+  background: #8d86b8;
+}
+
+.car-level {
+  display: grid;
+  place-items: center;
+  height: calc(var(--shaft) * 0.24);
+  border-radius: 10px 10px 0 0;
+  background: var(--brick);
+  color: var(--night);
+  font-size: calc(var(--shaft) * 0.17);
+  font-weight: 800;
+}
+
+.cabin {
+  position: relative;
+  display: grid;
+  align-items: end;
+  height: calc(var(--shaft) * 1.2);
+  overflow: clip;
+  border: solid var(--brick);
+  border-width: 0 calc(var(--shaft) * 0.045) calc(var(--shaft) * 0.06);
+  background: linear-gradient(#ffe9a8, #ffc531);
+}
+
+.cabin svg {
+  display: block;
+  width: 100%;
+  padding: 0 4%;
+}
+
+.door {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 50%;
+  background: linear-gradient(90deg, #aeb6cf, #d6dbea);
+  border-right: 2px solid #747c9a;
+  transition: translate 520ms cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.door + .door {
+  left: 50%;
+  border-right: 0;
+}
+
+[data-open] .door {
+  translate: -92% 0;
+}
+
+[data-open] .door + .door {
+  translate: 92% 0;
+}
+
+/* Buttons for every floor, on the right */
+.panel {
+  position: fixed;
+  z-index: 3;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 30px;
+  background: var(--night);
+}
+
+.panel a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.panel a:hover {
+  background: #453f72;
+}
+
+.panel a[aria-current] {
+  background: #ffc531;
+  color: var(--night);
+}
+
+/* About and contact */
+dl {
+  display: grid;
+  gap: 14px;
+}
+
+dt {
+  font-weight: 700;
+}
+
+.street {
+  --wall: #2c2a3d;
+  --ink: #fff;
+  color: var(--ink);
+  padding: clamp(70px, 14vh, 150px) var(--gap) clamp(40px, 8vh, 90px);
+  background:
+    linear-gradient(#b9b4c9 0 22px, #8a849f 22px 34px, transparent 34px),
+    var(--wall);
+}
+
+.street .lead {
+  max-width: 24em;
+}
+
+.email {
+  display: block;
+  width: fit-content;
+  margin-block: 18px 26px;
+  font-size: clamp(28px, 7.4vw, 136px);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.email:hover {
+  color: #ffc531;
+}
+
+@media (max-width: 960px) {
+  .panel {
+    display: none;
+  }
+
+  .floor {
+    grid-template-columns: var(--shaft) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    min-height: 0;
+  }
+
+  .scene,
+  .wall {
+    grid-column: 2;
+  }
+
+  .wall {
+    padding: 36px var(--gap) 56px;
+  }
+
+  .shaft {
+    left: 0;
+  }
+
+  .control {
+    padding-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
