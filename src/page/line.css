@@ -452,17 +452,17 @@ h2 {
   line-height: 1.4;
 }
 
-.years {
+.chapters {
   display: grid;
   gap: 24px;
   align-content: start;
 }
 
-.years dt {
+.chapters dt {
   font-weight: 600;
 }
 
-.years dd {
+.chapters dd {
   color: var(--soft);
 }
 

@@ -17,7 +17,6 @@ export interface PlainDataField {
 export interface PlainProject {
   id: "rumi" | "vesper" | "resonance" | "inventry" | "resumind" | "flow-batch-automator";
   title: string;
-  dateLabel: string;
   releaseTag: string;
   status: string;
   category: "Interface" | "Voice & AI" | "Full-Stack" | "Privacy & Tools" | "Browser Tool";
@@ -75,7 +74,6 @@ export const plainProjects: PlainProject[] = [
   {
     id: "rumi",
     title: "Rumi",
-    dateLabel: "2026",
     releaseTag: "v1.0",
     status: "Live demo",
     category: "Full-Stack",
@@ -183,7 +181,6 @@ export const plainProjects: PlainProject[] = [
   {
     id: "vesper",
     title: "Vesper",
-    dateLabel: "2025",
     releaseTag: "v2.4",
     status: "Live demo",
     category: "Interface",
@@ -291,7 +288,6 @@ export const plainProjects: PlainProject[] = [
   {
     id: "resonance",
     title: "Resonance",
-    dateLabel: "2025",
     releaseTag: "v1.6",
     status: "Live demo",
     category: "Voice & AI",
@@ -399,7 +395,6 @@ export const plainProjects: PlainProject[] = [
   {
     id: "inventry",
     title: "Inventry",
-    dateLabel: "2024",
     releaseTag: "v1.4",
     status: "Live demo",
     category: "Full-Stack",
@@ -507,7 +502,6 @@ export const plainProjects: PlainProject[] = [
   {
     id: "resumind",
     title: "ResuMind",
-    dateLabel: "2024",
     releaseTag: "v1.2",
     status: "Open source",
     category: "Privacy & Tools",
@@ -611,7 +605,6 @@ export const plainProjects: PlainProject[] = [
   {
     id: "flow-batch-automator",
     title: "Flow Batch Automator",
-    dateLabel: "2024",
     releaseTag: "v1.0",
     status: "Open source",
     category: "Browser Tool",
@@ -741,19 +734,16 @@ export const plainStory = {
   ],
   chapters: [
     {
-      period: "2023",
       title: "Started building in public",
       detail:
         "Joined GitHub and learned full-stack fundamentals by shipping real apps.",
     },
     {
-      period: "2024",
       title: "Reliable apps and privacy tools",
       detail:
         "Built Inventry for accurate stock tracking, ResuMind for private resume checks, and Flow Batch Automator for hands-free saving.",
     },
     {
-      period: "2025 to now",
       title: "Real-time apps and calm interfaces",
       detail:
         "Shipped Rumi, Resonance, and Vesper. Currently open to full-time software roles.",

@@ -41,9 +41,7 @@ function Project({ id, caption, touch }: (typeof STOPS)[number]) {
       <div className="wrap project-grid">
         <div className="project-head">
           <h2 id={`${id}-title`}>{project.title}</h2>
-          <p className="meta">
-            {project.category}, {project.dateLabel}
-          </p>
+          <p className="meta">{project.category}</p>
         </div>
         <div className="project-text">
           <p className="lead">{project.summary}</p>
@@ -160,10 +158,10 @@ export function LinePage() {
                 ))}
                 <p className="meta">{plainSkills.flatMap((group) => group.items).join(", ")}</p>
               </div>
-              <dl className="years">
+              <dl className="chapters">
                 {plainStory.chapters.map((chapter) => (
-                  <div key={chapter.period}>
-                    <dt>{chapter.period}</dt>
+                  <div key={chapter.title}>
+                    <dt>{chapter.title}</dt>
                     <dd>{chapter.detail}</dd>
                   </div>
                 ))}
