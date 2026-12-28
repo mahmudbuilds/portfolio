@@ -586,21 +586,48 @@ function tools(s: Stage): Figure {
   };
 }
 
-/** The line stops here, under the email address. */
+/** The line loops once and leaves as a paper plane, under the email address. */
 function end(s: Stage): Figure {
-  const y = s.h / 2;
-  const x0 = s.gutter + 28;
-  const stop = s.w - s.gutter - 28;
-  const path = line(s, `M${x0} ${y}H${stop}`);
-  const dot = el(s.g, "circle", { cx: stop, cy: y, r: s.stroke * 2.6, class: "solid" });
+  const { w, h, gutter } = s;
+  const y = h * END_LINE;
+  const x0 = gutter + 28;
+  const size = w < 720 ? 34 : 58;
+  const stop = w - gutter - size;
+  const r = Math.min(h * 0.3, w * 0.09);
+  const turn = x0 + (stop - x0) * 0.52;
+  const top = y - r * 2;
+  const path = line(
+    s,
+    `M${x0} ${y}H${turn - r}C${turn + r * 0.8} ${y} ${turn + r * 1.5} ${top} ${turn} ${top}` +
+      `C${turn - r * 1.5} ${top} ${turn - r * 0.8} ${y} ${turn + r} ${y}` +
+      `C${turn + (stop - turn) * 0.62} ${y} ${stop - size * 1.6} ${y - r * 0.5} ${stop} ${y - r * 1.5}`
+  );
+  const plane = el(s.g, "g");
+  el(plane, "path", {
+    d: "M0 0L-0.95 -0.46L-0.68 0L-0.95 0.46ZM0 0H-0.68",
+    transform: `scale(${size})`,
+    class: "tile",
+    "stroke-width": s.stroke * 0.8,
+    "vector-effect": "non-scaling-stroke",
+  });
+  const total = path.getTotalLength();
   return {
     paths: [path],
-    frame: ({ drawn }) => {
-      const k = smooth((drawn - 0.94) / 0.06);
-      dot.setAttribute("r", String(r1(s.stroke * 2.6 * k)));
+    frame: ({ t, drawn, still }) => {
+      const at = drawn * total;
+      const tip = path.getPointAtLength(at);
+      const back = path.getPointAtLength(Math.max(0, at - 6));
+      const angle = at < 6 ? 0 : (Math.atan2(tip.y - back.y, tip.x - back.x) * 180) / Math.PI;
+      const sway = drawn >= 1 && !still ? Math.sin(t * 1.8) * 3 : 0;
+      // The nose sits ahead of the tip, so the line meets the fold of the plane.
+      put(plane, tip.x, tip.y, ` rotate(${r1(angle + sway)}) translate(${r1(size * 0.68)} 0)`);
+      show(plane, drawn * 12);
     },
   };
 }
+
+/** Where the last line starts, as a share of its figure's height. */
+const END_LINE = 0.78;
 
 export const FIGURES = {
   hero,
@@ -622,5 +649,6 @@ export function lineHeight(name: FigureName, w: number, h: number) {
     const tall = astronautHeight(w, h);
     return h - (ASTRONAUT.height - ASTRONAUT.seat) * (tall / ASTRONAUT.height) - 12;
   }
+  if (name === "end") return h * END_LINE;
   return name === "tools" ? h * 0.6 : h / 2;
 }

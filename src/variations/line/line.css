@@ -486,7 +486,7 @@ h2 {
 }
 
 .contact .figure {
-  height: 40px;
+  height: clamp(130px, 20vw, 260px);
 }
 
 .contact .links {
